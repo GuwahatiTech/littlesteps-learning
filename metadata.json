@@ -1,0 +1,8 @@
+{
+  "name": "LittleSteps Learning",
+  "description": "Learn. Play. Grow. Colourful interactive learning games and printable worksheets for children aged 4 to 8 in English, Hindi, and Assamese.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

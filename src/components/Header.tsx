@@ -1,8 +1,8 @@
+
 import React, { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { Language, ViewId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
-import { BrandLogoMark } from './StorybookIllustrations';
 
 interface HeaderProps {
   currentView: ViewId;
@@ -44,19 +44,21 @@ export function Header({
   return (
     <header className="no-print sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-amber-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6 lg:gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] rounded-xl"
+          className="flex items-center gap-2.5 text-left shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] rounded-xl"
         >
-          <BrandLogoMark className="w-9 h-9 shrink-0" />
+          <img
+            src={`${import.meta.env.BASE_URL}littlesteps-logo.png`}
+            alt="LittleSteps Learning"
+            className="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 rounded-lg"
+          />
           <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
             {t.brandName}
           </span>
         </button>
 
-        {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary"
           className="hidden md:flex items-center gap-6 lg:gap-7 text-[15px] font-semibold text-slate-700"
@@ -81,7 +83,6 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Language Selector + Primary CTA */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div className="flex items-center gap-1.5 bg-amber-50/90 border border-amber-200 rounded-xl px-2 py-1">
             <Globe className="w-4 h-4 text-amber-700 shrink-0 hidden xs:inline-block sm:inline-block" aria-hidden="true" />
@@ -114,7 +115,6 @@ export function Header({
             {t.nav.startLearning}
           </button>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -127,7 +127,6 @@ export function Header({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-amber-200/80 bg-[#FFFDF8] px-4 pt-3 pb-5 space-y-4 shadow-lg">
           <nav aria-label="Mobile Primary" className="flex flex-col gap-1">
@@ -150,7 +149,6 @@ export function Header({
             })}
           </nav>
 
-          {/* Mobile Language Switcher */}
           <div className="pt-2 border-t border-amber-100">
             <p className="text-xs font-semibold text-slate-500 mb-2 px-1">
               {t.nav.selectLanguage}

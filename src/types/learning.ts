@@ -11,16 +11,18 @@ export type ViewId =
   | 'terms';
 
 export type CategoryId =
-  | 'mathematics'
   | 'english'
   | 'hindi'
   | 'assamese'
+  | 'mathematics'
   | 'brain-games'
   | 'general-knowledge'
   | 'science'
-  | 'drawing';
+  | 'drawing'
+  | 'shapes-patterns'
+  | 'puzzles';
 
-export type GameId =
+export type ExistingGameId =
   | 'number-recognition'
   | 'math-quiz'
   | 'alphabet-recognition'
@@ -31,7 +33,36 @@ export type GameId =
   | 'general-knowledge'
   | 'drawing-studio';
 
-export type WorksheetId =
+export type ExpandedGameId =
+  | 'phonics-sounds'
+  | 'rhyming-words'
+  | 'sentence-builder'
+  | 'hindi-swar-vyanjan'
+  | 'hindi-matra-match'
+  | 'hindi-opposites'
+  | 'assamese-swaraborna'
+  | 'assamese-numbers'
+  | 'assamese-word-builder'
+  | 'missing-number'
+  | 'compare-numbers'
+  | 'clock-time'
+  | 'multiplication-intro'
+  | 'sequence-recall'
+  | 'odd-one-out'
+  | 'community-helpers'
+  | 'seasons-calendar'
+  | 'animal-habitats'
+  | 'five-senses'
+  | 'plant-parts-living'
+  | 'colouring-book'
+  | 'pattern-train'
+  | 'colour-mixing'
+  | 'mini-sudoku'
+  | 'path-maze';
+
+export type GameId = ExistingGameId | ExpandedGameId;
+
+export type ExistingWorksheetId =
   | 'number-tracing'
   | 'alphabet-tracing'
   | 'counting-objects'
@@ -39,7 +70,37 @@ export type WorksheetId =
   | 'shape-matching'
   | 'vocabulary-practice';
 
-export type AgeBand = '4-5' | '5-6' | '6-8';
+export type ExpandedWorksheetId =
+  | 'alphabet-tracing-i-z'
+  | 'phonics-beginning-sheet'
+  | 'cvc-word-writing'
+  | 'hindi-swar-tracing'
+  | 'hindi-vyanjan-tracing'
+  | 'assamese-swaraborna-tracing'
+  | 'assamese-byanjan-tracing'
+  | 'number-tracing-11-20'
+  | 'basic-subtraction'
+  | 'skip-counting-sheet'
+  | 'clock-reading-sheet'
+  | 'multiplication-groups-sheet'
+  | 'pattern-completion-sheet'
+  | 'animal-habitats-sheet'
+  | 'plant-parts-labelling'
+  | 'colouring-maze-puzzle-sheet';
+
+export type WorksheetId = ExistingWorksheetId | ExpandedWorksheetId;
+
+export type WorksheetFilterCategory =
+  | 'all'
+  | 'math'
+  | 'english'
+  | 'hindi'
+  | 'assamese'
+  | 'shapes'
+  | 'science'
+  | 'creative';
+
+export type AgeBand = '4-5' | '6-7' | '8';
 
 export interface GameScoreRecord {
   bestScore: number;
@@ -58,4 +119,10 @@ export interface DailyChallengeQuestion {
   options: string[];
   correctAnswer: string;
   funFact: string;
+}
+
+export interface LocalizedText {
+  en: string;
+  hi: string;
+  as: string;
 }

@@ -5,6 +5,8 @@ import {
   Language,
   ScoreMap,
 } from '../types/learning';
+import { ACTIVITIES_CATALOG } from '../data/activitiesCatalog';
+import { calculateStarsForRound } from './rewardsLogic';
 
 export interface NumberQuestion {
   count: number;
@@ -72,26 +74,24 @@ export interface GkQuestion {
 
 export const CATEGORY_TO_DEFAULT_GAME: Record<CategoryId, GameId> = {
   mathematics: 'number-recognition',
-  english: 'alphabet-recognition',
-  hindi: 'alphabet-recognition',
-  assamese: 'alphabet-recognition',
+  english: 'english-alphabet-lab',
+  hindi: 'hindi-varnamala-lab',
+  assamese: 'assamese-bornamala-lab',
   'brain-games': 'memory-cards',
   'general-knowledge': 'general-knowledge',
-  science: 'general-knowledge',
+  science: 'solar-system',
   drawing: 'drawing-studio',
+  'shapes-patterns': 'shape-identification',
+  puzzles: 'jigsaw-puzzle',
 };
 
-export const GAME_CATEGORIES: Record<GameId, CategoryId[]> = {
-  'number-recognition': ['mathematics'],
-  'math-quiz': ['mathematics'],
-  'alphabet-recognition': ['english', 'hindi', 'assamese'],
-  'word-matching': ['english', 'hindi', 'assamese'],
-  'memory-cards': ['brain-games'],
-  'shape-identification': ['brain-games', 'mathematics'],
-  'colour-recognition': ['drawing', 'english'],
-  'general-knowledge': ['general-knowledge', 'science'],
-  'drawing-studio': ['drawing'],
-};
+export const GAME_CATEGORIES: Record<GameId, CategoryId[]> = ACTIVITIES_CATALOG.reduce(
+  (acc, item) => {
+    acc[item.id] = item.categories;
+    return acc;
+  },
+  {} as Record<GameId, CategoryId[]>
+);
 
 const NUMBER_WORDS: Record<Language, string[]> = {
   en: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'],
@@ -744,6 +744,8 @@ export function updateBestScore(
   const prev = currentScores[gameId];
   const clampedScore = Math.max(0, Math.min(score, totalQuestions));
   const bestScore = prev ? Math.max(prev.bestScore, clampedScore) : clampedScore;
+  const earnedStars = calculateStarsForRound(clampedScore, totalQuestions);
+  const bestStars = prev?.bestStars ? Math.max(prev.bestStars, earnedStars) : earnedStars;
   return {
     ...currentScores,
     [gameId]: {
@@ -751,6 +753,7 @@ export function updateBestScore(
       totalQuestions,
       plays: (prev?.plays ?? 0) + 1,
       lastPlayedDate: dateIso,
+      bestStars,
     },
   };
 }

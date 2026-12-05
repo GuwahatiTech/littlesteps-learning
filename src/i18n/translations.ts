@@ -1,4 +1,9 @@
-import { CategoryId, GameId, Language, WorksheetId } from '../types/learning';
+import {
+  CategoryId,
+  ExistingGameId,
+  ExistingWorksheetId,
+  Language,
+} from '../types/learning';
 
 export interface TranslationContent {
   brandName: string;
@@ -55,7 +60,7 @@ export interface TranslationContent {
     }
   >;
   games: Record<
-    GameId,
+    ExistingGameId,
     {
       title: string;
       shortDesc: string;
@@ -98,7 +103,7 @@ export interface TranslationContent {
     freeLabel: string;
   };
   worksheets: Record<
-    WorksheetId,
+    ExistingWorksheetId,
     {
       title: string;
       description: string;
@@ -314,6 +319,18 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         description: 'Colour freely on a pastel sketch pad with big crayons and cheerful stamps.',
         ageRange: 'Ages 4–8',
         actionLabel: 'Open Sketch Pad',
+      },
+      'shapes-patterns': {
+        title: 'Shapes, Colours & Patterns',
+        description: 'Explore shapes, rainbow colours, sizes, directions, and pattern trains.',
+        ageRange: 'Ages 4–7',
+        actionLabel: 'Explore Visuals',
+      },
+      puzzles: {
+        title: 'Puzzles & Problem-Solving',
+        description: 'Solve 4–25 piece jigsaws, garden mazes, picture Sudoku, and gentle logic clues.',
+        ageRange: 'Ages 4–8',
+        actionLabel: 'Open Puzzles',
       },
     },
     games: {
@@ -815,6 +832,18 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         ageRange: 'आयु 4–8',
         actionLabel: 'ड्राइंग बोर्ड खोलें',
       },
+      'shapes-patterns': {
+        title: 'आकार, रंग और पैटर्न',
+        description: 'आकार, इंद्रधनुषी रंग, दिशाएँ और मज़ेदार पैटर्न ट्रेन सीखें।',
+        ageRange: 'आयु 4–7',
+        actionLabel: 'दृश्य खेलें',
+      },
+      puzzles: {
+        title: 'पहेलियाँ और तर्क',
+        description: '4–25 टुकड़ों के जिग्सॉ, भूलभुलैया, चित्र सुडोकू और तर्क पहेलियाँ हल करें।',
+        ageRange: 'आयु 4–8',
+        actionLabel: 'पहेलियाँ खोलें',
+      },
     },
     games: {
       'number-recognition': {
@@ -1304,6 +1333,18 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         description: 'ৰঙীন ক্ৰেয়ন আৰু মৰমলগা ষ্টাম্পেৰে মনৰ পচন্দৰ ছবি আঁকক।',
         ageRange: 'বয়স ৪–৮',
         actionLabel: 'চিত্ৰ ব’ৰ্ড খোলক',
+      },
+      'shapes-patterns': {
+        title: 'আকৃতি, ৰং আৰু আৰ্হি',
+        description: 'আকৃতি, ৰামধেনুৰ ৰং, দিশ আৰু আৰ্হিৰ ৰেলগাড়ী খেলক।',
+        ageRange: 'বয়স ৪–৭',
+        actionLabel: 'দৃশ্য শিকক',
+      },
+      puzzles: {
+        title: 'সাঁথৰ আৰু সমস্যা সমাধান',
+        description: '৪–২৫ টুকুৰাৰ জিগছ’, বাগিচা গোলকধাঁধা, চুড’কু আৰু যুক্তি সাঁথৰ সমাধান কৰক।',
+        ageRange: 'বয়স ৪–৮',
+        actionLabel: 'সাঁথৰ খোলক',
       },
     },
     games: {

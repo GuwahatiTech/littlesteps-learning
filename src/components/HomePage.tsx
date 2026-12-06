@@ -24,6 +24,11 @@ import {
   MamaBearIllustration,
   OwlMascotIllustration,
 } from './StorybookIllustrations';
+import {
+  ACTIVITIES_CATALOG,
+  getActivityById,
+} from '../data/activitiesCatalog';
+import { WORKSHEETS_CATALOG } from '../data/worksheetsCatalog';
 
 interface HomePageProps {
   language: Language;
@@ -51,18 +56,23 @@ const CATEGORIES_META: {
   { id: 'hindi', bgClass: 'bg-[#FFF1E6]', borderClass: 'border-orange-200/80' },
   { id: 'assamese', bgClass: 'bg-[#EBFBF2]', borderClass: 'border-emerald-200/80' },
   { id: 'brain-games', bgClass: 'bg-[#F3EEFF]', borderClass: 'border-violet-200/80' },
-  { id: 'general-knowledge', bgClass: 'bg-[#EBF4FF]', borderClass: 'border-blue-200/80' },
-  { id: 'science', bgClass: 'bg-[#EAFAF7]', borderClass: 'border-teal-200/80' },
+  { id: 'puzzles', bgClass: 'bg-[#DCFCE7]', borderClass: 'border-emerald-200/80' },
+  { id: 'shapes-patterns', bgClass: 'bg-[#FEF9C3]', borderClass: 'border-yellow-200/80' },
   { id: 'drawing', bgClass: 'bg-[#FFF0F5]', borderClass: 'border-pink-200/80' },
+  { id: 'science', bgClass: 'bg-[#EAFAF7]', borderClass: 'border-teal-200/80' },
+  { id: 'general-knowledge', bgClass: 'bg-[#EBF4FF]', borderClass: 'border-blue-200/80' },
 ];
 
-const FEATURED_GAMES: { id: GameId; emoji: string; pastelBg: string }[] = [
-  { id: 'number-recognition', emoji: '🔢', pastelBg: 'bg-[#FEF3C7]' },
-  { id: 'math-quiz', emoji: '➕', pastelBg: 'bg-[#E0F2FE]' },
-  { id: 'alphabet-recognition', emoji: '🔤', pastelBg: 'bg-[#EDE9FE]' },
-  { id: 'word-matching', emoji: '📖', pastelBg: 'bg-[#FFEDD5]' },
-  { id: 'memory-cards', emoji: '🦊', pastelBg: 'bg-[#FFE4E6]' },
-  { id: 'shape-identification', emoji: '🔺', pastelBg: 'bg-[#DCFCE7]' },
+const FEATURED_GAMES: GameId[] = [
+  'drawing-studio',
+  'jigsaw-puzzle',
+  'counting-explorer',
+  'english-alphabet-lab',
+  'hindi-varnamala-lab',
+  'assamese-bornamala-lab',
+  'memory-cards',
+  'solar-system',
+  'math-quiz',
 ];
 
 const FEATURED_WORKSHEETS: { id: WorksheetId; emoji: string; pastelBg: string }[] = [
@@ -179,6 +189,15 @@ export function HomePage({
               <span aria-hidden="true" className="text-amber-400">
                 ·
               </span>
+              <span>
+                {ACTIVITIES_CATALOG.length}{' '}
+                {language === 'hi' ? 'खेल' : language === 'as' ? 'খেল' : 'Games'} ·{' '}
+                {WORKSHEETS_CATALOG.length}{' '}
+                {language === 'hi' ? 'वर्कशीट' : language === 'as' ? 'কৰ্মপত্ৰ' : 'Worksheets'}
+              </span>
+              <span aria-hidden="true" className="text-amber-400">
+                ·
+              </span>
               <span>{t.hero.metaLanguages}</span>
               <span aria-hidden="true" className="text-amber-400">
                 ·
@@ -195,7 +214,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. EXPLORE SUBJECTS (8 Learning Categories) */}
+      {/* 2. EXPLORE SUBJECTS (10 Learning Categories) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -206,7 +225,7 @@ export function HomePage({
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {CATEGORIES_META.map((cat) => {
             const info = t.categories[cat.id];
             return (
@@ -262,21 +281,22 @@ export function HomePage({
           </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURED_GAMES.map((item) => {
-              const g = t.games[item.id];
-              const record = scores[item.id];
+            {FEATURED_GAMES.map((gameId) => {
+              const card = getActivityById(gameId);
+              if (!card) return null;
+              const record = scores[gameId];
               return (
                 <article
-                  key={item.id}
+                  key={gameId}
                   className="bg-white rounded-3xl border border-sky-200/70 p-6 flex flex-col justify-between shadow-xs"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div
-                        className={`w-14 h-14 rounded-2xl ${item.pastelBg} flex items-center justify-center text-3xl`}
+                        className={`w-14 h-14 rounded-2xl ${card.pastelBg} flex items-center justify-center text-3xl`}
                         aria-hidden="true"
                       >
-                        {item.emoji}
+                        {card.emoji}
                       </div>
                       {record && record.totalQuestions > 0 && (
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 tabular-nums">
@@ -286,17 +306,19 @@ export function HomePage({
                       )}
                     </div>
                     <p className="text-xs font-semibold text-slate-500 mb-1">
-                      {g.categoryLabel} · {g.ageRange}
+                      {card.categoryLabel[language]} · {card.ageRange[language]}
                     </p>
                     <h3 className="font-display text-xl font-extrabold text-slate-900">
-                      {g.title}
+                      {card.title[language]}
                     </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{g.shortDesc}</p>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {card.shortDesc[language]}
+                    </p>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => onLaunchGame(item.id)}
+                    onClick={() => onLaunchGame(gameId)}
                     className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm transition-colors"
                   >
                     <Play className="w-4 h-4 fill-white" aria-hidden="true" />
@@ -462,7 +484,8 @@ export function HomePage({
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {FEATURED_WORKSHEETS.map((item) => {
-              const info = t.worksheets[item.id];
+              const sheet = WORKSHEETS_CATALOG.find((w) => w.id === item.id);
+              if (!sheet) return null;
               return (
                 <article
                   key={item.id}
@@ -476,13 +499,13 @@ export function HomePage({
                       {item.emoji}
                     </div>
                     <p className="text-xs font-semibold text-slate-500 mb-1">
-                      {info.subject} · {info.ageRange}
+                      {sheet.subject[language]} · {sheet.ageRange[language]}
                     </p>
                     <h3 className="font-display text-xl font-extrabold text-slate-900">
-                      {info.title}
+                      {sheet.title[language]}
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {info.description}
+                      {sheet.description[language]}
                     </p>
                   </div>
 

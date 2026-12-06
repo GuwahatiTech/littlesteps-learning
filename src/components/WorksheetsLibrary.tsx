@@ -1,7 +1,19 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Printer } from 'lucide-react';
-import { Language, WorksheetId } from '../types/learning';
+import {
+  AgeBand,
+  ExpandedWorksheetId,
+  Language,
+  WorksheetFilterCategory,
+  WorksheetId,
+} from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
+import {
+  filterWorksheets,
+  getWorksheetById,
+  WORKSHEETS_CATALOG,
+} from '../data/worksheetsCatalog';
+import { ExpandedWorksheetBody } from './ExpandedWorksheetBodies';
 import {
   BrandLogoMark,
   CountableObjectIcon,
@@ -13,20 +25,6 @@ interface WorksheetsLibraryProps {
   activeWorksheet: WorksheetId | null;
   onSelectWorksheet: (id: WorksheetId | null) => void;
 }
-
-const WORKSHEET_LIST: {
-  id: WorksheetId;
-  filter: 'math' | 'language' | 'shapes';
-  emoji: string;
-  pastelBg: string;
-}[] = [
-  { id: 'number-tracing', filter: 'math', emoji: '✏️', pastelBg: 'bg-[#FEF3C7]' },
-  { id: 'alphabet-tracing', filter: 'language', emoji: '🔤', pastelBg: 'bg-[#EDE9FE]' },
-  { id: 'counting-objects', filter: 'math', emoji: '🍎', pastelBg: 'bg-[#FFE4E6]' },
-  { id: 'basic-addition', filter: 'math', emoji: '➕', pastelBg: 'bg-[#E0F2FE]' },
-  { id: 'shape-matching', filter: 'shapes', emoji: '⭐', pastelBg: 'bg-[#DCFCE7]' },
-  { id: 'vocabulary-practice', filter: 'language', emoji: '📚', pastelBg: 'bg-[#FFEDD5]' },
-];
 
 function PrintableWorksheetBody({
   worksheetId,
@@ -226,40 +224,48 @@ function PrintableWorksheetBody({
     );
   }
 
-  // vocabulary-practice (Multilingual: EN / HI / AS)
-  const vocab = [
-    { emoji: '☀️', en: 'Sun', hi: 'सूरज', as: 'বেলি' },
-    { emoji: '🍎', en: 'Apple', hi: 'सेब', as: 'আপেল' },
-    { emoji: '🌳', en: 'Tree', hi: 'पेड़', as: 'গছ' },
-    { emoji: '🐟', en: 'Fish', hi: 'मछली', as: 'মাছ' },
-    { emoji: '🏠', en: 'House', hi: 'घर', as: 'ঘৰ' },
-    { emoji: '⭐', en: 'Star', hi: 'तारा', as: 'তৰা' },
-  ];
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {vocab.map((v) => (
-        <div
-          key={v.en}
-          className="border border-slate-300 rounded-xl p-4 bg-white space-y-3"
-        >
-          <div className="flex items-center gap-3">
-            <span className="text-4xl" aria-hidden="true">
-              {v.emoji}
-            </span>
-            <div>
-              <p className="font-display text-xl font-extrabold text-slate-900">{v[language]}</p>
-              <p className="text-xs text-slate-500">
-                {v.en} · {v.hi} · {v.as}
-              </p>
+  if (worksheetId === 'vocabulary-practice') {
+    const vocab = [
+      { emoji: '☀️', en: 'Sun', hi: 'सूरज', as: 'বেলি' },
+      { emoji: '🍎', en: 'Apple', hi: 'सेब', as: 'আপেল' },
+      { emoji: '🌳', en: 'Tree', hi: 'पेड़', as: 'গছ' },
+      { emoji: '🐟', en: 'Fish', hi: 'मछली', as: 'মাছ' },
+      { emoji: '🏠', en: 'House', hi: 'घर', as: 'ঘৰ' },
+      { emoji: '⭐', en: 'Star', hi: 'तारा', as: 'তৰা' },
+    ];
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {vocab.map((v) => (
+          <div
+            key={v.en}
+            className="border border-slate-300 rounded-xl p-4 bg-white space-y-3"
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-4xl" aria-hidden="true">
+                {v.emoji}
+              </span>
+              <div>
+                <p className="font-display text-xl font-extrabold text-slate-900">{v[language]}</p>
+                <p className="text-xs text-slate-500">
+                  {v.en} · {v.hi} · {v.as}
+                </p>
+              </div>
+            </div>
+            <div className="pt-2 space-y-3">
+              <div className="border-b-2 border-dashed border-slate-300 h-6" />
+              <div className="border-b-2 border-dashed border-slate-300 h-6" />
             </div>
           </div>
-          <div className="pt-2 space-y-3">
-            <div className="border-b-2 border-dashed border-slate-300 h-6" />
-            <div className="border-b-2 border-dashed border-slate-300 h-6" />
-          </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <ExpandedWorksheetBody
+      worksheetId={worksheetId as ExpandedWorksheetId}
+      language={language}
+    />
   );
 }
 
@@ -269,10 +275,11 @@ export function WorksheetsLibrary({
   onSelectWorksheet,
 }: WorksheetsLibraryProps) {
   const t = TRANSLATIONS[language];
-  const [filter, setFilter] = useState<'all' | 'math' | 'language' | 'shapes'>('all');
+  const [filter, setFilter] = useState<WorksheetFilterCategory>('all');
+  const [ageFilter, setAgeFilter] = useState<AgeBand | 'all'>('all');
 
   if (activeWorksheet) {
-    const info = t.worksheets[activeWorksheet];
+    const sheet = getWorksheetById(activeWorksheet);
     return (
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         {/* Screen-only toolbar */}
@@ -305,10 +312,10 @@ export function WorksheetsLibrary({
               <BrandLogoMark className="w-10 h-10 shrink-0" />
               <div>
                 <p className="text-xs font-bold text-slate-500">
-                  {t.brandName} · {info.subject} · {info.ageRange}
+                  {t.brandName} · {sheet.subject[language]} · {sheet.ageRange[language]}
                 </p>
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {info.title}
+                  {sheet.title[language]}
                 </h1>
               </div>
             </div>
@@ -318,7 +325,7 @@ export function WorksheetsLibrary({
           </header>
 
           <p className="text-base font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6">
-            {info.sheetInstruction}
+            {sheet.sheetInstruction[language]}
           </p>
 
           <PrintableWorksheetBody worksheetId={activeWorksheet} language={language} />
@@ -334,14 +341,33 @@ export function WorksheetsLibrary({
     );
   }
 
-  const visibleWorksheets =
-    filter === 'all' ? WORKSHEET_LIST : WORKSHEET_LIST.filter((w) => w.filter === filter);
+  const visibleWorksheets = filterWorksheets({ filter, age: ageFilter });
+
+  const subjectTabs: { id: WorksheetFilterCategory; label: string }[] = [
+    { id: 'all', label: `${t.worksheetUi.filterAll} (${WORKSHEETS_CATALOG.length})` },
+    { id: 'math', label: t.worksheetUi.filterMath },
+    { id: 'english', label: language === 'hi' ? 'अंग्रेज़ी' : language === 'as' ? 'ইংৰাজী' : 'English' },
+    { id: 'hindi', label: 'हिन्दी' },
+    { id: 'assamese', label: 'অসমীয়া' },
+    { id: 'visual', label: language === 'hi' ? 'आकार व पैटर्न' : language === 'as' ? 'আকৃতি আৰু আৰ্হি' : 'Shapes & Patterns' },
+    { id: 'drawing', label: language === 'hi' ? 'चित्रकला' : language === 'as' ? 'চিত্ৰকলা' : 'Drawing' },
+    { id: 'puzzles', label: language === 'hi' ? 'पहेलियाँ' : language === 'as' ? 'সাঁথৰ' : 'Puzzles' },
+    { id: 'science', label: language === 'hi' ? 'विज्ञान व GK' : language === 'as' ? 'বিজ্ঞান ও GK' : 'Science & GK' },
+  ];
+
+  const ageTabs: { id: AgeBand | 'all'; label: string }[] = [
+    { id: 'all', label: language === 'hi' ? 'सभी आयु (4–8)' : language === 'as' ? 'সকলো বয়স (৪–৮)' : 'All Ages (4–8)' },
+    { id: '4-5', label: language === 'hi' ? '4–5 वर्ष' : language === 'as' ? '৪–৫ বছৰ' : 'Ages 4–5' },
+    { id: '6-7', label: language === 'hi' ? '6–7 वर्ष' : language === 'as' ? '৬–৭ বছৰ' : 'Ages 6–7' },
+    { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : 'Age 8' },
+  ];
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="max-w-2xl">
+      <div className="max-w-3xl">
         <p className="text-sm font-semibold text-amber-800 mb-2">
-          {t.worksheetUi.freeLibraryHeading}
+          {t.worksheetUi.freeLibraryHeading} · {WORKSHEETS_CATALOG.length}{' '}
+          {language === 'hi' ? 'प्रिंट करने योग्य शीट' : language === 'as' ? 'প্ৰিণ্ট কৰিব পৰা পত্ৰ' : 'Printable Sheets'}
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
           {t.sections.worksheetsTitle}
@@ -351,22 +377,15 @@ export function WorksheetsLibrary({
         </p>
       </div>
 
-      {/* Filter Bar */}
-      <div className="mt-8 inline-flex flex-wrap gap-2" role="group" aria-label="Worksheet filters">
-        {(
-          [
-            { id: 'all', label: t.worksheetUi.filterAll },
-            { id: 'math', label: t.worksheetUi.filterMath },
-            { id: 'language', label: t.worksheetUi.filterLanguage },
-            { id: 'shapes', label: t.worksheetUi.filterShapes },
-          ] as const
-        ).map((tab) => (
+      {/* Subject Filter Bar */}
+      <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Worksheet subject filters">
+        {subjectTabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setFilter(tab.id)}
             aria-pressed={filter === tab.id}
-            className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
               filter === tab.id
                 ? 'bg-slate-900 text-white border-slate-900'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
@@ -377,42 +396,63 @@ export function WorksheetsLibrary({
         ))}
       </div>
 
-      {/* Free Worksheets Grid */}
-      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visibleWorksheets.map((item) => {
-          const info = t.worksheets[item.id];
-          return (
-            <article
-              key={item.id}
-              className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-amber-300 transition-colors shadow-xs"
-            >
-              <div>
-                <div
-                  className={`w-16 h-16 rounded-2xl ${item.pastelBg} flex items-center justify-center text-3xl mb-5`}
-                  aria-hidden="true"
-                >
-                  {item.emoji}
-                </div>
-                <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                  {info.subject} · {info.ageRange} · {t.gameUi.freeLabel}
-                </p>
-                <h2 className="font-display text-xl font-extrabold text-slate-900">
-                  {info.title}
-                </h2>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{info.description}</p>
-              </div>
+      {/* Age Filter Row */}
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet age filters">
+        {ageTabs.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            onClick={() => setAgeFilter(a.id)}
+            aria-pressed={ageFilter === a.id}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+              ageFilter === a.id
+                ? 'bg-[#D94A2B] text-white border-[#D94A2B]'
+                : 'bg-[#FFF9EC] text-amber-950 border-amber-200 hover:bg-amber-100'
+            }`}
+          >
+            {a.label}
+          </button>
+        ))}
+        <span className="ml-auto text-xs font-bold text-slate-500">
+          {visibleWorksheets.length} / {WORKSHEETS_CATALOG.length}
+        </span>
+      </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectWorksheet(item.id)}
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+      {/* Free Worksheets Grid */}
+      <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {visibleWorksheets.map((item) => (
+          <article
+            key={item.id}
+            className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-amber-300 transition-colors shadow-xs"
+          >
+            <div>
+              <div
+                className={`w-16 h-16 rounded-2xl ${item.pastelBg} flex items-center justify-center text-3xl mb-5`}
+                aria-hidden="true"
               >
-                <Printer className="w-4 h-4" aria-hidden="true" />
-                <span>{t.worksheetUi.previewAndPrint}</span>
-              </button>
-            </article>
-          );
-        })}
+                {item.emoji}
+              </div>
+              <p className="text-xs font-semibold text-slate-500 mb-1.5">
+                {item.subject[language]} · {item.ageRange[language]} · {t.gameUi.freeLabel}
+              </p>
+              <h2 className="font-display text-xl font-extrabold text-slate-900">
+                {item.title[language]}
+              </h2>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                {item.description[language]}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectWorksheet(item.id)}
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+            >
+              <Printer className="w-4 h-4" aria-hidden="true" />
+              <span>{t.worksheetUi.previewAndPrint}</span>
+            </button>
+          </article>
+        ))}
       </div>
 
       {/* Planned Future Packs (Informational, No Payments) */}

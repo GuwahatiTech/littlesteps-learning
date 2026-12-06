@@ -1,8 +1,25 @@
-import React from 'react';
-import { Play, Star } from 'lucide-react';
-import { CategoryId, GameId, Language, ScoreMap } from '../types/learning';
+import React, { useState } from 'react';
+import { Award, Play, Star } from 'lucide-react';
+import {
+  AgeBand,
+  CategoryId,
+  GameId,
+  Language,
+  LearningCentreId,
+  ScoreMap,
+} from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
-import { GAME_CATEGORIES } from '../utils/gameLogic';
+import {
+  ACTIVITIES_CATALOG,
+  filterActivities,
+  LEARNING_CENTRES,
+} from '../data/activitiesCatalog';
+import {
+  BADGE_DEFINITIONS,
+  calculateStarsForRound,
+  getTotalStars,
+  getUnlockedBadges,
+} from '../utils/rewardsLogic';
 import {
   AlphabetRecognitionGame,
   ColourRecognitionGame,
@@ -11,11 +28,64 @@ import {
   NumberRecognitionGame,
   ShapeIdentificationGame,
 } from './games/QuizGames';
+import { WordMatchingGame } from './games/ActivityGames';
 import {
-  DrawingStudioGame,
-  MemoryCardGame,
-  WordMatchingGame,
-} from './games/ActivityGames';
+  ColouringBookGame,
+  ConnectTheDotsGame,
+  TracingStudioGame,
+  UpgradedDrawingStudioGame,
+} from './games/DrawingStudioSuite';
+import {
+  ColourSequenceGame,
+  MissingObjectGame,
+  OddOneOutGame,
+  PatternTrainGame,
+  PictureMatchGame,
+  SequenceRecallGame,
+  ShadowMatchGame,
+  SpotTheDifferenceGame,
+  UpgradedMemoryCardsGame,
+  VisualRecallGame,
+} from './games/MemoryBrainSuite';
+import {
+  JigsawPuzzleGame,
+  LogicPuzzlesGame,
+  MiniSudokuGame,
+  PathMazeGame,
+  PictureOrderingGame,
+  ShapeArrangementGame,
+} from './games/PuzzleCentreSuite';
+import {
+  BeforeAfterGame,
+  ClockAndGroupsGame,
+  CompareNumbersGame,
+  CountingExplorerGame,
+  MissingNumberGame,
+  NumberOrderingGame,
+  ReverseCountingGame,
+  SkipCountingGame,
+} from './games/NumberCentreSuite';
+import {
+  AlphabetSequencingGame,
+  AssameseBornamalaLabGame,
+  EnglishAlphabetLabGame,
+  HindiVarnamalaLabGame,
+  MatraSwaracihnaQuizGame,
+  MissingLettersGame,
+  PhonicsSpellingGame,
+  SentenceBuilderGame,
+} from './games/LanguageLabsSuite';
+import {
+  BodyFiveSensesGame,
+  FoodNutritionGame,
+  FruitsVegNatureGame,
+  HelpersSafetyHabitsGame,
+  LivingPlantsHabitatsGame,
+  SeasonsWeatherGame,
+  SizesDirectionsGame,
+  SolarSystemExplorerGame,
+  TransportExplorerGame,
+} from './games/VisualScienceSuite';
 
 interface GamesHubProps {
   language: Language;
@@ -28,32 +98,17 @@ interface GamesHubProps {
   onRecordScore: (gameId: GameId, score: number, total: number) => void;
 }
 
-const GAME_CARDS_META: {
-  id: GameId;
-  emoji: string;
-  pastelBg: string;
-  borderClass: string;
-}[] = [
-  { id: 'number-recognition', emoji: '🔢', pastelBg: 'bg-[#FEF3C7]', borderClass: 'border-amber-200' },
-  { id: 'math-quiz', emoji: '➕', pastelBg: 'bg-[#E0F2FE]', borderClass: 'border-sky-200' },
-  { id: 'alphabet-recognition', emoji: '🔤', pastelBg: 'bg-[#EDE9FE]', borderClass: 'border-violet-200' },
-  { id: 'word-matching', emoji: '📖', pastelBg: 'bg-[#FFEDD5]', borderClass: 'border-orange-200' },
-  { id: 'memory-cards', emoji: '🦊', pastelBg: 'bg-[#FFE4E6]', borderClass: 'border-rose-200' },
-  { id: 'shape-identification', emoji: '🔺', pastelBg: 'bg-[#DCFCE7]', borderClass: 'border-emerald-200' },
-  { id: 'colour-recognition', emoji: '🌈', pastelBg: 'bg-[#FEF9C3]', borderClass: 'border-yellow-200' },
-  { id: 'general-knowledge', emoji: '🌍', pastelBg: 'bg-[#CCFBF1]', borderClass: 'border-teal-200' },
-  { id: 'drawing-studio', emoji: '🎨', pastelBg: 'bg-[#FCE7F3]', borderClass: 'border-pink-200' },
-];
-
 const CATEGORY_ORDER: CategoryId[] = [
   'mathematics',
   'english',
   'hindi',
   'assamese',
   'brain-games',
-  'general-knowledge',
-  'science',
+  'puzzles',
+  'shapes-patterns',
   'drawing',
+  'science',
+  'general-knowledge',
 ];
 
 export function GamesHub({
@@ -67,10 +122,19 @@ export function GamesHub({
   onRecordScore,
 }: GamesHubProps) {
   const t = TRANSLATIONS[language];
+  const [selectedCentre, setSelectedCentre] = useState<LearningCentreId | 'all'>('all');
+  const [selectedAge, setSelectedAge] = useState<AgeBand | 'all'>('all');
 
   // If a game is currently open, render its playable stage
   if (activeGame) {
     const best = scores[activeGame]?.bestScore;
+    const finish = (score: number, total: number) => onRecordScore(activeGame, score, total);
+    const commonProps = {
+      language,
+      bestScore: best,
+      onBack: onExitGame,
+      onFinish: finish,
+    };
     const initialScript: Language =
       selectedCategory === 'hindi'
         ? 'hi'
@@ -81,6 +145,7 @@ export function GamesHub({
         : language;
 
     switch (activeGame) {
+      // Preserved Core 9 Games (Drawing Studio & Memory Cards upgraded in place)
       case 'number-recognition':
         return (
           <NumberRecognitionGame
@@ -119,14 +184,7 @@ export function GamesHub({
           />
         );
       case 'memory-cards':
-        return (
-          <MemoryCardGame
-            language={language}
-            bestScore={best}
-            onBack={onExitGame}
-            onComplete={onRecordScore}
-          />
-        );
+        return <UpgradedMemoryCardsGame {...commonProps} />;
       case 'shape-identification':
         return (
           <ShapeIdentificationGame
@@ -155,52 +213,317 @@ export function GamesHub({
           />
         );
       case 'drawing-studio':
-        return <DrawingStudioGame language={language} onBack={onExitGame} />;
+        return (
+          <UpgradedDrawingStudioGame
+            language={language}
+            onBack={onExitGame}
+            onComplete={onRecordScore}
+          />
+        );
+
+      // Drawing Studio Centre (3 new)
+      case 'colouring-book':
+        return (
+          <ColouringBookGame
+            language={language}
+            onBack={onExitGame}
+            onComplete={onRecordScore}
+          />
+        );
+      case 'connect-the-dots':
+        return (
+          <ConnectTheDotsGame
+            language={language}
+            bestScore={best}
+            onBack={onExitGame}
+            onComplete={onRecordScore}
+          />
+        );
+      case 'tracing-studio':
+        return (
+          <TracingStudioGame
+            language={language}
+            onBack={onExitGame}
+            onComplete={onRecordScore}
+          />
+        );
+
+      // Memory & Brain Centre (9 new)
+      case 'picture-match':
+        return <PictureMatchGame {...commonProps} />;
+      case 'sequence-recall':
+        return <SequenceRecallGame {...commonProps} />;
+      case 'colour-sequence':
+        return <ColourSequenceGame {...commonProps} />;
+      case 'missing-object':
+        return <MissingObjectGame {...commonProps} />;
+      case 'spot-difference':
+        return <SpotTheDifferenceGame {...commonProps} />;
+      case 'odd-one-out':
+        return <OddOneOutGame {...commonProps} />;
+      case 'shadow-match':
+        return <ShadowMatchGame {...commonProps} />;
+      case 'pattern-train':
+        return <PatternTrainGame {...commonProps} />;
+      case 'visual-recall':
+        return <VisualRecallGame {...commonProps} />;
+
+      // Puzzle Centre (6 new)
+      case 'jigsaw-puzzle':
+        return <JigsawPuzzleGame {...commonProps} />;
+      case 'picture-ordering':
+        return <PictureOrderingGame {...commonProps} />;
+      case 'path-maze':
+        return <PathMazeGame {...commonProps} />;
+      case 'shape-arrangement':
+        return <ShapeArrangementGame {...commonProps} />;
+      case 'mini-sudoku':
+        return <MiniSudokuGame {...commonProps} />;
+      case 'logic-puzzles':
+        return <LogicPuzzlesGame {...commonProps} />;
+
+      // Number Learning Centre (8 new)
+      case 'counting-explorer':
+        return <CountingExplorerGame {...commonProps} />;
+      case 'reverse-counting':
+        return <ReverseCountingGame {...commonProps} />;
+      case 'missing-number':
+        return <MissingNumberGame {...commonProps} />;
+      case 'number-ordering':
+        return <NumberOrderingGame {...commonProps} />;
+      case 'before-after':
+        return <BeforeAfterGame {...commonProps} />;
+      case 'compare-numbers':
+        return <CompareNumbersGame {...commonProps} />;
+      case 'skip-counting':
+        return <SkipCountingGame {...commonProps} />;
+      case 'clock-and-groups':
+        return <ClockAndGroupsGame {...commonProps} />;
+
+      // Complete Language Labs (8 new)
+      case 'english-alphabet-lab':
+        return <EnglishAlphabetLabGame {...commonProps} />;
+      case 'hindi-varnamala-lab':
+        return <HindiVarnamalaLabGame {...commonProps} />;
+      case 'assamese-bornamala-lab':
+        return <AssameseBornamalaLabGame {...commonProps} />;
+      case 'missing-letters':
+        return <MissingLettersGame {...commonProps} />;
+      case 'alphabet-sequencing':
+        return <AlphabetSequencingGame {...commonProps} />;
+      case 'phonics-spelling':
+        return <PhonicsSpellingGame {...commonProps} />;
+      case 'sentence-builder':
+        return <SentenceBuilderGame {...commonProps} />;
+      case 'matra-swaracihna-quiz':
+        return <MatraSwaracihnaQuizGame {...commonProps} />;
+
+      // Visual Learning & Science/GK Centres (9 new)
+      case 'sizes-directions':
+        return <SizesDirectionsGame {...commonProps} />;
+      case 'fruits-veg-nature':
+        return <FruitsVegNatureGame {...commonProps} />;
+      case 'transport-explorer':
+        return <TransportExplorerGame {...commonProps} />;
+      case 'body-five-senses':
+        return <BodyFiveSensesGame {...commonProps} />;
+      case 'seasons-weather':
+        return <SeasonsWeatherGame {...commonProps} />;
+      case 'solar-system':
+        return <SolarSystemExplorerGame {...commonProps} />;
+      case 'living-plants-habitats':
+        return <LivingPlantsHabitatsGame {...commonProps} />;
+      case 'food-nutrition':
+        return <FoodNutritionGame {...commonProps} />;
+      case 'helpers-safety-habits':
+        return <HelpersSafetyHabitsGame {...commonProps} />;
     }
   }
 
-  const filteredGames =
-    selectedCategory === 'all'
-      ? GAME_CARDS_META
-      : GAME_CARDS_META.filter((g) => GAME_CATEGORIES[g.id].includes(selectedCategory));
+  const totalStars = getTotalStars(scores);
+  const unlockedBadges = getUnlockedBadges(scores);
+  const filteredActivities = filterActivities({
+    centre: selectedCentre,
+    category: selectedCategory,
+    age: selectedAge,
+  });
+
+  const handleSelectCentre = (centreId: LearningCentreId | 'all') => {
+    setSelectedCentre(centreId);
+    if (centreId !== 'all') {
+      onSelectCategory('all');
+    }
+  };
+
+  const handleSelectCategory = (cat: CategoryId | 'all') => {
+    onSelectCategory(cat);
+    if (cat !== 'all') {
+      setSelectedCentre('all');
+    }
+  };
+
+  const ageLabels: { id: AgeBand | 'all'; label: string }[] = [
+    { id: 'all', label: language === 'hi' ? 'सभी आयु (4–8)' : language === 'as' ? 'সকলো বয়স (৪–৮)' : 'All Ages (4–8)' },
+    { id: '4-5', label: language === 'hi' ? '4–5 वर्ष' : language === 'as' ? '৪–৫ বছৰ' : 'Ages 4–5' },
+    { id: '6-7', label: language === 'hi' ? '6–7 वर्ष' : language === 'as' ? '৬–৭ বছৰ' : 'Ages 6–7' },
+    { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : 'Age 8' },
+  ];
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold text-amber-800 mb-2">{t.hero.kicker}</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {t.sections.popularGamesTitle}
-        </h1>
-        <p className="mt-2.5 text-base sm:text-lg text-slate-600">
-          {t.sections.popularGamesSubtitle}
-        </p>
+      {/* Header + Local Stars & Badges Ribbon */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold text-amber-800 mb-2">
+            {t.hero.kicker} · {ACTIVITIES_CATALOG.length}{' '}
+            {language === 'hi'
+              ? 'इंटरैक्टिव गतिविधियाँ'
+              : language === 'as'
+              ? 'ইন্টাৰেক্টিভ কাৰ্যকলাপ'
+              : 'Interactive Activities'}
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+            {t.sections.popularGamesTitle}
+          </h1>
+          <p className="mt-2.5 text-base sm:text-lg text-slate-600">
+            {t.sections.popularGamesSubtitle}
+          </p>
+        </div>
+
+        {/* Local Progress & Badges Summary (100% browser-local, zero accounts) */}
+        <div className="rounded-3xl bg-[#FFF9EC] border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2.5 pr-4 border-r border-amber-200">
+            <div className="w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center">
+              <Star className="w-6 h-6 fill-amber-400 text-amber-500" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-amber-900">
+                {language === 'hi' ? 'मेरे सितारे' : language === 'as' ? 'মোৰ তৰা' : 'My Stars'}
+              </p>
+              <p className="font-display text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">
+                {totalStars}
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-bold text-slate-600 flex items-center gap-1 mb-1.5">
+              <Award className="w-3.5 h-3.5 text-[#D94A2B]" aria-hidden="true" />
+              <span>
+                {language === 'hi'
+                  ? `बैज (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`
+                  : language === 'as'
+                  ? `বেজ (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`
+                  : `Badges (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`}
+              </span>
+            </p>
+            <div className="flex items-center gap-1.5">
+              {BADGE_DEFINITIONS.map((b) => {
+                const earned = unlockedBadges.includes(b.id);
+                return (
+                  <span
+                    key={b.id}
+                    title={`${b.title[language]} — ${b.description[language]}`}
+                    className={`w-8 h-8 rounded-xl border flex items-center justify-center text-base transition-all ${
+                      earned
+                        ? `${b.pastelBg} ${b.borderClass} scale-100`
+                        : 'bg-white/60 border-slate-200 opacity-40 grayscale'
+                    }`}
+                  >
+                    {b.emoji}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Category Filter Buttons */}
+      {/* 7 Learning Centres Selector Strip */}
+      <div className="mt-8">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="font-display text-lg font-extrabold text-slate-900">
+            {language === 'hi'
+              ? '7 लर्निंग सेंटर चुनें'
+              : language === 'as'
+              ? '৭টা শিক্ষণ কেন্দ্ৰ বাছক'
+              : 'Explore All 7 Learning Centres'}
+          </h2>
+          {selectedCentre !== 'all' && (
+            <button
+              type="button"
+              onClick={() => setSelectedCentre('all')}
+              className="text-xs font-bold text-[#D94A2B] hover:underline"
+            >
+              {language === 'hi' ? 'सभी सेंटर दिखाएँ' : language === 'as' ? 'সকলো কেন্দ্ৰ চাওক' : 'Show All Centres'}
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          {LEARNING_CENTRES.map((centre) => {
+            const active = selectedCentre === centre.id;
+            const count = ACTIVITIES_CATALOG.filter((a) => a.centre === centre.id).length;
+            return (
+              <button
+                key={centre.id}
+                type="button"
+                onClick={() => handleSelectCentre(active ? 'all' : centre.id)}
+                aria-pressed={active}
+                className={`text-left rounded-2xl border-2 p-3.5 transition-all ${
+                  active
+                    ? 'bg-slate-900 border-slate-900 text-white shadow-sm'
+                    : `${centre.pastelBg} ${centre.borderClass} text-slate-900 hover:border-[#D94A2B]`
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-2xl" aria-hidden="true">
+                    {centre.emoji}
+                  </span>
+                  <span
+                    className={`text-[11px] font-extrabold px-2 py-0.5 rounded-lg ${
+                      active ? 'bg-white/15 text-amber-200' : 'bg-white/80 text-slate-700'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </div>
+                <p className="font-display text-sm font-extrabold leading-snug">
+                  {centre.title[language]}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 10 Category Filter Buttons */}
       <div
-        className="mt-8 flex flex-wrap gap-2"
+        className="mt-6 flex flex-wrap gap-2"
         role="group"
         aria-label={t.sections.subjectsTitle}
       >
         <button
           type="button"
-          onClick={() => onSelectCategory('all')}
-          aria-pressed={selectedCategory === 'all'}
-          className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap ${
-            selectedCategory === 'all'
+          onClick={() => {
+            handleSelectCategory('all');
+            setSelectedCentre('all');
+          }}
+          aria-pressed={selectedCategory === 'all' && selectedCentre === 'all'}
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap ${
+            selectedCategory === 'all' && selectedCentre === 'all'
               ? 'bg-slate-900 text-white border-slate-900'
               : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
           }`}
         >
-          {t.gameUi.allSubjects}
+          {t.gameUi.allSubjects} ({ACTIVITIES_CATALOG.length})
         </button>
         {CATEGORY_ORDER.map((cat) => (
           <button
             key={cat}
             type="button"
-            onClick={() => onSelectCategory(cat)}
+            onClick={() => handleSelectCategory(cat)}
             aria-pressed={selectedCategory === cat}
-            className={`px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap ${
               selectedCategory === cat
                 ? 'bg-slate-900 text-white border-slate-900'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
@@ -211,39 +534,82 @@ export function GamesHub({
         ))}
       </div>
 
-      {/* Games Grid */}
-      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredGames.map((card) => {
-          const info = t.games[card.id];
+      {/* Age Filter Row */}
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Age group filters">
+        {ageLabels.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            onClick={() => setSelectedAge(a.id)}
+            aria-pressed={selectedAge === a.id}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+              selectedAge === a.id
+                ? 'bg-[#D94A2B] text-white border-[#D94A2B]'
+                : 'bg-[#FFF9EC] text-amber-950 border-amber-200 hover:bg-amber-100'
+            }`}
+          >
+            {a.label}
+          </button>
+        ))}
+        <span className="ml-auto text-xs font-bold text-slate-500">
+          {filteredActivities.length} / {ACTIVITIES_CATALOG.length}
+        </span>
+      </div>
+
+      {/* Activities Grid (All 52 Games) */}
+      <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredActivities.map((card) => {
           const record = scores[card.id];
+          const stars = record
+            ? record.bestStars ?? calculateStarsForRound(record.bestScore, record.totalQuestions)
+            : 0;
+
           return (
             <article
               key={card.id}
               className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-amber-300 transition-colors shadow-xs"
             >
               <div>
-                <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-start justify-between gap-4 mb-4">
                   <div
-                    className={`w-16 h-16 rounded-2xl ${card.pastelBg} border ${card.borderClass} flex items-center justify-center text-3xl`}
+                    className={`w-14 h-14 rounded-2xl ${card.pastelBg} border ${card.borderClass} flex items-center justify-center text-3xl`}
                     aria-hidden="true"
                   >
                     {card.emoji}
                   </div>
-                  {record && record.totalQuestions > 0 && (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 tabular-nums">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
-                      {t.gameUi.bestScoreLabel}: {record.bestScore}/{record.totalQuestions}
-                    </span>
+                  {record && record.plays > 0 && (
+                    <div className="flex flex-col items-end gap-0.5">
+                      <span className="inline-flex items-center gap-0.5" aria-label={`${stars} stars`}>
+                        {[1, 2, 3].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3.5 h-3.5 ${
+                              s <= stars
+                                ? 'fill-amber-400 text-amber-500'
+                                : 'fill-slate-100 text-slate-300'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </span>
+                      {record.totalQuestions > 0 && (
+                        <span className="text-[11px] font-bold text-amber-800 tabular-nums">
+                          {t.gameUi.bestScoreLabel}: {record.bestScore}/{record.totalQuestions}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
 
                 <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                  {info.categoryLabel} · {info.ageRange} · {t.gameUi.freeLabel}
+                  {card.categoryLabel[language]} · {card.ageRange[language]} · {t.gameUi.freeLabel}
                 </p>
                 <h2 className="font-display text-xl font-extrabold text-slate-900">
-                  {info.title}
+                  {card.title[language]}
                 </h2>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{info.shortDesc}</p>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  {card.shortDesc[language]}
+                </p>
               </div>
 
               <button

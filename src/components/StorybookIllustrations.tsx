@@ -597,5 +597,24 @@ export function CategoryArtwork({ category }: { category: CategoryId }) {
           <circle cx="26" cy="38" r="4.5" fill="#A855F7" />
         </svg>
       );
+    case 'shapes-patterns':
+      return (
+        <svg viewBox="0 0 64 64" className="w-12 h-12" aria-hidden="true">
+          <circle cx="20" cy="22" r="12" fill="#FB7185" />
+          <rect x="34" y="10" width="22" height="22" rx="5" fill="#38BDF8" />
+          <polygon points="32,34 54,56 10,56" fill="#FACC15" />
+        </svg>
+      );
+    case 'puzzles':
+      return (
+        <svg viewBox="0 0 64 64" className="w-12 h-12" aria-hidden="true">
+          <rect x="10" y="10" width="20" height="20" rx="5" fill="#34D399" />
+          <rect x="34" y="10" width="20" height="20" rx="5" fill="#FBBF24" />
+          <rect x="10" y="34" width="20" height="20" rx="5" fill="#60A5FA" />
+          <rect x="34" y="34" width="20" height="20" rx="5" fill="#F472B6" />
+          <circle cx="32" cy="20" r="5" fill="#34D399" />
+          <circle cx="20" cy="32" r="5" fill="#60A5FA" />
+        </svg>
+      );
   }
 }

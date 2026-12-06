@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, CheckCircle2, Clock, Printer, ShieldCheck } from 'lucide-react';
-import { AgeBand, Language } from '../types/learning';
+import { Language } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 import { MamaBearIllustration } from './StorybookIllustrations';
 
@@ -16,7 +16,7 @@ export function ParentZone({
   onOpenGames,
 }: ParentZoneProps) {
   const t = TRANSLATIONS[language];
-  const [selectedAge, setSelectedAge] = useState<AgeBand>('4-5');
+  const [selectedAge, setSelectedAge] = useState<'4-5' | '5-6' | '6-8'>('4-5');
 
   const activeAgeTab =
     t.parentZone.ageTabs.find((tab) => tab.id === selectedAge) ?? t.parentZone.ageTabs[0];

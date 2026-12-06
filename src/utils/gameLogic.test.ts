@@ -24,7 +24,7 @@ test('all three languages provide complete matching top-level and nested transla
   for (const lang of languages) {
     assert.deepEqual(Object.keys(TRANSLATIONS[lang]).sort(), enKeys);
     assert.ok(TRANSLATIONS[lang].tagline.length > 0);
-    assert.equal(Object.keys(TRANSLATIONS[lang].categories).length, 8);
+    assert.equal(Object.keys(TRANSLATIONS[lang].categories).length, 10);
     assert.equal(Object.keys(TRANSLATIONS[lang].worksheets).length, 6);
     assert.equal(Object.keys(TRANSLATIONS[lang].games).length, 9);
   }

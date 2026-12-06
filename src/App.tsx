@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CategoryId,
   GameId,
@@ -9,6 +9,18 @@ import {
 } from './types/learning';
 import { TRANSLATIONS } from './i18n/translations';
 import { updateBestScore } from './utils/gameLogic';
+import { useAuth } from './context/AuthContext';
+import {
+  clearCloudGameProgress,
+  ensureUserAccount,
+  loadCloudGameProgress,
+  mergeScoreMaps,
+  updateAccountDisplayName,
+  updateAccountLanguage,
+  updateAccountStats,
+  upsertCloudGameProgress,
+  type UserAccountProfile,
+} from './utils/accountSync';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
@@ -16,6 +28,7 @@ import { GamesHub } from './components/GamesHub';
 import { WorksheetsLibrary } from './components/WorksheetsLibrary';
 import { ParentZone } from './components/ParentZone';
 import { InfoPages } from './components/InfoPages';
+import { AccountModal } from './components/AccountModal';
 
 const STORAGE_KEYS = {
   lang: 'littlesteps_lang',
@@ -23,6 +36,10 @@ const STORAGE_KEYS = {
   dailyDate: 'littlesteps_daily_date',
   newsletter: 'littlesteps_newsletter_email',
 };
+
+function getTodayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
 
 function readInitialLanguage(): Language {
   try {
@@ -47,12 +64,11 @@ function readInitialScores(): ScoreMap {
   return {};
 }
 
-function readInitialDailyDone(): boolean {
+function readInitialDailyDate(): string {
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    return window.localStorage.getItem(STORAGE_KEYS.dailyDate) === today;
+    return window.localStorage.getItem(STORAGE_KEYS.dailyDate) || '';
   } catch {
-    return false;
+    return '';
   }
 }
 
@@ -80,14 +96,31 @@ function parseHashView(): ViewId {
 }
 
 export default function App() {
+  const { user, authReady, authBusy, authError, signInWithGoogle, signOutAccount, clearAuthError } =
+    useAuth();
+
   const [language, setLanguage] = useState<Language>(readInitialLanguage);
   const [currentView, setCurrentView] = useState<ViewId>(parseHashView);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [activeGame, setActiveGame] = useState<GameId | null>(null);
   const [activeWorksheet, setActiveWorksheet] = useState<WorksheetId | null>(null);
   const [scores, setScores] = useState<ScoreMap>(readInitialScores);
-  const [dailyCompleted, setDailyCompleted] = useState<boolean>(readInitialDailyDone);
+  const [dailyCompletedDate, setDailyCompletedDate] = useState<string>(readInitialDailyDate);
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(readInitialNewsletter);
+
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [accountModalTab, setAccountModalTab] = useState<'login' | 'signup'>('login');
+  const [accountProfile, setAccountProfile] = useState<UserAccountProfile | null>(null);
+  const [syncingAccount, setSyncingAccount] = useState(false);
+
+  const scoresRef = useRef(scores);
+  scoresRef.current = scores;
+  const languageRef = useRef(language);
+  languageRef.current = language;
+  const dailyDateRef = useRef(dailyCompletedDate);
+  dailyDateRef.current = dailyCompletedDate;
+
+  const dailyCompleted = dailyCompletedDate === getTodayIso();
 
   // Sync HTML lang attribute and document title
   useEffect(() => {
@@ -112,6 +145,89 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  // Load and merge Firestore account + game progress once user signs in
+  useEffect(() => {
+    if (!authReady) return;
+    if (!user) {
+      setAccountProfile(null);
+      setSyncingAccount(false);
+      return;
+    }
+
+    let cancelled = false;
+    setSyncingAccount(true);
+
+    (async () => {
+      try {
+        const profile = await ensureUserAccount(
+          user,
+          languageRef.current,
+          dailyDateRef.current,
+          scoresRef.current
+        );
+        if (cancelled) return;
+        setAccountProfile(profile);
+
+        if (profile.preferredLanguage && profile.preferredLanguage !== languageRef.current) {
+          setLanguage(profile.preferredLanguage);
+        }
+
+        const cloudScores = await loadCloudGameProgress(user.uid);
+        if (cancelled) return;
+
+        const merged = mergeScoreMaps(scoresRef.current, cloudScores);
+        setScores(merged);
+        try {
+          window.localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(merged));
+        } catch {
+          // Ignore
+        }
+
+        const latestDaily =
+          dailyDateRef.current >= profile.dailyCompletedDate
+            ? dailyDateRef.current
+            : profile.dailyCompletedDate;
+        if (latestDaily) {
+          setDailyCompletedDate(latestDaily);
+          try {
+            window.localStorage.setItem(STORAGE_KEYS.dailyDate, latestDaily);
+          } catch {
+            // Ignore
+          }
+        }
+
+        // Push any local-only or higher-score activities up to Firestore
+        const entriesToSync = Object.entries(merged).filter(([gId, mergedEntry]) => {
+          if (!mergedEntry) return false;
+          const cloudEntry = cloudScores[gId as GameId];
+          if (!cloudEntry) return true;
+          return (
+            mergedEntry.bestScore > cloudEntry.bestScore ||
+            mergedEntry.plays > cloudEntry.plays ||
+            mergedEntry.totalQuestions > cloudEntry.totalQuestions
+          );
+        });
+
+        for (const [gId, entry] of entriesToSync) {
+          if (cancelled || !entry) return;
+          await upsertCloudGameProgress(user.uid, gId as GameId, entry);
+        }
+
+        if (entriesToSync.length > 0 || latestDaily !== profile.dailyCompletedDate) {
+          await updateAccountStats(user.uid, merged, latestDaily);
+        }
+      } catch (err) {
+        console.error('Account sync error:', err);
+      } finally {
+        if (!cancelled) setSyncingAccount(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user]);
+
   const navigate = (view: ViewId) => {
     setCurrentView(view);
     setActiveGame(null);
@@ -125,6 +241,19 @@ export default function App() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleLanguageChange = useCallback(
+    (nextLang: Language) => {
+      setLanguage(nextLang);
+      if (user) {
+        setAccountProfile((prev) => (prev ? { ...prev, preferredLanguage: nextLang } : prev));
+        void updateAccountLanguage(user.uid, nextLang).catch((err) => {
+          console.error('Language sync error:', err);
+        });
+      }
+    },
+    [user]
+  );
 
   const handleStartLearning = () => {
     setSelectedCategory('all');
@@ -155,25 +284,40 @@ export default function App() {
   };
 
   const handleRecordScore = (gameId: GameId, score: number, total: number) => {
-    const today = new Date().toISOString().slice(0, 10);
-    setScores((prev) => {
-      const updated = updateBestScore(prev, gameId, score, total, today);
-      try {
-        window.localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(updated));
-      } catch {
-        // Ignore
-      }
-      return updated;
-    });
+    const today = getTodayIso();
+    const updated = updateBestScore(scoresRef.current, gameId, score, total, today);
+    setScores(updated);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(updated));
+    } catch {
+      // Ignore
+    }
+
+    const updatedEntry = updated[gameId];
+    if (user && updatedEntry) {
+      void (async () => {
+        try {
+          await upsertCloudGameProgress(user.uid, gameId, updatedEntry);
+          await updateAccountStats(user.uid, updated, dailyDateRef.current);
+        } catch (err) {
+          console.error('Cloud score save error:', err);
+        }
+      })();
+    }
   };
 
   const handleDailyComplete = () => {
-    setDailyCompleted(true);
+    const today = getTodayIso();
+    setDailyCompletedDate(today);
     try {
-      const today = new Date().toISOString().slice(0, 10);
       window.localStorage.setItem(STORAGE_KEYS.dailyDate, today);
     } catch {
       // Ignore
+    }
+    if (user) {
+      void updateAccountStats(user.uid, scoresRef.current, today).catch((err) => {
+        console.error('Cloud daily sync error:', err);
+      });
     }
   };
 
@@ -190,6 +334,59 @@ export default function App() {
     }
   };
 
+  const handleOpenAccount = useCallback((tab: 'login' | 'signup' = 'login') => {
+    setAccountModalTab(tab);
+    setAccountModalOpen(true);
+  }, []);
+
+  const handleUpdateDisplayName = useCallback(
+    async (nextName: string): Promise<boolean> => {
+      if (!user) return false;
+      try {
+        const cleanName = await updateAccountDisplayName(
+          user.uid,
+          nextName,
+          accountProfile?.photoURL ?? user.photoURL ?? ''
+        );
+        setAccountProfile((prev) => (prev ? { ...prev, displayName: cleanName } : prev));
+        return true;
+      } catch (err) {
+        console.error('Display name update error:', err);
+        return false;
+      }
+    },
+    [user, accountProfile?.photoURL]
+  );
+
+  const handleResetProgress = useCallback(async () => {
+    setScores({});
+    setDailyCompletedDate('');
+    try {
+      window.localStorage.removeItem(STORAGE_KEYS.scores);
+      window.localStorage.removeItem(STORAGE_KEYS.dailyDate);
+    } catch {
+      // Ignore
+    }
+    if (user) {
+      try {
+        await clearCloudGameProgress(user.uid);
+        setAccountProfile((prev) =>
+          prev
+            ? { ...prev, totalStars: 0, gamesCompletedCount: 0, dailyCompletedDate: '' }
+            : prev
+        );
+      } catch (err) {
+        console.error('Cloud reset error:', err);
+      }
+    }
+  }, [user]);
+
+  const handleSignOut = useCallback(async () => {
+    await signOutAccount();
+    setAccountProfile(null);
+    setAccountModalOpen(false);
+  }, [signOutAccount]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#1E293B]">
       <a
@@ -202,9 +399,13 @@ export default function App() {
       <Header
         currentView={currentView}
         language={language}
+        isSignedIn={Boolean(user)}
+        userName={accountProfile?.displayName || user?.displayName}
+        userPhotoURL={accountProfile?.photoURL || user?.photoURL}
         onNavigate={navigate}
-        onLanguageChange={setLanguage}
+        onLanguageChange={handleLanguageChange}
         onStartLearning={handleStartLearning}
+        onOpenAccount={handleOpenAccount}
       />
 
       <main id="main-content" className="flex-1">
@@ -266,7 +467,27 @@ export default function App() {
       <Footer
         language={language}
         onNavigate={navigate}
-        onLanguageChange={setLanguage}
+        onLanguageChange={handleLanguageChange}
+      />
+
+      <AccountModal
+        open={accountModalOpen}
+        initialTab={accountModalTab}
+        language={language}
+        user={user}
+        profile={accountProfile}
+        scores={scores}
+        dailyCompleted={dailyCompleted}
+        authBusy={authBusy}
+        syncing={syncingAccount}
+        authError={authError}
+        onClose={() => setAccountModalOpen(false)}
+        onSignInWithGoogle={signInWithGoogle}
+        onSignOut={handleSignOut}
+        onUpdateDisplayName={handleUpdateDisplayName}
+        onLanguageChange={handleLanguageChange}
+        onResetProgress={handleResetProgress}
+        onClearError={clearAuthError}
       />
     </div>
   );

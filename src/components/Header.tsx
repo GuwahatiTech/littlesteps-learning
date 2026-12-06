@@ -1,15 +1,18 @@
-
 import React, { useState } from 'react';
-import { Globe, Menu, X } from 'lucide-react';
+import { Globe, Menu, User, X } from 'lucide-react';
 import { Language, ViewId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface HeaderProps {
   currentView: ViewId;
   language: Language;
+  isSignedIn?: boolean;
+  userName?: string | null;
+  userPhotoURL?: string | null;
   onNavigate: (view: ViewId) => void;
   onLanguageChange: (lang: Language) => void;
   onStartLearning: () => void;
+  onOpenAccount: (tab?: 'login' | 'signup') => void;
 }
 
 const LANGUAGE_OPTIONS: { code: Language; label: string; short: string }[] = [
@@ -18,15 +21,44 @@ const LANGUAGE_OPTIONS: { code: Language; label: string; short: string }[] = [
   { code: 'as', label: 'অসমীয়া', short: 'অস' },
 ];
 
+const AUTH_LABELS: Record<
+  Language,
+  { login: string; signup: string; loginSignup: string; account: string }
+> = {
+  en: {
+    login: 'Log In',
+    signup: 'Sign Up',
+    loginSignup: 'Log In / Sign Up',
+    account: 'My Account',
+  },
+  hi: {
+    login: 'लॉग इन',
+    signup: 'साइन अप',
+    loginSignup: 'लॉग इन / साइन अप',
+    account: 'मेरा अकाउंट',
+  },
+  as: {
+    login: 'লগ ইন',
+    signup: 'চাইন আপ',
+    loginSignup: 'লগ ইন / চাইন আপ',
+    account: 'মোৰ একাউণ্ট',
+  },
+};
+
 export function Header({
   currentView,
   language,
+  isSignedIn = false,
+  userName,
+  userPhotoURL,
   onNavigate,
   onLanguageChange,
   onStartLearning,
+  onOpenAccount,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = TRANSLATIONS[language];
+  const authLabel = AUTH_LABELS[language];
 
   const navItems: { id: ViewId; label: string }[] = [
     { id: 'home', label: t.nav.home },
@@ -41,27 +73,30 @@ export function Header({
     setMobileOpen(false);
   };
 
+  const firstName = userName?.trim().split(/\s+/)[0] || authLabel.account;
+  const userInitial = firstName.slice(0, 1).toUpperCase() || 'A';
+
   return (
     <header className="no-print sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-amber-200/70">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3 sm:gap-5 lg:gap-6">
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2.5 text-left shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] rounded-xl"
+          className="flex items-center gap-2 sm:gap-2.5 text-left shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] rounded-xl"
         >
           <img
             src={`${import.meta.env.BASE_URL}littlesteps-logo.png`}
             alt="LittleSteps Learning"
-            className="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 rounded-lg"
+            className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0 rounded-lg"
           />
-          <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
+          <span className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
             {t.brandName}
           </span>
         </button>
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-6 lg:gap-7 text-[15px] font-semibold text-slate-700"
+          className="hidden md:flex items-center gap-5 lg:gap-6 text-[15px] font-semibold text-slate-700"
         >
           {navItems.map((item) => {
             const isActive = currentView === item.id;
@@ -83,9 +118,9 @@ export function Header({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <div className="flex items-center gap-1.5 bg-amber-50/90 border border-amber-200 rounded-xl px-2 py-1">
-            <Globe className="w-4 h-4 text-amber-700 shrink-0 hidden xs:inline-block sm:inline-block" aria-hidden="true" />
+            <Globe className="w-4 h-4 text-amber-700 shrink-0 hidden sm:inline-block" aria-hidden="true" />
             <label htmlFor="header-lang-select" className="sr-only">
               {t.nav.selectLanguage}
             </label>
@@ -104,13 +139,51 @@ export function Header({
             </select>
           </div>
 
+          {isSignedIn ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAccount('login');
+              }}
+              aria-label={authLabel.account}
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-200 text-slate-900 text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
+            >
+              {userPhotoURL ? (
+                <img
+                  src={userPhotoURL}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="w-6 h-6 rounded-full object-cover shrink-0"
+                />
+              ) : (
+                <span className="w-6 h-6 rounded-full bg-amber-200 text-amber-900 text-xs font-extrabold flex items-center justify-center shrink-0">
+                  {userInitial}
+                </span>
+              )}
+              <span className="max-w-[96px] truncate">{firstName}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAccount('login');
+              }}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-slate-800 text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
+            >
+              <User className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+              <span>{authLabel.loginSignup}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               onStartLearning();
             }}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
           >
             {t.nav.startLearning}
           </button>
@@ -171,6 +244,43 @@ export function Header({
               ))}
             </div>
           </div>
+
+          {isSignedIn ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAccount('login');
+              }}
+              className="w-full py-3 px-4 rounded-xl bg-white border border-amber-300 text-slate-900 text-base font-bold flex items-center justify-center gap-2 hover:bg-amber-50 transition-colors"
+            >
+              <User className="w-4 h-4 text-amber-700" aria-hidden="true" />
+              <span>{firstName}</span>
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenAccount('login');
+                }}
+                className="py-3 px-4 rounded-xl bg-white border border-amber-300 text-slate-900 text-sm font-bold hover:bg-amber-50 transition-colors"
+              >
+                {authLabel.login}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenAccount('signup');
+                }}
+                className="py-3 px-4 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors"
+              >
+                {authLabel.signup}
+              </button>
+            </div>
+          )}
 
           <button
             type="button"

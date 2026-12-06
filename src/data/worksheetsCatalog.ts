@@ -1,14 +1,17 @@
 import {
   AgeBand,
+  Language,
   LocalizedText,
   WorksheetFilterCategory,
   WorksheetId,
+  WorksheetLevel,
 } from '../types/learning';
 
 export interface WorksheetCatalogItem {
   id: WorksheetId;
   filter: Exclude<WorksheetFilterCategory, 'all'>;
   ages: AgeBand[];
+  level: WorksheetLevel;
   emoji: string;
   pastelBg: string;
   isExisting?: boolean;
@@ -17,7 +20,29 @@ export interface WorksheetCatalogItem {
   subject: LocalizedText;
   ageRange: LocalizedText;
   sheetInstruction: LocalizedText;
+  answerHint?: LocalizedText;
 }
+
+export const WORKSHEET_LEVEL_META: Record<
+  WorksheetLevel,
+  { label: LocalizedText; badgeClass: string; shortLabel: LocalizedText }
+> = {
+  starter: {
+    label: { en: 'Level 1 · Starter', hi: 'स्तर 1 · शुरुआती', as: 'স্তৰ ১ · আৰম্ভণি' },
+    shortLabel: { en: 'Starter', hi: 'शुरुआती', as: 'আৰম্ভণি' },
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  },
+  builder: {
+    label: { en: 'Level 2 · Builder', hi: 'स्तर 2 · अभ्यास', as: 'স্তৰ ২ · অভ্যাস' },
+    shortLabel: { en: 'Builder', hi: 'अभ्यास', as: 'অভ্যাস' },
+    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+  },
+  challenge: {
+    label: { en: 'Level 3 · Challenge', hi: 'स्तर 3 · चुनौती', as: 'স্তৰ ৩ · প্ৰত্যাহ্বান' },
+    shortLabel: { en: 'Challenge', hi: 'चुनौती', as: 'প্ৰত্যাহ্বান' },
+    badgeClass: 'bg-violet-50 text-violet-900 border-violet-200',
+  },
+};
 
 const AGE_4_5: LocalizedText = { en: 'Ages 4–5', hi: '4–5 वर्ष', as: '৪–৫ বছৰ' };
 const AGE_4_7: LocalizedText = { en: 'Ages 4–7', hi: '4–7 वर्ष', as: '৪–৭ বছৰ' };
@@ -25,7 +50,47 @@ const AGE_6_7: LocalizedText = { en: 'Ages 6–7', hi: '6–7 वर्ष', as:
 const AGE_6_8: LocalizedText = { en: 'Ages 6–8', hi: '6–8 वर्ष', as: '৬–৮ বছৰ' };
 const AGE_4_8: LocalizedText = { en: 'Ages 4–8', hi: '4–8 वर्ष', as: '৪–৮ বছৰ' };
 
-export const WORKSHEETS_CATALOG: WorksheetCatalogItem[] = [
+type RawWorksheetCatalogItem = Omit<WorksheetCatalogItem, 'level'> & {
+  level?: WorksheetLevel;
+};
+
+const WORKSHEET_DEFAULT_LEVELS: Record<WorksheetId, WorksheetLevel> = {
+  // Level 1 · Starter (10)
+  'number-tracing': 'starter',
+  'alphabet-tracing': 'starter',
+  'counting-objects': 'starter',
+  'alphabet-tracing-i-z': 'starter',
+  'hindi-swar-tracing': 'starter',
+  'assamese-swaraborna-tracing': 'starter',
+  'number-tracing-11-20': 'starter',
+  'pattern-sizes-sheet': 'starter',
+  'connect-dots-sheet': 'starter',
+  'animal-habitats-sheet': 'starter',
+  // Level 2 · Builder (10)
+  'basic-addition': 'builder',
+  'shape-matching': 'builder',
+  'vocabulary-practice': 'builder',
+  'phonics-beginning-sheet': 'builder',
+  'cvc-word-writing': 'builder',
+  'hindi-vyanjan-tracing': 'builder',
+  'assamese-byanjan-tracing': 'builder',
+  'basic-subtraction': 'builder',
+  'plant-body-senses-sheet': 'builder',
+  'trilingual-sentences-sheet': 'builder',
+  // Level 3 · Challenge (10)
+  'hundred-chart-missing': 'challenge',
+  'skip-counting-sheet': 'challenge',
+  'compare-order-numbers': 'challenge',
+  'garden-maze-sudoku-sheet': 'challenge',
+  'solar-safety-habits-sheet': 'challenge',
+  'multiplication-arrays-sheet': 'challenge',
+  'fractions-money-sheet': 'challenge',
+  'reading-grammar-sheet': 'challenge',
+  'logic-coding-grid-sheet': 'challenge',
+  'water-cycle-ecosystems-sheet': 'challenge',
+};
+
+const RAW_WORKSHEETS_CATALOG: RawWorksheetCatalogItem[] = [
   // Existing 6 printable worksheets (preserved)
   {
     id: 'number-tracing',
@@ -515,7 +580,193 @@ export const WORKSHEETS_CATALOG: WorksheetCatalogItem[] = [
       as: 'ট্ৰেফিক লাইটত ৰং দি সৌৰজগতৰ উত্তৰ লিখক আৰু ভাল অভ্যাসত ✓ দিয়ক।',
     },
   },
+  // 6 New Upper-Level Multi-Level Worksheets (Ages 6–8) (25–30)
+  {
+    id: 'multiplication-arrays-sheet',
+    filter: 'math',
+    ages: ['6-7', '8'],
+    level: 'challenge',
+    emoji: '✖️',
+    pastelBg: 'bg-[#E0F2FE]',
+    title: {
+      en: 'Multiplication Arrays & Tables',
+      hi: 'गुणा सारणी और पहाड़ा अभ्यास',
+      as: 'পূৰণ শাৰী আৰু নেওতা অনুশীলন',
+    },
+    description: {
+      en: 'Count equal rows of picture dots and practise 2× to 12× tables across Starter, Builder & Challenge modes.',
+      hi: 'समान पंक्तियों के चित्र गिनकर गुणा समझें और पहाड़ों का स्तर-अनुसार अभ्यास करें।',
+      as: 'সমান শাৰীৰ ছবি গণি পূৰণ শিকক আৰু স্তৰ অনুসৰি নেওতা অনুশীলন কৰক।',
+    },
+    subject: { en: 'Math', hi: 'गणित', as: 'গণিত' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Count the rows and columns in each array, write the product, then complete the quick table grid below.',
+      hi: 'प्रत्येक समूह की पंक्तियाँ गिनकर गुणा लिखें, फिर नीचे पहाड़े पूरे करें।',
+      as: 'প্ৰতিটো শাৰী আৰু স্তম্ভ গণি পূৰণফল লিখক, তাৰপাছত তলৰ নেওতা পূৰণ কৰক।',
+    },
+    answerHint: {
+      en: 'Starter: 6, 8, 6, 10 · Builder: 12, 12, 15, 16 · Challenge: 24, 25, 21, 24.',
+      hi: 'शुरुआती: 6, 8, 6, 10 · अभ्यास: 12, 12, 15, 16 · चुनौती: 24, 25, 21, 24।',
+      as: 'আৰম্ভণি: ৬, ৮, ৬, ১০ · অভ্যাস: ১২, ১২, ১৫, ১৬ · প্ৰত্যাহ্বান: ২৪, ২৫, ২১, ২৪।',
+    },
+  },
+  {
+    id: 'fractions-money-sheet',
+    filter: 'math',
+    ages: ['6-7', '8'],
+    level: 'challenge',
+    emoji: '🍕',
+    pastelBg: 'bg-[#FEF3C7]',
+    title: {
+      en: 'Fractions & Indian Rupee Math',
+      hi: 'भिन्न (Fractions) और रुपये का हिसाब',
+      as: 'ভগ্নাংশ আৰু টকা-পইচাৰ হিচাপ',
+    },
+    description: {
+      en: 'Shade halves, quarters & thirds on visual fraction bars and add Indian Rupee (₹) coins and notes.',
+      hi: 'आधा, चौथाई व तिहाई भाग रंगें और भारतीय रुपये (₹) के सिक्के व नोट जोड़ें।',
+      as: 'আধা, এক-চতুৰ্থাংশ আৰু এক-তৃতীয়াংশ ৰং দিয়ক আৰু ভাৰতীয় টকা (₹) গণনা কৰক।',
+    },
+    subject: { en: 'Math', hi: 'गणित', as: 'গণিত' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Shade the exact fraction shown on each bar, then calculate every Rupee coin total carefully.',
+      hi: 'दिए गए भिन्न के अनुसार खाने रंगें और नीचे हर रुपये का योग लिखें।',
+      as: 'প্ৰতিটো ভগ্নাংশ অনুসৰি খণ্ড ৰং দিয়ক আৰু তলৰ টকাৰ যোগফল লিখক।',
+    },
+    answerHint: {
+      en: 'Starter sums: ₹10, ₹12, ₹8 · Builder: ₹35, ₹30, ₹27 · Challenge: ₹65, ₹90, ₹60.',
+      hi: 'शुरुआती: ₹10, ₹12, ₹8 · अभ्यास: ₹35, ₹30, ₹27 · चुनौती: ₹65, ₹90, ₹60।',
+      as: 'আৰম্ভণি: ₹১০, ₹১২, ₹৮ · অভ্যাস: ₹৩৫, ₹৩০, ₹২৭ · প্ৰত্যাহ্বান: ₹৬৫, ₹৯০, ₹৬০।',
+    },
+  },
+  {
+    id: 'reading-grammar-sheet',
+    filter: 'english',
+    ages: ['6-7', '8'],
+    level: 'challenge',
+    emoji: '📖',
+    pastelBg: 'bg-[#EDE9FE]',
+    title: {
+      en: 'Reading Comprehension & Grammar Sort',
+      hi: 'पठन बोध और व्याकरण अभ्यास',
+      as: 'পাঠ বুজা আৰু ব্যাকৰণ অনুশীলন',
+    },
+    description: {
+      en: 'Read a cheerful short passage, answer comprehension questions, and sort Nouns, Verbs & Adjectives.',
+      hi: 'छोटी कहानी पढ़कर प्रश्नों के उत्तर लिखें और संज्ञा, क्रिया व विशेषण छाँटें।',
+      as: 'চুটি গল্পটো পঢ়ি প্ৰশ্নৰ উত্তৰ লিখক আৰু বিশেষ্য, ক্ৰিয়া ও বিশেষণ পৃথক কৰক।',
+    },
+    subject: { en: 'English', hi: 'अंग्रेज़ी', as: 'ইংৰাজী' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Read the short story aloud twice, write neat answers, then sort every word into the right grammar box.',
+      hi: 'कहानी को दो बार ध्यान से पढ़ें, उत्तर लिखें और नीचे शब्दों को सही बॉक्स में रखें।',
+      as: 'গল্পটো দুবাৰ পঢ়ি উত্তৰ লিখক আৰু তলৰ শব্দবোৰ সঠিক ব্যাকৰণৰ বাকচত লিখক।',
+    },
+    answerHint: {
+      en: 'Nouns: Garden, Butterfly, Notebook · Verbs: Jump, Draw, Smile · Adjectives: Happy, Yellow.',
+      hi: 'संज्ञा: Garden, Butterfly, Notebook · क्रिया: Jump, Draw, Smile · विशेषण: Happy, Yellow।',
+      as: 'বিশেষ্য: Garden, Butterfly, Notebook · ক্ৰিয়া: Jump, Draw, Smile · বিশেষণ: Happy, Yellow।',
+    },
+  },
+  {
+    id: 'trilingual-sentences-sheet',
+    filter: 'english',
+    ages: ['6-7', '8'],
+    level: 'builder',
+    emoji: '✍️',
+    pastelBg: 'bg-[#FFEDD5]',
+    title: {
+      en: 'Trilingual Sentence Writing (EN · HI · AS)',
+      hi: 'त्रिभाषी वाक्य लेखन (EN · HI · AS)',
+      as: 'ত্ৰিভাষিক বাক্য লিখন (EN · HI · AS)',
+    },
+    description: {
+      en: 'Read and copy four warm everyday sentences across English, Hindi, and Assamese on neat ruled lines.',
+      hi: 'अंग्रेज़ी, हिंदी और असमिया में चार सुंदर दैनिक वाक्य पढ़ें और साफ़ लिखावट में लिखें।',
+      as: 'ইংৰাজী, হিন্দী আৰু অসমীয়াত চাৰিটা ধুনীয়া দৈনন্দিন বাক্য পঢ়ি ৰেখাত লিখক।',
+    },
+    subject: { en: 'Languages', hi: 'भाषाएँ', as: 'ভাষা' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Read each sentence aloud in English, Hindi, and Assamese, then copy it neatly with proper punctuation.',
+      hi: 'हर वाक्य को तीनों भाषाओं में पढ़ें और नीचे दी गई रेखाओं पर सुंदर अक्षरों में लिखें।',
+      as: 'প্ৰতিটো বাক্য তিনিওটা ভাষাত পঢ়ি তলৰ ৰেখাত ধুনীয়াকৈ লিখক।',
+    },
+    answerHint: {
+      en: 'Check for capital letters & full stops (.) in English, and पूर्ण विराम (।) in Hindi & Assamese.',
+      hi: 'अंग्रेज़ी में बड़े अक्षर व (.) और हिंदी/असमिया में पूर्ण विराम (।) ज़रूर जाँचें।',
+      as: 'ইংৰাজীত বৰফলা আখৰ ও (.) আৰু অসমীয়া/হিন্দীত দাঁড়ি (।) ব্যৱহাৰ হৈছে নে চাওক।',
+    },
+  },
+  {
+    id: 'logic-coding-grid-sheet',
+    filter: 'puzzles',
+    ages: ['6-7', '8'],
+    level: 'challenge',
+    emoji: '🧭',
+    pastelBg: 'bg-[#FCE7F3]',
+    title: {
+      en: 'Arrow Coding Grid & Logic Riddles',
+      hi: 'तीर कोडिंग ग्रिड और तर्क पहेलियाँ',
+      as: 'কাঁড় কোডিং গ্ৰিড আৰু যুক্তি সাঁথৰ',
+    },
+    description: {
+      en: 'Write step-by-step arrow directions (↑ ↓ ← →) to guide the owl safely home plus 3 number logic riddles.',
+      hi: 'तीर के निशानों (↑ ↓ ← →) से उल्लू को घर पहुँचाएँ और नीचे की तर्क पहेलियाँ हल करें।',
+      as: 'কাঁড় চিহ্ন (↑ ↓ ← →) লিখি ফেঁচাটোক ঘৰলৈ পথ দেখুৱাওক আৰু ৩টা যুক্তি সাঁথৰ সমাধান কৰক।',
+    },
+    subject: { en: 'Puzzles', hi: 'पहेलियाँ', as: 'সাঁথৰ' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Trace a rock-free path from 🦉 to 🏡, write one arrow per box, then solve the 3 logic riddles below.',
+      hi: 'चट्टानों से बचते हुए 🦉 से 🏡 तक रास्ता चुनें, हर बॉक्स में एक तीर लिखें और पहेलियाँ हल करें।',
+      as: 'শিল এৰি 🦉-ৰ পৰা 🏡-লৈ পথ বাছনি কৰি প্ৰতিটো বাকচত কাঁড় লিখক আৰু সাঁথৰ সমাধান কৰক।',
+    },
+    answerHint: {
+      en: 'Sample path: → → ↓ ↓ ↓ → → ↓ · Riddles: 1) 32, 2) 🍌 = 3, 3) 11 children.',
+      hi: 'एक सही रास्ता: → → ↓ ↓ ↓ → → ↓ · पहेलियाँ: 1) 32, 2) 🍌 = 3, 3) 11 बच्चे।',
+      as: 'সঠিক পথ: → → ↓ ↓ ↓ → → ↓ · সাঁথৰ: ১) ৩২, ২) 🍌 = ৩, ৩) ১১ জন শিশু।',
+    },
+  },
+  {
+    id: 'water-cycle-ecosystems-sheet',
+    filter: 'science',
+    ages: ['6-7', '8'],
+    level: 'challenge',
+    emoji: '💧',
+    pastelBg: 'bg-[#CCFBF1]',
+    title: {
+      en: 'Water Cycle & Nature Food Chains',
+      hi: 'जल चक्र और प्रकृति की खाद्य श्रृंखला',
+      as: 'জলচক্ৰ আৰু প্ৰকৃতিৰ খাদ্য-শৃংখল',
+    },
+    description: {
+      en: 'Label all 4 stages of the Water Cycle, complete two animal food chains, and write water-saving habits.',
+      hi: 'जल चक्र के 4 चरण लिखें, खाद्य श्रृंखला पूरी करें और पानी बचाने के उपाय लिखें।',
+      as: 'জলচক্ৰৰ ৪টা স্তৰ লিখক, খাদ্য-শৃংখল সম্পূৰ্ণ কৰক আৰু পানী সঞ্চয়ৰ উপায় লিখক।',
+    },
+    subject: { en: 'Science', hi: 'विज्ञान', as: 'বিজ্ঞান' },
+    ageRange: AGE_6_8,
+    sheetInstruction: {
+      en: 'Use the word bank to label the 4 Water Cycle stages, then finish both food chains below.',
+      hi: 'शब्द बॉक्स से जल चक्र के चारों नाम लिखें और नीचे खाद्य श्रृंखला पूरी करें।',
+      as: 'শব্দ-ভঁৰালৰ সহায়ত জলচক্ৰৰ ৪টা স্তৰ লিখক আৰু তলৰ খাদ্য-শৃংখল পূৰণ কৰক।',
+    },
+    answerHint: {
+      en: 'Stages: 1. Evaporation, 2. Condensation, 3. Precipitation, 4. Collection · Food Chains: Fox, Owl.',
+      hi: 'चरण: Evaporation, Condensation, Precipitation, Collection · खाद्य श्रृंखला: Fox, Owl।',
+      as: 'স্তৰ: Evaporation, Condensation, Precipitation, Collection · খাদ্য-শৃংখল: Fox, Owl।',
+    },
+  },
 ];
+
+export const WORKSHEETS_CATALOG: WorksheetCatalogItem[] = RAW_WORKSHEETS_CATALOG.map((item) => ({
+  ...item,
+  level: item.level ?? WORKSHEET_DEFAULT_LEVELS[item.id],
+}));
 
 export function getWorksheetById(id: WorksheetId): WorksheetCatalogItem {
   return WORKSHEETS_CATALOG.find((w) => w.id === id) ?? WORKSHEETS_CATALOG[0];
@@ -524,6 +775,7 @@ export function getWorksheetById(id: WorksheetId): WorksheetCatalogItem {
 export function filterWorksheets(params: {
   filter?: WorksheetFilterCategory;
   age?: AgeBand | 'all';
+  level?: WorksheetLevel | 'all';
 }): WorksheetCatalogItem[] {
   return WORKSHEETS_CATALOG.filter((item) => {
     if (params.filter && params.filter !== 'all' && item.filter !== params.filter) {
@@ -532,6 +784,172 @@ export function filterWorksheets(params: {
     if (params.age && params.age !== 'all' && !item.ages.includes(params.age)) {
       return false;
     }
+    if (params.level && params.level !== 'all' && item.level !== params.level) {
+      return false;
+    }
     return true;
   });
 }
+
+export interface LevelBonusTask {
+  heading: string;
+  prompt: string;
+  skillGoal: string;
+}
+
+export function getLevelBonusTask(
+  sheet: WorksheetCatalogItem,
+  level: WorksheetLevel,
+  language: Language
+): LevelBonusTask {
+  if (level === 'starter') {
+    return {
+      heading:
+        language === 'hi'
+          ? 'स्तर 1 बोनस (शुरुआती अभ्यास)'
+          : language === 'as'
+          ? 'স্তৰ ১ বোনাছ (আৰম্ভণি অভ্যাস)'
+          : 'Level 1 Starter Bonus',
+      prompt:
+        language === 'hi'
+          ? `“${sheet.title.hi}” से अपनी पसंद का एक उदाहरण चुनें, उसे ज़ोर से बोलें और नीचे एक सुंदर चित्र या अक्षर बनाएँ।`
+          : language === 'as'
+          ? `“${sheet.title.as}” ৰ পৰা নিজৰ প্ৰিয় এটা অংশ বাছনি কৰি ডাঙৰকৈ কওক আৰু তলত আঁকক বা লিখক।`
+          : `Pick your favourite item from "${sheet.title.en}", say it aloud clearly, and copy or draw it once below.`,
+      skillGoal:
+        language === 'hi'
+          ? 'आत्मविश्वास, पहचान और पेंसिल नियंत्रण'
+          : language === 'as'
+          ? 'আত্মবিশ্বাস, চিনাক্তকৰণ আৰু পেঞ্চিল ধৰাৰ অভ্যাস'
+          : 'Foundational recognition, calm focus, and pencil control',
+    };
+  }
+
+  if (level === 'builder') {
+    return {
+      heading:
+        language === 'hi'
+          ? 'स्तर 2 बोनस (अभ्यास विस्तार)'
+          : language === 'as'
+          ? 'স্তৰ ২ বোনাছ (অভ্যাস বঢ়াওক)'
+          : 'Level 2 Builder Bonus',
+      prompt:
+        language === 'hi'
+          ? `इस शीट के विषय (${sheet.subject.hi}) पर आधारित दो नए उदाहरण या सवाल स्वयं नीचे लिखें।`
+          : language === 'as'
+          ? `এই পাতখনৰ বিষয় (${sheet.subject.as}) অনুসৰি নিজে দুটা নতুন উদাহৰণ বা প্ৰশ্ন তলত লিখক।`
+          : `Create two extra examples of your own for "${sheet.title.en}" and explain one aloud to a family member.`,
+      skillGoal:
+        language === 'hi'
+          ? 'स्वतंत्र अभ्यास और अवधारणा की समझ'
+          : language === 'as'
+          ? 'স্বাধীন অনুশীলন আৰু বিষয়ৰ স্পষ্ট ধাৰণা'
+          : 'Independent recall, neat writing, and explaining ideas aloud',
+    };
+  }
+
+  return {
+    heading:
+      language === 'hi'
+        ? 'स्तर 3 चुनौती (मास्टर टास्क)'
+        : language === 'as'
+        ? 'স্তৰ ৩ প্ৰত্যাহ্বান (মাষ্টাৰ কাৰ্য)'
+        : 'Level 3 Challenge Extension',
+    prompt:
+      language === 'hi'
+        ? `इस शीट से एक छोटा मिनी-क्विज़ (2 सवाल) बनाएँ और अपने माता-पिता या दोस्त से पूछें!`
+        : language === 'as'
+        ? `এই পাতখনৰ পৰা নিজে ২টা প্ৰশ্নৰ এটা সৰু কুইজ বনাওক আৰু অভিভাৱক বা বন্ধুক সুধক!`
+        : `Design a 2-question mini quiz based on "${sheet.title.en}", write the answers on the back, and test a parent or sibling!`,
+    skillGoal:
+      language === 'hi'
+        ? 'उच्च सोच, समस्या-समाधान और रचनात्मक अभ्यास'
+        : language === 'as'
+        ? 'উচ্চ চিন্তন, সমস্যা সমাধান আৰু সৃজনশীলতা'
+        : 'Higher-order reasoning, multi-step problem solving, and teaching back',
+  };
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function buildDownloadableWorksheetHtml(
+  sheet: WorksheetCatalogItem,
+  level: WorksheetLevel,
+  language: Language
+): string {
+  const bonus = getLevelBonusTask(sheet, level, language);
+  const levelLabel = WORKSHEET_LEVEL_META[level].label[language];
+  const answerBlock = sheet.answerHint
+    ? `<div class="box"><h3>Parent Answer Key</h3><p>${escapeHtml(sheet.answerHint[language])}</p></div>`
+    : '';
+
+  return `<!DOCTYPE html>
+<html lang="${escapeHtml(language)}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${escapeHtml(sheet.title[language])} — LittleSteps Learning</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; max-width: 780px; margin: 24px auto; padding: 24px; line-height: 1.55; }
+  header { border-bottom: 2px solid #cbd5e1; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; gap: 16px; }
+  h1 { margin: 4px 0; font-size: 24px; }
+  .pill { display: inline-block; border: 1px solid #94a3b8; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .box { border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 14px 16px; margin: 16px 0; background: #fffdf8; }
+  .lines { margin: 18px 0; }
+  .line { border-bottom: 1px dashed #94a3b8; height: 34px; }
+  footer { margin-top: 28px; border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
+  @media print { body { margin: 0; padding: 12px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#475569;">LittleSteps Learning · ${escapeHtml(sheet.subject[language])} · ${escapeHtml(sheet.ageRange[language])}</div>
+      <h1>${escapeHtml(sheet.emoji)} ${escapeHtml(sheet.title[language])}</h1>
+      <span class="pill">${escapeHtml(levelLabel)}</span>
+    </div>
+    <div style="font-size:13px;font-weight:600;min-width:190px;text-align:right;">
+      <div>Name: ____________________</div>
+      <div style="margin-top:8px;">Date: _____________________</div>
+    </div>
+  </header>
+
+  <div class="box">
+    <strong>Instructions:</strong> ${escapeHtml(sheet.sheetInstruction[language])}
+  </div>
+
+  <p>${escapeHtml(sheet.description[language])}</p>
+
+  <div class="lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="box">
+    <h3 style="margin:0 0 6px;">⭐ ${escapeHtml(bonus.heading)}</h3>
+    <p style="margin:0 0 10px;">${escapeHtml(bonus.prompt)}</p>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  ${answerBlock}
+
+  <footer>
+    <span>LittleSteps Learning — Free Printable Multi-Level Worksheet</span>
+    <span>Skill Focus: ${escapeHtml(bonus.skillGoal)}</span>
+  </footer>
+</body>
+</html>`;
+}
+

@@ -106,9 +106,18 @@ export type ExpandedGameId =
   | 'solar-system'
   | 'living-plants-habitats'
   | 'food-nutrition'
-  | 'helpers-safety-habits';
+  | 'helpers-safety-habits'
+  // Advanced Adaptive Learning Games for Ages 6–8 (4 new)
+  | 'adaptive-mental-math'
+  | 'adaptive-reading-grammar'
+  | 'adaptive-fractions-money'
+  | 'adaptive-science-logic';
 
 export type GameId = ExistingGameId | ExpandedGameId;
+
+export type AdaptiveTier = 1 | 2 | 3;
+
+export type WorksheetLevel = 'starter' | 'builder' | 'challenge';
 
 export type ExistingWorksheetId =
   | 'number-tracing'
@@ -136,7 +145,14 @@ export type ExpandedWorksheetId =
   | 'garden-maze-sudoku-sheet'
   | 'animal-habitats-sheet'
   | 'plant-body-senses-sheet'
-  | 'solar-safety-habits-sheet';
+  | 'solar-safety-habits-sheet'
+  // Upper-Level Multi-Level Worksheets (6 new for Ages 6–8)
+  | 'multiplication-arrays-sheet'
+  | 'fractions-money-sheet'
+  | 'reading-grammar-sheet'
+  | 'trilingual-sentences-sheet'
+  | 'logic-coding-grid-sheet'
+  | 'water-cycle-ecosystems-sheet';
 
 export type WorksheetId = ExistingWorksheetId | ExpandedWorksheetId;
 

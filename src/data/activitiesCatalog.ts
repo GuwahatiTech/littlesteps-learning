@@ -15,6 +15,7 @@ export interface ActivityCatalogItem {
   pastelBg: string;
   borderClass: string;
   isExisting?: boolean;
+  isAdaptive?: boolean;
   title: LocalizedText;
   shortDesc: LocalizedText;
   instruction: LocalizedText;
@@ -1290,6 +1291,116 @@ export const ACTIVITIES_CATALOG: ActivityCatalogItem[] = [
     categoryLabel: { en: 'Science & GK', hi: 'सामान्य ज्ञान', as: 'সাধাৰণ জ্ঞান' },
     ageRange: AGE_4_8,
   },
+
+  // ================= ADAPTIVE GAMES FOR AGES 6–8 (4) =================
+  {
+    id: 'adaptive-mental-math',
+    centre: 'number-centre',
+    categories: ['mathematics'],
+    ages: ['6-7', '8'],
+    emoji: '🚀',
+    pastelBg: 'bg-[#E0F2FE]',
+    borderClass: 'border-sky-200',
+    isAdaptive: true,
+    title: {
+      en: 'Adaptive Mental Math Quest',
+      hi: 'एडेप्टिव मानसिक गणित अभियान',
+      as: 'এডাপ্টিভ মানসিক গণিত অভিযান',
+    },
+    shortDesc: {
+      en: 'Smart 3-tier math challenges (addition, multiplication & word puzzles) that gently adapt to your pace.',
+      hi: '3-स्तरीय गणित चुनौती (जोड़, गुणा और शब्द पहेलियाँ) जो बच्चे की गति के अनुसार बदलती है।',
+      as: '৩টা স্তৰৰ গণিত প্ৰত্যাহ্বান (যোগ, পূৰণ আৰু শব্দ সমস্যা) যি শিশুৰ গতি অনুসৰি আগবাঢ়ে।',
+    },
+    instruction: {
+      en: 'Answer 2 in a row to level up from Warm-Up → Explorer → Master! Tap Show Clue anytime.',
+      hi: 'लगातार 2 सही उत्तर देकर अगले स्तर पर पहुँचें! कभी भी संकेत (Clue) देखें।',
+      as: 'একেৰাহে ২টা শুদ্ধ উত্তৰ দি পৰৱৰ্তী স্তৰলৈ যাওক! প্ৰয়োজনত ইংগিত চাওক।',
+    },
+    categoryLabel: { en: 'Adaptive 6–8 · Math', hi: 'एडेप्टिव 6–8 · गणित', as: 'এডাপ্টিভ ৬–৮ · গণিত' },
+    ageRange: AGE_6_8,
+  },
+  {
+    id: 'adaptive-reading-grammar',
+    centre: 'language-centre',
+    categories: ['english'],
+    ages: ['6-7', '8'],
+    emoji: '📖',
+    pastelBg: 'bg-[#EDE9FE]',
+    borderClass: 'border-violet-200',
+    isAdaptive: true,
+    title: {
+      en: 'Adaptive Reading & Grammar Lab',
+      hi: 'एडेप्टिव पठन और व्याकरण लैब',
+      as: 'এডাপ্টিভ পাঠ আৰু ব্যাকৰণ কেন্দ্ৰ',
+    },
+    shortDesc: {
+      en: 'Story comprehension, nouns/verbs/adjectives, synonyms & punctuation that grow smarter with every round.',
+      hi: 'कहानी समझ, संज्ञा-क्रिया-विशेषण और समानार्थी शब्दों का स्तर-अनुसार अभ्यास।',
+      as: 'গল্প বুজা, বিশেষ্য-ক্ৰিয়া-বিশেষণ আৰু সমাৰ্থক শব্দৰ স্তৰ অনুসৰি অভ্যাস।',
+    },
+    instruction: {
+      en: 'Read each short passage calmly and choose the best answer — difficulty adapts smoothly with you!',
+      hi: 'छोटी कहानी ध्यान से पढ़ें और सही उत्तर चुनें — स्तर अपने आप आपके साथ बढ़ेगा।',
+      as: 'চুটি পাঠটো মনোযোগেৰে পঢ়ি সঠিক উত্তৰ বাছনি কৰক — স্তৰ নিজে আগবাঢ়িব।',
+    },
+    categoryLabel: { en: 'Adaptive 6–8 · Reading', hi: 'एडेप्टिव 6–8 · भाषा', as: 'এডাপ্টিভ ৬–৮ · ভাষা' },
+    ageRange: AGE_6_8,
+  },
+  {
+    id: 'adaptive-fractions-money',
+    centre: 'number-centre',
+    categories: ['mathematics'],
+    ages: ['6-7', '8'],
+    emoji: '🍕',
+    pastelBg: 'bg-[#FEF3C7]',
+    borderClass: 'border-amber-200',
+    isAdaptive: true,
+    title: {
+      en: 'Adaptive Fractions & Rupee Shop',
+      hi: 'एडेप्टिव भिन्न और रुपया दुकान',
+      as: 'এডাপ্টিভ ভগ্নাংশ আৰু টকাৰ দোকান',
+    },
+    shortDesc: {
+      en: 'Explore pizza halves, quarters, thirds & Indian Rupee (₹) shopping change across 3 smart difficulty tiers.',
+      hi: 'पिज़्ज़ा के आधे-चौथाई भाग और भारतीय रुपये (₹) के लेन-देन का 3-स्तरीय स्मार्ट अभ्यास।',
+      as: 'ভগ্নাংশ (১/২, ১/৪, ৩/৪) আৰু ভাৰতীয় টকা (₹) হিচাপৰ ৩টা স্তৰৰ স্মাৰ্ট খেল।',
+    },
+    instruction: {
+      en: 'Solve real-life fraction & Rupee shop puzzles — no timer, with step-by-step clues!',
+      hi: 'भिन्न और रुपये की आसान पहेलियाँ हल करें — बिना किसी टाइमर के।',
+      as: 'ভগ্নাংশ আৰু টকা-পইচাৰ সাঁথৰ সমাধান কৰক — কোনো সময়সীমা নাই।',
+    },
+    categoryLabel: { en: 'Adaptive 6–8 · Math', hi: 'एडेप्टिव 6–8 · गणित', as: 'এডাপ্টিভ ৬–৮ · গণিত' },
+    ageRange: AGE_6_8,
+  },
+  {
+    id: 'adaptive-science-logic',
+    centre: 'science-gk',
+    categories: ['science', 'puzzles'],
+    ages: ['6-7', '8'],
+    emoji: '🔬',
+    pastelBg: 'bg-[#CCFBF1]',
+    borderClass: 'border-teal-200',
+    isAdaptive: true,
+    title: {
+      en: 'Adaptive Science & Logic Detective',
+      hi: 'एडेप्टिव विज्ञान और तर्क जासूस',
+      as: 'এডাপ্টিভ বিজ্ঞান আৰু যুক্তি অনুসন্ধান',
+    },
+    shortDesc: {
+      en: 'Water cycle, ecosystems, space facts, and clever deduction riddles tailored for curious 6–8 year olds.',
+      hi: 'जल चक्र, अंतरिक्ष, खाद्य श्रृंखला और चतुर तर्क पहेलियाँ जो 6–8 वर्ष के बच्चों के साथ बढ़ती हैं।',
+      as: 'জলচক্ৰ, মহাকাশ, খাদ্য-শৃংখল আৰু যুক্তি সাঁথৰ ৬–৮ বছৰীয়া কৌতূহলী শিশুৰ বাবে।',
+    },
+    instruction: {
+      en: 'Put on your detective hat! Use clues to solve science mysteries and climb up to Master tier.',
+      hi: 'विज्ञान और तर्क के रहस्य सुलझाएँ और मास्टर स्तर तक पहुँचें!',
+      as: 'বিজ্ঞান আৰু যুক্তিৰ ৰহস্য সমাধান কৰি মাষ্টাৰ স্তৰলৈ আগবাঢ়ক!',
+    },
+    categoryLabel: { en: 'Adaptive 6–8 · Science', hi: 'एडेप्टिव 6–8 · विज्ञान', as: 'এডাপ্টিভ ৬–৮ · বিজ্ঞান' },
+    ageRange: AGE_6_8,
+  },
 ];
 
 export function getActivityById(id: GameId): ActivityCatalogItem {
@@ -1304,6 +1415,7 @@ export function filterActivities(params: {
   centre?: LearningCentreId | 'all';
   category?: CategoryId | 'all';
   age?: AgeBand | 'all';
+  adaptiveOnly?: boolean;
 }): ActivityCatalogItem[] {
   return ACTIVITIES_CATALOG.filter((item) => {
     if (params.centre && params.centre !== 'all' && item.centre !== params.centre) {
@@ -1317,6 +1429,9 @@ export function filterActivities(params: {
       return false;
     }
     if (params.age && params.age !== 'all' && !item.ages.includes(params.age)) {
+      return false;
+    }
+    if (params.adaptiveOnly && !item.isAdaptive) {
       return false;
     }
     return true;

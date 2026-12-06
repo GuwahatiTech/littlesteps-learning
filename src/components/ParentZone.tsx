@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, Clock, Printer, ShieldCheck } from 'lucide-react';
-import { Language } from '../types/learning';
+import { BookOpen, CheckCircle2, Clock, Printer, ShieldCheck, Sparkles } from 'lucide-react';
+import { GameId, Language, WorksheetId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 import { MamaBearIllustration } from './StorybookIllustrations';
+import { WeeklyLearningPlanner } from './WeeklyLearningPlanner';
 
 interface ParentZoneProps {
   language: Language;
   onOpenWorksheets: () => void;
   onOpenGames: () => void;
+  onLaunchGame?: (id: GameId) => void;
+  onOpenWorksheet?: (id: WorksheetId) => void;
 }
 
 export function ParentZone({
   language,
   onOpenWorksheets,
   onOpenGames,
+  onLaunchGame,
+  onOpenWorksheet,
 }: ParentZoneProps) {
   const t = TRANSLATIONS[language];
   const [selectedAge, setSelectedAge] = useState<'4-5' | '5-6' | '6-8'>('4-5');
@@ -61,6 +66,15 @@ export function ParentZone({
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
+        {/* Structured Age-Wise Weekly Home Learning Planner */}
+        <section aria-label="Structured age-wise weekly home learning planner">
+          <WeeklyLearningPlanner
+            language={language}
+            onLaunchGame={onLaunchGame}
+            onOpenWorksheet={onOpenWorksheet}
+          />
+        </section>
+
         {/* Age-Wise Learning Guidance */}
         <section>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -214,24 +228,58 @@ export function ParentZone({
               </ul>
             </div>
 
-            <div className="bg-[#FFF9EC] rounded-3xl border border-amber-200 p-6 sm:p-8">
-              <p className="text-xs font-bold text-amber-800 mb-1">
-                {t.parentZone.premiumPlanBadge}
-              </p>
-              <h3 className="font-display text-2xl font-extrabold text-slate-900">
-                {t.parentZone.premiumPlanTitle}
-              </h3>
-              <ul className="mt-5 space-y-3">
-                {t.parentZone.premiumPlanItems.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-slate-700">
-                    <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="text-sm sm:text-base">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 pt-4 border-t border-amber-200/70 text-xs font-semibold text-amber-900">
-                {t.parentZone.premiumNotice}
-              </p>
+            <div className="bg-[#FFF9EC] rounded-3xl border-2 border-amber-300 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-900 mb-1">
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {language === 'hi'
+                      ? 'अब सभी के लिए निःशुल्क उपलब्ध'
+                      : language === 'as'
+                      ? 'এতিয়া সকলোৰে বাবে বিনামূলীয়াকৈ উপলব্ধ'
+                      : 'Now Live & Free For Every Family'}
+                  </span>
+                </p>
+                <h3 className="font-display text-2xl font-extrabold text-slate-900">
+                  {language === 'hi'
+                    ? 'विस्तारित होम लर्निंग पैक'
+                    : language === 'as'
+                    ? 'সম্পূৰ্ণ ঘৰুৱা শিক্ষণ পেকেজ'
+                    : 'Expanded Home Learning Suite'}
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {t.parentZone.premiumPlanItems.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-slate-700">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="text-sm sm:text-base font-medium">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-6 pt-4 border-t border-amber-200/70 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={onOpenWorksheets}
+                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'वर्कशीट और बंडल खोलें'
+                    : language === 'as'
+                    ? 'পাত আৰু বাণ্ডিল খোলক'
+                    : 'Open 30 Worksheets & Bundles'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenGames}
+                  className="px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-xs font-bold transition-colors"
+                >
+                  {language === 'hi'
+                    ? '56 खेल और एडेप्टिव 6–8'
+                    : language === 'as'
+                    ? '৫৬টা খেল আৰু এডাপ্টিভ ৬–৮'
+                    : 'Play 56 Games & Adaptive 6–8'}
+                </button>
+              </div>
             </div>
           </div>
         </section>

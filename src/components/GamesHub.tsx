@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Play, Star } from 'lucide-react';
+import { Award, Play, Sparkles, Star } from 'lucide-react';
 import {
   AgeBand,
   CategoryId,
@@ -86,6 +86,12 @@ import {
   SolarSystemExplorerGame,
   TransportExplorerGame,
 } from './games/VisualScienceSuite';
+import {
+  AdaptiveFractionsMoneyGame,
+  AdaptiveMentalMathGame,
+  AdaptiveReadingGrammarGame,
+  AdaptiveScienceLogicGame,
+} from './games/AdaptiveGamesSuite';
 
 interface GamesHubProps {
   language: Language;
@@ -124,6 +130,7 @@ export function GamesHub({
   const t = TRANSLATIONS[language];
   const [selectedCentre, setSelectedCentre] = useState<LearningCentreId | 'all'>('all');
   const [selectedAge, setSelectedAge] = useState<AgeBand | 'all'>('all');
+  const [adaptiveOnly, setAdaptiveOnly] = useState(false);
 
   // If a game is currently open, render its playable stage
   if (activeGame) {
@@ -337,6 +344,44 @@ export function GamesHub({
         return <FoodNutritionGame {...commonProps} />;
       case 'helpers-safety-habits':
         return <HelpersSafetyHabitsGame {...commonProps} />;
+
+      // Adaptive Learning Games for Ages 6–8 (4 new)
+      case 'adaptive-mental-math':
+        return (
+          <AdaptiveMentalMathGame
+            language={language}
+            bestScore={best}
+            onBack={onExitGame}
+            onComplete={finish}
+          />
+        );
+      case 'adaptive-reading-grammar':
+        return (
+          <AdaptiveReadingGrammarGame
+            language={language}
+            bestScore={best}
+            onBack={onExitGame}
+            onComplete={finish}
+          />
+        );
+      case 'adaptive-fractions-money':
+        return (
+          <AdaptiveFractionsMoneyGame
+            language={language}
+            bestScore={best}
+            onBack={onExitGame}
+            onComplete={finish}
+          />
+        );
+      case 'adaptive-science-logic':
+        return (
+          <AdaptiveScienceLogicGame
+            language={language}
+            bestScore={best}
+            onBack={onExitGame}
+            onComplete={finish}
+          />
+        );
     }
   }
 
@@ -346,6 +391,7 @@ export function GamesHub({
     centre: selectedCentre,
     category: selectedCategory,
     age: selectedAge,
+    adaptiveOnly,
   });
 
   const handleSelectCentre = (centreId: LearningCentreId | 'all') => {
@@ -534,7 +580,7 @@ export function GamesHub({
         ))}
       </div>
 
-      {/* Age Filter Row */}
+      {/* Age & Adaptive Filter Row */}
       <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Age group filters">
         {ageLabels.map((a) => (
           <button
@@ -551,12 +597,41 @@ export function GamesHub({
             {a.label}
           </button>
         ))}
+
+        <button
+          type="button"
+          onClick={() => {
+            const next = !adaptiveOnly;
+            setAdaptiveOnly(next);
+            if (next) {
+              setSelectedCentre('all');
+              onSelectCategory('all');
+              setSelectedAge('all');
+            }
+          }}
+          aria-pressed={adaptiveOnly}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
+            adaptiveOnly
+              ? 'bg-violet-700 text-white border-violet-700 shadow-xs'
+              : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>
+            {language === 'hi'
+              ? 'एडेप्टिव 6–8 (4)'
+              : language === 'as'
+              ? 'এডাপ্টিভ ৬–৮ (৪)'
+              : 'Adaptive 6–8 (4)'}
+          </span>
+        </button>
+
         <span className="ml-auto text-xs font-bold text-slate-500">
           {filteredActivities.length} / {ACTIVITIES_CATALOG.length}
         </span>
       </div>
 
-      {/* Activities Grid (All 52 Games) */}
+      {/* Activities Grid (All 56 Games) */}
       <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredActivities.map((card) => {
           const record = scores[card.id];
@@ -601,9 +676,17 @@ export function GamesHub({
                   )}
                 </div>
 
-                <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                  {card.categoryLabel[language]} · {card.ageRange[language]} · {t.gameUi.freeLabel}
-                </p>
+                <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <p className="text-xs font-semibold text-slate-500">
+                    {card.categoryLabel[language]} · {card.ageRange[language]} · {t.gameUi.freeLabel}
+                  </p>
+                  {card.isAdaptive && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-50 border border-violet-200 text-[11px] font-extrabold text-violet-800">
+                      <Sparkles className="w-3 h-3" aria-hidden="true" />
+                      {language === 'hi' ? 'एडेप्टिव' : language === 'as' ? 'এডাপ্টিভ' : 'Adaptive'}
+                    </span>
+                  )}
+                </div>
                 <h2 className="font-display text-xl font-extrabold text-slate-900">
                   {card.title[language]}
                 </h2>

@@ -1,19 +1,34 @@
-import React, { useState } from 'react';
-import { ArrowLeft, Printer } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, CheckSquare, Download, Printer } from 'lucide-react';
 import {
   AgeBand,
   ExpandedWorksheetId,
+  GameId,
   Language,
   WorksheetFilterCategory,
   WorksheetId,
+  WorksheetLevel,
 } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 import {
+  buildDownloadableWorksheetHtml,
   filterWorksheets,
   getWorksheetById,
+  WORKSHEET_LEVEL_META,
   WORKSHEETS_CATALOG,
 } from '../data/worksheetsCatalog';
+import { type SeasonalBundle } from '../data/seasonalBundles';
 import { ExpandedWorksheetBody } from './ExpandedWorksheetBodies';
+import {
+  isNewMultiLevelWorksheet,
+  MultiLevelWorksheetBody,
+  MultiLevelWorksheetExtras,
+} from './MultiLevelWorksheetAdditions';
+import {
+  SeasonalBundlePreview,
+  SeasonalBundlesSection,
+  triggerHtmlDownload,
+} from './SeasonalBundlesSection';
 import {
   BrandLogoMark,
   CountableObjectIcon,
@@ -24,14 +39,17 @@ interface WorksheetsLibraryProps {
   language: Language;
   activeWorksheet: WorksheetId | null;
   onSelectWorksheet: (id: WorksheetId | null) => void;
+  onLaunchGame?: (id: GameId) => void;
 }
 
 function PrintableWorksheetBody({
   worksheetId,
   language,
+  level,
 }: {
   worksheetId: WorksheetId;
   language: Language;
+  level: WorksheetLevel;
 }) {
   if (worksheetId === 'number-tracing') {
     const rows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -261,6 +279,16 @@ function PrintableWorksheetBody({
     );
   }
 
+  if (isNewMultiLevelWorksheet(worksheetId)) {
+    return (
+      <MultiLevelWorksheetBody
+        id={worksheetId}
+        language={language}
+        level={level}
+      />
+    );
+  }
+
   return (
     <ExpandedWorksheetBody
       worksheetId={worksheetId as ExpandedWorksheetId}
@@ -273,17 +301,49 @@ export function WorksheetsLibrary({
   language,
   activeWorksheet,
   onSelectWorksheet,
+  onLaunchGame,
 }: WorksheetsLibraryProps) {
   const t = TRANSLATIONS[language];
   const [filter, setFilter] = useState<WorksheetFilterCategory>('all');
   const [ageFilter, setAgeFilter] = useState<AgeBand | 'all'>('all');
+  const [levelFilter, setLevelFilter] = useState<WorksheetLevel | 'all'>('all');
+  const [previewLevel, setPreviewLevel] = useState<WorksheetLevel>('starter');
+  const [showParentKey, setShowParentKey] = useState<boolean>(true);
+  const [activeBundle, setActiveBundle] = useState<SeasonalBundle | null>(null);
+
+  useEffect(() => {
+    if (activeWorksheet) {
+      setPreviewLevel(getWorksheetById(activeWorksheet).level);
+    }
+  }, [activeWorksheet]);
+
+  if (activeBundle && !activeWorksheet) {
+    return (
+      <SeasonalBundlePreview
+        bundle={activeBundle}
+        language={language}
+        onBack={() => setActiveBundle(null)}
+        onSelectWorksheet={(id) => {
+          setActiveBundle(null);
+          onSelectWorksheet(id);
+        }}
+        onLaunchGame={onLaunchGame}
+      />
+    );
+  }
 
   if (activeWorksheet) {
     const sheet = getWorksheetById(activeWorksheet);
+    const levelMeta = WORKSHEET_LEVEL_META[previewLevel];
+    const handleDownloadSheet = () => {
+      const html = buildDownloadableWorksheetHtml(sheet, previewLevel, language);
+      triggerHtmlDownload(`littlesteps-${sheet.id}-${previewLevel}.html`, html);
+    };
+
     return (
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         {/* Screen-only toolbar */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
           <button
             type="button"
             onClick={() => onSelectWorksheet(null)}
@@ -293,13 +353,74 @@ export function WorksheetsLibrary({
             <span>{t.worksheetUi.backToLibrary}</span>
           </button>
 
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleDownloadSheet}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-950 text-sm font-bold transition-colors"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {language === 'hi'
+                  ? 'ऑफ़लाइन डाउनलोड (.html)'
+                  : language === 'as'
+                  ? 'অফলাইন ডাউনলোড (.html)'
+                  : 'Download (.html)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-sm font-bold shadow-sm transition-colors"
+            >
+              <Printer className="w-4 h-4" aria-hidden="true" />
+              <span>{t.worksheetUi.printWorksheet}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Multi-Level Switcher & Parent Guide Toggle */}
+        <div className="no-print mb-5 rounded-2xl bg-[#FFF9EC] border border-amber-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet level switcher">
+            <span className="text-xs font-extrabold text-amber-900 mr-1">
+              {language === 'hi' ? 'प्रिंट स्तर:' : language === 'as' ? 'প্ৰিন্ট স্তৰ:' : 'Print Level:'}
+            </span>
+            {(['starter', 'builder', 'challenge'] as WorksheetLevel[]).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setPreviewLevel(lvl)}
+                aria-pressed={previewLevel === lvl}
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
+                  previewLevel === lvl
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-100'
+                }`}
+              >
+                {WORKSHEET_LEVEL_META[lvl].label[language]}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-sm font-bold shadow-sm transition-colors"
+            onClick={() => setShowParentKey((prev) => !prev)}
+            aria-pressed={showParentKey}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+              showParentKey
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+            }`}
           >
-            <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>{t.worksheetUi.printWorksheet}</span>
+            <CheckSquare className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>
+              {language === 'hi'
+                ? 'अभिभावक उत्तर कुंजी'
+                : language === 'as'
+                ? 'অভিভাৱক উত্তৰ-সংকেত'
+                : 'Parent Guide & Key'}
+            </span>
           </button>
         </div>
 
@@ -311,9 +432,16 @@ export function WorksheetsLibrary({
             <div className="flex items-center gap-3">
               <BrandLogoMark className="w-10 h-10 shrink-0" />
               <div>
-                <p className="text-xs font-bold text-slate-500">
-                  {t.brandName} · {sheet.subject[language]} · {sheet.ageRange[language]}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                  <p className="text-xs font-bold text-slate-500">
+                    {t.brandName} · {sheet.subject[language]} · {sheet.ageRange[language]}
+                  </p>
+                  <span
+                    className={`px-2 py-0.5 rounded-md border text-[11px] font-extrabold ${levelMeta.badgeClass}`}
+                  >
+                    {levelMeta.label[language]}
+                  </span>
+                </div>
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
                   {sheet.title[language]}
                 </h1>
@@ -328,7 +456,18 @@ export function WorksheetsLibrary({
             {sheet.sheetInstruction[language]}
           </p>
 
-          <PrintableWorksheetBody worksheetId={activeWorksheet} language={language} />
+          <PrintableWorksheetBody
+            worksheetId={activeWorksheet}
+            language={language}
+            level={previewLevel}
+          />
+
+          <MultiLevelWorksheetExtras
+            sheet={sheet}
+            level={previewLevel}
+            language={language}
+            showParentKey={showParentKey}
+          />
 
           <footer className="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
             <span>
@@ -341,7 +480,11 @@ export function WorksheetsLibrary({
     );
   }
 
-  const visibleWorksheets = filterWorksheets({ filter, age: ageFilter });
+  const visibleWorksheets = filterWorksheets({
+    filter,
+    age: ageFilter,
+    level: levelFilter,
+  });
 
   const subjectTabs: { id: WorksheetFilterCategory; label: string }[] = [
     { id: 'all', label: `${t.worksheetUi.filterAll} (${WORKSHEETS_CATALOG.length})` },
@@ -362,12 +505,31 @@ export function WorksheetsLibrary({
     { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : 'Age 8' },
   ];
 
+  const levelTabs: { id: WorksheetLevel | 'all'; label: string }[] = [
+    {
+      id: 'all',
+      label:
+        language === 'hi'
+          ? 'सभी स्तर (30)'
+          : language === 'as'
+          ? 'সকলো স্তৰ (৩০)'
+          : `All Levels (${WORKSHEETS_CATALOG.length})`,
+    },
+    { id: 'starter', label: WORKSHEET_LEVEL_META.starter.label[language] },
+    { id: 'builder', label: WORKSHEET_LEVEL_META.builder.label[language] },
+    { id: 'challenge', label: WORKSHEET_LEVEL_META.challenge.label[language] },
+  ];
+
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="max-w-3xl">
         <p className="text-sm font-semibold text-amber-800 mb-2">
           {t.worksheetUi.freeLibraryHeading} · {WORKSHEETS_CATALOG.length}{' '}
-          {language === 'hi' ? 'प्रिंट करने योग्य शीट' : language === 'as' ? 'প্ৰিণ্ট কৰিব পৰা পত্ৰ' : 'Printable Sheets'}
+          {language === 'hi'
+            ? 'बहु-स्तरीय प्रिंट करने योग्य शीट'
+            : language === 'as'
+            ? 'বহু-স্তৰৰ প্ৰিণ্ট কৰিব পৰা পত্ৰ'
+            : 'Multi-Level Printable Sheets'}
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
           {t.sections.worksheetsTitle}
@@ -396,8 +558,27 @@ export function WorksheetsLibrary({
         ))}
       </div>
 
+      {/* Multi-Level Filter Row */}
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet level filters">
+        {levelTabs.map((lvl) => (
+          <button
+            key={lvl.id}
+            type="button"
+            onClick={() => setLevelFilter(lvl.id)}
+            aria-pressed={levelFilter === lvl.id}
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
+              levelFilter === lvl.id
+                ? 'bg-violet-700 text-white border-violet-700'
+                : 'bg-violet-50 text-violet-900 border-violet-200 hover:bg-violet-100'
+            }`}
+          >
+            {lvl.label}
+          </button>
+        ))}
+      </div>
+
       {/* Age Filter Row */}
-      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet age filters">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet age filters">
         {ageTabs.map((a) => (
           <button
             key={a.id}
@@ -418,70 +599,61 @@ export function WorksheetsLibrary({
         </span>
       </div>
 
-      {/* Free Worksheets Grid */}
+      {/* Free Multi-Level Worksheets Grid */}
       <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visibleWorksheets.map((item) => (
-          <article
-            key={item.id}
-            className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-amber-300 transition-colors shadow-xs"
-          >
-            <div>
-              <div
-                className={`w-16 h-16 rounded-2xl ${item.pastelBg} flex items-center justify-center text-3xl mb-5`}
-                aria-hidden="true"
-              >
-                {item.emoji}
+        {visibleWorksheets.map((item) => {
+          const lvlMeta = WORKSHEET_LEVEL_META[item.level];
+          return (
+            <article
+              key={item.id}
+              className="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-amber-300 transition-colors shadow-xs"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div
+                    className={`w-14 h-14 rounded-2xl ${item.pastelBg} flex items-center justify-center text-3xl`}
+                    aria-hidden="true"
+                  >
+                    {item.emoji}
+                  </div>
+                  <span
+                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${lvlMeta.badgeClass}`}
+                  >
+                    {lvlMeta.label[language]}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-slate-500 mb-1.5">
+                  {item.subject[language]} · {item.ageRange[language]} · {t.gameUi.freeLabel}
+                </p>
+                <h2 className="font-display text-xl font-extrabold text-slate-900">
+                  {item.title[language]}
+                </h2>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  {item.description[language]}
+                </p>
               </div>
-              <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                {item.subject[language]} · {item.ageRange[language]} · {t.gameUi.freeLabel}
-              </p>
-              <h2 className="font-display text-xl font-extrabold text-slate-900">
-                {item.title[language]}
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                {item.description[language]}
-              </p>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => onSelectWorksheet(item.id)}
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
-            >
-              <Printer className="w-4 h-4" aria-hidden="true" />
-              <span>{t.worksheetUi.previewAndPrint}</span>
-            </button>
-          </article>
-        ))}
+              <button
+                type="button"
+                onClick={() => onSelectWorksheet(item.id)}
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+              >
+                <Printer className="w-4 h-4" aria-hidden="true" />
+                <span>{t.worksheetUi.previewAndPrint}</span>
+              </button>
+            </article>
+          );
+        })}
       </div>
 
-      {/* Planned Future Packs (Informational, No Payments) */}
-      <div className="mt-16 pt-12 border-t border-amber-200/70">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {t.worksheetUi.futurePacksHeading}
-          </h2>
-          <p className="mt-2 text-base text-slate-600">{t.worksheetUi.futurePacksDesc}</p>
-          <p className="mt-1.5 text-xs font-semibold text-amber-800">
-            {t.worksheetUi.comingSoonNote}
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {t.worksheetUi.futurePacks.map((pack) => (
-            <div
-              key={pack.title}
-              className="rounded-3xl bg-[#FFF9EC] border border-amber-200/80 p-6"
-            >
-              <p className="text-xs font-semibold text-amber-800 mb-2">
-                {pack.age} · {t.parentZone.premiumPlanBadge}
-              </p>
-              <h3 className="font-display text-lg font-extrabold text-slate-900">{pack.title}</h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{pack.detail}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Live Downloadable Themed Seasonal Activity Bundles */}
+      <SeasonalBundlesSection
+        language={language}
+        onSelectBundle={(bundle) => {
+          setActiveBundle(bundle);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
     </section>
   );
 }

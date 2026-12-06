@@ -44,15 +44,15 @@ import {
   getUnlockedBadges,
 } from './rewardsLogic.ts';
 
-test('Catalog has 52 unique interactive activities across 7 learning centres and 24 unique worksheets', () => {
-  assert.equal(ACTIVITIES_CATALOG.length, 52);
+test('Catalog has 56 unique interactive activities across 7 learning centres and 30 unique worksheets', () => {
+  assert.equal(ACTIVITIES_CATALOG.length, 56);
   assert.equal(LEARNING_CENTRES.length, 7);
   const gameIds = new Set(ACTIVITIES_CATALOG.map((a) => a.id));
-  assert.equal(gameIds.size, 52);
+  assert.equal(gameIds.size, 56);
 
-  assert.equal(WORKSHEETS_CATALOG.length, 24);
+  assert.equal(WORKSHEETS_CATALOG.length, 30);
   const wsIds = new Set(WORKSHEETS_CATALOG.map((w) => w.id));
-  assert.equal(wsIds.size, 24);
+  assert.equal(wsIds.size, 30);
 
   assert.ok(filterActivities({ centre: 'drawing-studio' }).length >= 4);
   assert.ok(filterActivities({ age: '4-5' }).length > 10);

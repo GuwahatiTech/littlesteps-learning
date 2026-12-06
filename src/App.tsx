@@ -445,6 +445,7 @@ export default function App() {
             language={language}
             activeWorksheet={activeWorksheet}
             onSelectWorksheet={setActiveWorksheet}
+            onLaunchGame={handleLaunchGame}
           />
         )}
 
@@ -453,6 +454,8 @@ export default function App() {
             language={language}
             onOpenWorksheets={() => navigate('worksheets')}
             onOpenGames={handleStartLearning}
+            onLaunchGame={handleLaunchGame}
+            onOpenWorksheet={handleOpenWorksheet}
           />
         )}
 

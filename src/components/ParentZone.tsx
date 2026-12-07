@@ -274,10 +274,10 @@ export function ParentZone({
                   className="px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-xs font-bold transition-colors"
                 >
                   {language === 'hi'
-                    ? '56 खेल और एडेप्टिव 6–8'
+                    ? '106 खेल और गतिविधियाँ खोलें'
                     : language === 'as'
-                    ? '৫৬টা খেল আৰু এডাপ্টিভ ৬–৮'
-                    : 'Play 56 Games & Adaptive 6–8'}
+                    ? '১০৬টা খেল আৰু কাৰ্যকলাপ খোলক'
+                    : 'Play 106 Games & Activities'}
                 </button>
               </div>
             </div>

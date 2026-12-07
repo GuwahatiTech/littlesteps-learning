@@ -113,7 +113,69 @@ export type ExpandedGameId =
   | 'adaptive-fractions-money'
   | 'adaptive-science-logic';
 
-export type GameId = ExistingGameId | ExpandedGameId;
+export type NewGameId =
+  // 5 Sorting Bucket Games
+  | 'sort-fruits-veggies'
+  | 'sort-living-nonliving'
+  | 'sort-land-water-air'
+  | 'sort-even-odd'
+  | 'sort-healthy-treats'
+  // 7 Builder & Pair-Match Games
+  | 'word-scramble-animals'
+  | 'word-scramble-nature'
+  | 'make-ten-pairs'
+  | 'make-twenty-pairs'
+  | 'opposite-pairs-match'
+  | 'animal-baby-match'
+  | 'animal-sound-match'
+  // 8 Custom Visual & Brain Challenge Games
+  | 'number-line-hopper'
+  | 'place-value-blocks'
+  | 'balance-scale-math'
+  | 'shape-tangram-count'
+  | 'emoji-code-breaker'
+  | 'rhyme-catcher-game'
+  | 'calendar-days-months'
+  | 'compound-word-fusion';
+
+export type NewActivityId =
+  // 12 Interactive Tap-to-Discover Picture Boards
+  | 'act-wild-animals'
+  | 'act-farm-animals'
+  | 'act-sea-creatures'
+  | 'act-indian-birds'
+  | 'act-flowers-garden'
+  | 'act-musical-instruments'
+  | 'act-indian-festivals'
+  | 'act-community-places'
+  | 'act-kitchen-foods'
+  | 'act-clothes-seasons'
+  | 'act-sports-play'
+  | 'act-earth-landforms'
+  // 10 Guided Life-Skill, Sequence & Eco Activities
+  | 'act-good-manners'
+  | 'act-feelings-emotions'
+  | 'act-daily-routine'
+  | 'act-life-cycle-butterfly'
+  | 'act-life-cycle-plant'
+  | 'act-water-saving'
+  | 'act-recycle-sort'
+  | 'act-home-safety'
+  | 'act-action-verbs'
+  | 'act-prepositions-play'
+  // 8 Trilingual Language, Number & Creative Studio Activities
+  | 'act-hindi-numbers'
+  | 'act-assamese-numbers'
+  | 'act-hindi-two-letter-words'
+  | 'act-assamese-two-letter-words'
+  | 'act-english-sight-words'
+  | 'act-trilingual-greetings'
+  | 'act-color-mixing-lab'
+  | 'act-rhythm-xylophone';
+
+export type GameId = ExistingGameId | ExpandedGameId | NewGameId | NewActivityId;
+
+export type ActivityContentKind = 'game' | 'activity';
 
 export type AdaptiveTier = 1 | 2 | 3;
 

@@ -1,10 +1,13 @@
 import {
+  ActivityContentKind,
   AgeBand,
   CategoryId,
   GameId,
   LearningCentreId,
   LocalizedText,
 } from '../types/learning';
+import { NEW_GAMES_CATALOG } from './newGamesBank';
+import { NEW_ACTIVITIES_CATALOG } from './newActivitiesBank';
 
 export interface ActivityCatalogItem {
   id: GameId;
@@ -16,6 +19,7 @@ export interface ActivityCatalogItem {
   borderClass: string;
   isExisting?: boolean;
   isAdaptive?: boolean;
+  contentKind?: ActivityContentKind;
   title: LocalizedText;
   shortDesc: LocalizedText;
   instruction: LocalizedText;
@@ -1401,6 +1405,9 @@ export const ACTIVITIES_CATALOG: ActivityCatalogItem[] = [
     categoryLabel: { en: 'Adaptive 6–8 · Science', hi: 'एडेप्टिव 6–8 · विज्ञान', as: 'এডাপ্টিভ ৬–৮ · বিজ্ঞান' },
     ageRange: AGE_6_8,
   },
+  // ================= 20 NEW PLAYABLE GAMES & 30 NEW INTERACTIVE ACTIVITIES =================
+  ...NEW_GAMES_CATALOG,
+  ...NEW_ACTIVITIES_CATALOG,
 ];
 
 export function getActivityById(id: GameId): ActivityCatalogItem {
@@ -1416,7 +1423,10 @@ export function filterActivities(params: {
   category?: CategoryId | 'all';
   age?: AgeBand | 'all';
   adaptiveOnly?: boolean;
+  contentKind?: ActivityContentKind | 'all';
+  searchQuery?: string;
 }): ActivityCatalogItem[] {
+  const query = params.searchQuery?.trim().toLowerCase() ?? '';
   return ACTIVITIES_CATALOG.filter((item) => {
     if (params.centre && params.centre !== 'all' && item.centre !== params.centre) {
       return false;
@@ -1433,6 +1443,30 @@ export function filterActivities(params: {
     }
     if (params.adaptiveOnly && !item.isAdaptive) {
       return false;
+    }
+    if (params.contentKind && params.contentKind !== 'all') {
+      const itemKind: ActivityContentKind = item.contentKind ?? 'game';
+      if (itemKind !== params.contentKind) {
+        return false;
+      }
+    }
+    if (query) {
+      const haystack = [
+        item.title.en,
+        item.title.hi,
+        item.title.as,
+        item.shortDesc.en,
+        item.shortDesc.hi,
+        item.shortDesc.as,
+        item.categoryLabel.en,
+        item.categoryLabel.hi,
+        item.categoryLabel.as,
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(query)) {
+        return false;
+      }
     }
     return true;
   });

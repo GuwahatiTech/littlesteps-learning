@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Award, Play, Sparkles, Star } from 'lucide-react';
+import { Award, Play, Search, Sparkles, Star, X } from 'lucide-react';
 import {
+  ActivityContentKind,
   AgeBand,
   CategoryId,
   GameId,
   Language,
   LearningCentreId,
+  NewActivityId,
+  NewGameId,
   ScoreMap,
 } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -92,6 +95,21 @@ import {
   AdaptiveReadingGrammarGame,
   AdaptiveScienceLogicGame,
 } from './games/AdaptiveGamesSuite';
+import { NewGameRouter } from './games/NewGamesSuite';
+import { NewActivityRouter } from './games/NewActivitiesSuite';
+import { NEW_GAMES_CATALOG } from '../data/newGamesBank';
+import { NEW_ACTIVITIES_CATALOG } from '../data/newActivitiesBank';
+
+const NEW_GAME_ID_SET = new Set<string>(NEW_GAMES_CATALOG.map((g) => g.id));
+const NEW_ACTIVITY_ID_SET = new Set<string>(NEW_ACTIVITIES_CATALOG.map((a) => a.id));
+
+function isNewGameId(id: GameId): id is NewGameId {
+  return NEW_GAME_ID_SET.has(id);
+}
+
+function isNewActivityId(id: GameId): id is NewActivityId {
+  return NEW_ACTIVITY_ID_SET.has(id);
+}
 
 interface GamesHubProps {
   language: Language;
@@ -131,6 +149,8 @@ export function GamesHub({
   const [selectedCentre, setSelectedCentre] = useState<LearningCentreId | 'all'>('all');
   const [selectedAge, setSelectedAge] = useState<AgeBand | 'all'>('all');
   const [adaptiveOnly, setAdaptiveOnly] = useState(false);
+  const [contentKind, setContentKind] = useState<ActivityContentKind | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // If a game is currently open, render its playable stage
   if (activeGame) {
@@ -142,6 +162,15 @@ export function GamesHub({
       onBack: onExitGame,
       onFinish: finish,
     };
+
+    if (isNewGameId(activeGame)) {
+      return <NewGameRouter gameId={activeGame} {...commonProps} />;
+    }
+
+    if (isNewActivityId(activeGame)) {
+      return <NewActivityRouter activityId={activeGame} {...commonProps} />;
+    }
+
     const initialScript: Language =
       selectedCategory === 'hindi'
         ? 'hi'
@@ -387,11 +416,15 @@ export function GamesHub({
 
   const totalStars = getTotalStars(scores);
   const unlockedBadges = getUnlockedBadges(scores);
+  const totalGamesCount = ACTIVITIES_CATALOG.filter((a) => (a.contentKind ?? 'game') === 'game').length;
+  const totalActivitiesCount = ACTIVITIES_CATALOG.filter((a) => a.contentKind === 'activity').length;
   const filteredActivities = filterActivities({
     centre: selectedCentre,
     category: selectedCategory,
     age: selectedAge,
     adaptiveOnly,
+    contentKind,
+    searchQuery,
   });
 
   const handleSelectCentre = (centreId: LearningCentreId | 'all') => {
@@ -580,6 +613,88 @@ export function GamesHub({
         ))}
       </div>
 
+      {/* Content Type Toggle (All / Games / Activities) + Live Search Bar */}
+      <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap items-center gap-2" role="group" aria-label="Games and Activities filter">
+          {(
+            [
+              {
+                id: 'all' as const,
+                label:
+                  language === 'hi'
+                    ? `सभी (${ACTIVITIES_CATALOG.length})`
+                    : language === 'as'
+                    ? `সকলো (${ACTIVITIES_CATALOG.length})`
+                    : `All (${ACTIVITIES_CATALOG.length})`,
+              },
+              {
+                id: 'game' as const,
+                label:
+                  language === 'hi'
+                    ? `खेल (${totalGamesCount})`
+                    : language === 'as'
+                    ? `খেল (${totalGamesCount})`
+                    : `Games (${totalGamesCount})`,
+              },
+              {
+                id: 'activity' as const,
+                label:
+                  language === 'hi'
+                    ? `गतिविधियाँ (${totalActivitiesCount})`
+                    : language === 'as'
+                    ? `কাৰ্যকলাপ (${totalActivitiesCount})`
+                    : `Activities (${totalActivitiesCount})`,
+              },
+            ]
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setContentKind(tab.id)}
+              aria-pressed={contentKind === tab.id}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-colors ${
+                contentKind === tab.id
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-80">
+          <Search
+            className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={
+              language === 'hi'
+                ? 'खेल या गतिविधि खोजें (जैसे: रंग, योग, पक्षी)...'
+                : language === 'as'
+                ? 'খেল বা কাৰ্যকলাপ বিচাৰক (যেনে: ৰং, চৰাই)...'
+                : 'Search 106 games & activities...'
+            }
+            aria-label="Search games and activities"
+            className="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#D94A2B]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Age & Adaptive Filter Row */}
       <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Age group filters">
         {ageLabels.map((a) => (
@@ -607,6 +722,7 @@ export function GamesHub({
               setSelectedCentre('all');
               onSelectCategory('all');
               setSelectedAge('all');
+              setContentKind('all');
             }
           }}
           aria-pressed={adaptiveOnly}
@@ -631,7 +747,7 @@ export function GamesHub({
         </span>
       </div>
 
-      {/* Activities Grid (All 56 Games) */}
+      {/* Activities Grid (All 106 Games & Activities) */}
       <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredActivities.map((card) => {
           const record = scores[card.id];
@@ -686,6 +802,11 @@ export function GamesHub({
                       {language === 'hi' ? 'एडेप्टिव' : language === 'as' ? 'এডাপ্টিভ' : 'Adaptive'}
                     </span>
                   )}
+                  {card.contentKind === 'activity' && (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800">
+                      {language === 'hi' ? 'गतिविधि' : language === 'as' ? 'কাৰ্যকলাপ' : 'Activity'}
+                    </span>
+                  )}
                 </div>
                 <h2 className="font-display text-xl font-extrabold text-slate-900">
                   {card.title[language]}
@@ -701,12 +822,50 @@ export function GamesHub({
                 className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm transition-colors"
               >
                 <Play className="w-4 h-4 fill-white" aria-hidden="true" />
-                <span>{t.gameUi.playNow}</span>
+                <span>
+                  {card.contentKind === 'activity'
+                    ? language === 'hi'
+                      ? 'गतिविधि शुरू करें'
+                      : language === 'as'
+                      ? 'কাৰ্যকলাপ আৰম্ভ কৰক'
+                      : 'Start Activity'
+                    : t.gameUi.playNow}
+                </span>
               </button>
             </article>
           );
         })}
       </div>
+
+      {filteredActivities.length === 0 && (
+        <div className="mt-8 rounded-3xl bg-[#FFF9EC] border border-amber-200 p-8 text-center">
+          <p className="font-display text-xl font-extrabold text-slate-900">
+            {language === 'hi'
+              ? 'इस खोज से कोई खेल या गतिविधि नहीं मिली।'
+              : language === 'as'
+              ? 'এই অনুসন্ধানত কোনো খেল বা কাৰ্যকলাপ পোৱা নগ’ল।'
+              : 'No matching games or activities found.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCentre('all');
+              onSelectCategory('all');
+              setSelectedAge('all');
+              setAdaptiveOnly(false);
+              setContentKind('all');
+              setSearchQuery('');
+            }}
+            className="mt-4 px-5 py-2.5 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm"
+          >
+            {language === 'hi'
+              ? `सभी ${ACTIVITIES_CATALOG.length} दिखाएँ`
+              : language === 'as'
+              ? `সকলো ${ACTIVITIES_CATALOG.length} চাওক`
+              : `Show All ${ACTIVITIES_CATALOG.length}`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

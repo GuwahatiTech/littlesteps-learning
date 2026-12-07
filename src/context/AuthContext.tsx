@@ -1,12 +1,29 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+import {
+  browserPopupRedirectResolver,
+  getRedirectResult,
+  inMemoryPersistence,
+  onAuthStateChanged,
+  setPersistence,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth';
+import { auth, firebaseProjectId, googleProvider } from '../firebase';
+import {
+  detectIsInIframe,
+  extractAuthErrorCode,
+  formatAuthErrorDetails,
+  type AuthErrorDetails,
+} from '../utils/authErrorHelper';
 
 interface AuthContextValue {
   user: User | null;
   authReady: boolean;
   authBusy: boolean;
   authError: string | null;
+  authErrorDetails: AuthErrorDetails | null;
+  isInIframe: boolean;
   signInWithGoogle: () => Promise<boolean>;
   signOutAccount: () => Promise<void>;
   clearAuthError: () => void;
@@ -14,65 +31,93 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function formatAuthError(err: unknown): string {
-  const code =
-    typeof err === 'object' && err !== null && 'code' in err
-      ? String((err as { code?: unknown }).code)
-      : '';
-  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-    return 'Sign-in window was closed before finishing. You can try again anytime.';
-  }
-  if (code === 'auth/popup-blocked') {
-    return 'Your browser blocked the sign-in popup. Please allow popups for this site and try again.';
-  }
-  if (code === 'auth/network-request-failed') {
-    return 'Network connection error while signing in. Please check your internet and try again.';
-  }
-  return 'Could not complete sign-in right now. Please try again.';
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authErrorDetails, setAuthErrorDetails] = useState<AuthErrorDetails | null>(null);
+  const isInIframe = detectIsInIframe();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
     });
+
+    // Complete any pending redirect sign-in gracefully if present
+    void getRedirectResult(auth, browserPopupRedirectResolver).catch(() => {
+      // Ignore benign errors when no redirect flow is active
+    });
+
     return unsubscribe;
   }, []);
 
   const signInWithGoogle = useCallback(async (): Promise<boolean> => {
     setAuthBusy(true);
-    setAuthError(null);
+    setAuthErrorDetails(null);
     try {
-      await signInWithPopup(auth, googleProvider);
+      await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
       return true;
     } catch (err) {
-      setAuthError(formatAuthError(err));
+      const code = extractAuthErrorCode(err);
+      console.error('Google sign-in failed:', code, err);
+
+      // If browser storage/IndexedDB is blocked, retry once with in-memory persistence
+      if (
+        code === 'auth/web-storage-unsupported' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        try {
+          await setPersistence(auth, inMemoryPersistence);
+          await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
+          return true;
+        } catch (retryErr) {
+          console.error('Google sign-in memory-persistence retry failed:', retryErr);
+          setAuthErrorDetails(
+            formatAuthErrorDetails(retryErr, {
+              hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+              isInIframe,
+              projectId: firebaseProjectId,
+            })
+          );
+          return false;
+        }
+      }
+
+      setAuthErrorDetails(
+        formatAuthErrorDetails(err, {
+          hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+          isInIframe,
+          projectId: firebaseProjectId,
+        })
+      );
       return false;
     } finally {
       setAuthBusy(false);
     }
-  }, []);
+  }, [isInIframe]);
 
   const signOutAccount = useCallback(async (): Promise<void> => {
     setAuthBusy(true);
-    setAuthError(null);
+    setAuthErrorDetails(null);
     try {
       await signOut(auth);
     } catch (err) {
-      setAuthError(formatAuthError(err));
+      console.error('Sign-out failed:', err);
+      setAuthErrorDetails(
+        formatAuthErrorDetails(err, {
+          hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+          isInIframe,
+          projectId: firebaseProjectId,
+        })
+      );
     } finally {
       setAuthBusy(false);
     }
-  }, []);
+  }, [isInIframe]);
 
   const clearAuthError = useCallback(() => {
-    setAuthError(null);
+    setAuthErrorDetails(null);
   }, []);
 
   return (
@@ -81,7 +126,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         authReady,
         authBusy,
-        authError,
+        authError: authErrorDetails?.message ?? null,
+        authErrorDetails,
+        isInIframe,
         signInWithGoogle,
         signOutAccount,
         clearAuthError,

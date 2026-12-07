@@ -96,8 +96,17 @@ function parseHashView(): ViewId {
 }
 
 export default function App() {
-  const { user, authReady, authBusy, authError, signInWithGoogle, signOutAccount, clearAuthError } =
-    useAuth();
+  const {
+    user,
+    authReady,
+    authBusy,
+    authError,
+    authErrorDetails,
+    isInIframe,
+    signInWithGoogle,
+    signOutAccount,
+    clearAuthError,
+  } = useAuth();
 
   const [language, setLanguage] = useState<Language>(readInitialLanguage);
   const [currentView, setCurrentView] = useState<ViewId>(parseHashView);
@@ -484,6 +493,8 @@ export default function App() {
         authBusy={authBusy}
         syncing={syncingAccount}
         authError={authError}
+        authErrorDetails={authErrorDetails}
+        isInIframe={isInIframe}
         onClose={() => setAccountModalOpen(false)}
         onSignInWithGoogle={signInWithGoogle}
         onSignOut={handleSignOut}

@@ -95,7 +95,7 @@ export async function loadCloudGameProgress(uid: string): Promise<ScoreMap> {
     const q = query(
       collection(db, 'users', uid, 'gameProgress'),
       where('ownerId', '==', uid),
-      limit(100)
+      limit(200)
     );
     const snapshot = await getDocs(q);
     const result: ScoreMap = {};
@@ -212,7 +212,7 @@ export async function clearCloudGameProgress(uid: string): Promise<void> {
     const q = query(
       collection(db, 'users', uid, 'gameProgress'),
       where('ownerId', '==', uid),
-      limit(100)
+      limit(200)
     );
     const snapshot = await getDocs(q);
     await Promise.all(snapshot.docs.map((d) => deleteDoc(d.ref)));

@@ -3,6 +3,7 @@ import {
   Award,
   Check,
   Cloud,
+  ExternalLink,
   LogOut,
   ShieldCheck,
   Sparkles,
@@ -14,6 +15,7 @@ import type { User } from 'firebase/auth';
 import { Language, ScoreMap } from '../types/learning';
 import { getTotalStars, getUnlockedBadges } from '../utils/rewardsLogic';
 import { ACCOUNT_LIMITS, type UserAccountProfile } from '../utils/accountHelpers';
+import type { AuthErrorDetails } from '../utils/authErrorHelper';
 
 interface AccountModalProps {
   open: boolean;
@@ -26,6 +28,8 @@ interface AccountModalProps {
   authBusy: boolean;
   syncing: boolean;
   authError: string | null;
+  authErrorDetails?: AuthErrorDetails | null;
+  isInIframe?: boolean;
   onClose: () => void;
   onSignInWithGoogle: () => Promise<boolean>;
   onSignOut: () => Promise<void>;
@@ -218,6 +222,8 @@ export function AccountModal({
   authBusy,
   syncing,
   authError,
+  authErrorDetails,
+  isInIframe = false,
   onClose,
   onSignInWithGoogle,
   onSignOut,
@@ -390,9 +396,31 @@ export function AccountModal({
             {authError && (
               <div
                 role="alert"
-                className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-medium text-rose-800"
+                className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-medium text-rose-900 space-y-2"
               >
-                {authError}
+                <p>{authError}</p>
+                {authErrorDetails?.hint && (
+                  <p className="text-xs text-rose-800/90 leading-relaxed">
+                    {authErrorDetails.hint}
+                  </p>
+                )}
+                {authErrorDetails?.showOpenInNewTab && typeof window !== 'undefined' && (
+                  <a
+                    href={window.location.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-1 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {language === 'hi'
+                        ? 'साइन इन के लिए नए टैब में खोलें'
+                        : language === 'as'
+                        ? 'লগ ইনৰ বাবে নতুন টেবত খোলক'
+                        : 'Open in New Tab to Sign In'}
+                    </span>
+                  </a>
+                )}
               </div>
             )}
 
@@ -412,6 +440,24 @@ export function AccountModal({
                       : c.googleSignupBtn}
                 </span>
               </button>
+
+              {isInIframe && !authError && typeof window !== 'undefined' && (
+                <a
+                  href={window.location.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {language === 'hi'
+                      ? 'पॉपअप न खुलने पर नए टैब में खोलें'
+                      : language === 'as'
+                      ? 'পপ-আপ নুখুলিলে নতুন টেবত খোলক'
+                      : 'Having trouble with the popup? Open in a new tab'}
+                  </span>
+                </a>
+              )}
 
               <button
                 type="button"

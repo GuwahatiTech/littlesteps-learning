@@ -44,6 +44,7 @@ export function speakText(text: string, lang: Language = 'en', rate = 0.85): boo
       en: ['en-IN', 'en-GB', 'en-US', 'en'],
       hi: ['hi-IN', 'hi', 'en-IN'],
       as: ['as-IN', 'bn-IN', 'bn-BD', 'hi-IN', 'en-IN'],
+      bn: ['bn-IN', 'bn-BD', 'bn', 'hi-IN', 'en-IN'],
     };
     const voices = synth.getVoices();
     const locales = preferredLocales[lang];

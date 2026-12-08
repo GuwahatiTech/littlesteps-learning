@@ -15,7 +15,7 @@ export const ACCOUNT_LIMITS = {
   MAX_GAMES_COMPLETED: 10000,
   ID_PATTERN: /^[a-zA-Z0-9_\-]+$/,
   DATE_PATTERN: /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/,
-  ALLOWED_LANGUAGES: ['en', 'hi', 'as'] as readonly Language[],
+  ALLOWED_LANGUAGES: ['en', 'hi', 'as', 'bn'] as readonly Language[],
 } as const;
 
 export interface UserAccountProfile {
@@ -45,7 +45,7 @@ export function sanitizePhotoURL(raw: string | null | undefined): string {
 }
 
 export function sanitizeLanguage(raw: string | null | undefined): Language {
-  if (raw === 'en' || raw === 'hi' || raw === 'as') return raw;
+  if (raw === 'en' || raw === 'hi' || raw === 'as' || raw === 'bn') return raw;
   return 'en';
 }
 

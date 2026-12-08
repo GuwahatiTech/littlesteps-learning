@@ -1,4 +1,4 @@
-export type Language = 'en' | 'hi' | 'as';
+export type Language = 'en' | 'hi' | 'as' | 'bn';
 
 export type ViewId =
   | 'home'
@@ -15,6 +15,7 @@ export type CategoryId =
   | 'english'
   | 'hindi'
   | 'assamese'
+  | 'bengali'
   | 'brain-games'
   | 'general-knowledge'
   | 'science'
@@ -27,6 +28,7 @@ export type ExistingCategoryId =
   | 'english'
   | 'hindi'
   | 'assamese'
+  | 'bengali'
   | 'brain-games'
   | 'general-knowledge'
   | 'science'
@@ -91,6 +93,7 @@ export type ExpandedGameId =
   | 'english-alphabet-lab'
   | 'hindi-varnamala-lab'
   | 'assamese-bornamala-lab'
+  | 'bengali-bornamala-lab'
   | 'missing-letters'
   | 'alphabet-sequencing'
   | 'phonics-spelling'
@@ -197,6 +200,8 @@ export type ExpandedWorksheetId =
   | 'hindi-vyanjan-tracing'
   | 'assamese-swaraborna-tracing'
   | 'assamese-byanjan-tracing'
+  | 'bengali-swarabarna-tracing'
+  | 'bengali-byanjan-tracing'
   | 'number-tracing-11-20'
   | 'hundred-chart-missing'
   | 'basic-subtraction'
@@ -224,6 +229,7 @@ export type WorksheetFilterCategory =
   | 'english'
   | 'hindi'
   | 'assamese'
+  | 'bengali'
   | 'visual'
   | 'drawing'
   | 'puzzles'
@@ -268,4 +274,16 @@ export interface LocalizedText {
   en: string;
   hi: string;
   as: string;
+  bn?: string;
+}
+
+/** Safely resolves localized text for any supported language, falling back to English if bn is omitted. */
+export function tText(
+  text: LocalizedText | undefined,
+  lang: Language,
+  fallback = ''
+): string {
+  if (!text) return fallback;
+  if (lang === 'bn') return text.bn ?? text.en;
+  return text[lang] ?? text.en;
 }

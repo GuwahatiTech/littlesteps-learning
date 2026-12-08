@@ -24,7 +24,7 @@ interface AuthContextValue {
   authError: string | null;
   authErrorDetails: AuthErrorDetails | null;
   isInIframe: boolean;
-  signInWithGoogle: () => Promise<boolean>;
+  signInWithGoogle: (language?: 'en' | 'hi' | 'as' | 'bn') => Promise<boolean>;
   signOutAccount: () => Promise<void>;
   clearAuthError: () => void;
 }
@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
-  const signInWithGoogle = useCallback(async (): Promise<boolean> => {
+  const signInWithGoogle = useCallback(async (language?: 'en' | 'hi' | 'as' | 'bn'): Promise<boolean> => {
     setAuthBusy(true);
     setAuthErrorDetails(null);
     try {
@@ -60,7 +60,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return true;
     } catch (err) {
       const code = extractAuthErrorCode(err);
-      console.error('Google sign-in failed:', code, err);
+      const isBenignDismiss =
+        code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request';
+
+      if (!isBenignDismiss) {
+        console.warn('Google sign-in issue:', code);
+      }
 
       // If browser storage/IndexedDB is blocked, retry once with in-memory persistence
       if (
@@ -72,24 +77,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
           return true;
         } catch (retryErr) {
-          console.error('Google sign-in memory-persistence retry failed:', retryErr);
+          const retryCode = extractAuthErrorCode(retryErr);
+          if (
+            retryCode !== 'auth/popup-closed-by-user' &&
+            retryCode !== 'auth/cancelled-popup-request'
+          ) {
+            console.warn('Google sign-in memory-persistence retry failed:', retryCode);
+          }
           setAuthErrorDetails(
-            formatAuthErrorDetails(retryErr, {
-              hostname: typeof window !== 'undefined' ? window.location.hostname : '',
-              isInIframe,
-              projectId: firebaseProjectId,
-            })
+            formatAuthErrorDetails(
+              retryErr,
+              {
+                hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+                isInIframe,
+                projectId: firebaseProjectId,
+              },
+              language
+            )
           );
           return false;
         }
       }
 
       setAuthErrorDetails(
-        formatAuthErrorDetails(err, {
-          hostname: typeof window !== 'undefined' ? window.location.hostname : '',
-          isInIframe,
-          projectId: firebaseProjectId,
-        })
+        formatAuthErrorDetails(
+          err,
+          {
+            hostname: typeof window !== 'undefined' ? window.location.hostname : '',
+            isInIframe,
+            projectId: firebaseProjectId,
+          },
+          language
+        )
       );
       return false;
     } finally {

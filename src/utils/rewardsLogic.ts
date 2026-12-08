@@ -19,11 +19,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'First Star',
       hi: 'पहला सितारा',
       as: 'প্ৰথম তৰা',
+      bn: 'প্রথম তারা',
     },
     description: {
       en: 'Finish any learning activity',
       hi: 'कोई भी सीखने की गतिविधि पूरी करें',
       as: 'যিকোনো শিকাৰ খেল সম্পূৰ্ণ কৰক',
+      bn: 'যেকোনো শেখার খেলা সম্পূর্ণ করো',
     },
   },
   {
@@ -35,11 +37,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'Number Explorer',
       hi: 'संख्या खोजकर्ता',
       as: 'সংখ্যা অন্বেষক',
+      bn: 'সংখ্যার অভিযাত্রী',
     },
     description: {
       en: 'Play 2 Number Centre games',
       hi: '2 गणित खेल पूरे करें',
       as: '২টা সংখ্যাৰ খেল সম্পূৰ্ণ কৰক',
+      bn: '২টি সংখ্যার খেলা সম্পূর্ণ করো',
     },
   },
   {
@@ -51,11 +55,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'Language Star',
       hi: 'भाषा सितारा',
       as: 'ভাষা তৰা',
+      bn: 'ভাষা তারকা',
     },
     description: {
       en: 'Explore 2 Language activities',
       hi: '2 भाषा गतिविधियाँ पूरी करें',
       as: '২টা ভাষাৰ খেল সম্পূৰ্ণ কৰক',
+      bn: '২টি ভাষার খেলা সম্পূর্ণ করো',
     },
   },
   {
@@ -67,11 +73,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'Little Artist',
       hi: 'नन्हा कलाकार',
       as: 'কণমানি শিল্পী',
+      bn: 'ছোট্ট শিল্পী',
     },
     description: {
       en: 'Create in Drawing Studio or Colouring Book',
       hi: 'चित्रकला स्टूडियो या रंग भरने में भाग लें',
       as: 'চিত্ৰকলা বা ৰং পূৰণত অংশগ্ৰহণ কৰক',
+      bn: 'ড্রইং স্টুডিও বা রঙের বইয়ে ছবি আঁকো',
     },
   },
   {
@@ -83,11 +91,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'Puzzle Thinker',
       hi: 'पहेली विजेता',
       as: 'সাঁথৰ বিজয়ী',
+      bn: 'ধাঁধার জাদুকর',
     },
     description: {
       en: 'Solve 2 Memory or Puzzle games',
       hi: '2 स्मृति या पहेली खेल हल करें',
       as: '২টা স্মৃতি বা সাঁথৰ সমাধান কৰক',
+      bn: '২টি স্মৃতি বা ধাঁধার খেলা সমাধান করো',
     },
   },
   {
@@ -99,11 +109,13 @@ export const BADGE_DEFINITIONS: BadgeMeta[] = [
       en: 'Curious Explorer',
       hi: 'जिज्ञासु खोजी',
       as: 'জিজ্ঞাসু অন্বেষক',
+      bn: 'কৌতূহলী অভিযাত্রী',
     },
     description: {
       en: 'Explore 2 Visual or Science games',
       hi: '2 विज्ञान या दृश्य खेल पूरे करें',
       as: '২টা বিজ্ঞান বা দৃশ্য খেল সম্পূৰ্ণ কৰক',
+      bn: '২টি বিজ্ঞান বা ছবি-ভিত্তিক খেলা সম্পূর্ণ করো',
     },
   },
 ];
@@ -125,6 +137,7 @@ const LANGUAGE_GAMES: GameId[] = [
   'english-alphabet-lab',
   'hindi-varnamala-lab',
   'assamese-bornamala-lab',
+  'bengali-bornamala-lab',
   'alphabet-recognition',
   'word-matching',
   'missing-letters',

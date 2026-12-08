@@ -44,7 +44,7 @@ function getTodayIso(): string {
 function readInitialLanguage(): Language {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEYS.lang);
-    if (saved === 'en' || saved === 'hi' || saved === 'as') return saved;
+    if (saved === 'en' || saved === 'hi' || saved === 'as' || saved === 'bn') return saved;
   } catch {
     // Ignore storage access errors in restricted environments
   }
@@ -496,7 +496,7 @@ export default function App() {
         authErrorDetails={authErrorDetails}
         isInIframe={isInIframe}
         onClose={() => setAccountModalOpen(false)}
-        onSignInWithGoogle={signInWithGoogle}
+        onSignInWithGoogle={() => signInWithGoogle(language)}
         onSignOut={handleSignOut}
         onUpdateDisplayName={handleUpdateDisplayName}
         onLanguageChange={handleLanguageChange}

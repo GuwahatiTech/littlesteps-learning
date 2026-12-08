@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, RotateCcw, Star, Volume2, VolumeX } from 'lucide-react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, RotateCcw, Star, Volume2, VolumeX } from 'lucide-react';
 import { Language } from '../../types/learning';
 import { TRANSLATIONS } from '../../i18n/translations';
 import { OwlMascotIllustration } from '../StorybookIllustrations';
@@ -9,6 +9,25 @@ import {
   playCelebrationChime,
   setAudioMuted,
 } from '../../utils/speechAndAudio';
+
+interface GameNavContextValue {
+  onNextGame?: () => void;
+  nextGameTitle?: string;
+}
+
+const GameNavigationContext = createContext<GameNavContextValue>({});
+
+export function GameNavigationProvider({
+  onNextGame,
+  nextGameTitle,
+  children,
+}: GameNavContextValue & { children: React.ReactNode }) {
+  return (
+    <GameNavigationContext.Provider value={{ onNextGame, nextGameTitle }}>
+      {children}
+    </GameNavigationContext.Provider>
+  );
+}
 
 interface GameArenaProps {
   language: Language;
@@ -23,6 +42,8 @@ interface GameArenaProps {
   completed: boolean;
   onBack: () => void;
   onPlayAgain: () => void;
+  onNextGame?: () => void;
+  nextGameTitle?: string;
   extraControls?: React.ReactNode;
   children: React.ReactNode;
 }
@@ -40,10 +61,15 @@ export function GameArena({
   completed,
   onBack,
   onPlayAgain,
+  onNextGame,
+  nextGameTitle,
   extraControls,
   children,
 }: GameArenaProps) {
   const t = TRANSLATIONS[language];
+  const navCtx = useContext(GameNavigationContext);
+  const resolvedOnNextGame = onNextGame ?? navCtx.onNextGame;
+  const resolvedNextTitle = nextGameTitle ?? navCtx.nextGameTitle;
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
 
   useEffect(() => {
@@ -59,6 +85,15 @@ export function GameArena({
   };
 
   const earnedStars = calculateStarsForRound(score, total);
+
+  const nextGameLabel =
+    language === 'hi'
+      ? 'अगला खेल'
+      : language === 'as'
+      ? 'পৰৱৰ্তী খেল'
+      : language === 'bn'
+      ? 'পরের খেলা'
+      : 'Next Game';
 
   const audioLabels = {
     on:
@@ -111,6 +146,18 @@ export function GameArena({
             )}
             <span className="hidden sm:inline">{muted ? audioLabels.off : audioLabels.on}</span>
           </button>
+
+          {resolvedOnNextGame && !completed && (
+            <button
+              type="button"
+              onClick={resolvedOnNextGame}
+              title={resolvedNextTitle ? `${nextGameLabel}: ${resolvedNextTitle}` : nextGameLabel}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition-colors"
+            >
+              <span>{nextGameLabel}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-sm font-bold text-slate-800 tabular-nums">
@@ -208,6 +255,20 @@ export function GameArena({
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>{t.gameUi.playAgain}</span>
               </button>
+              {resolvedOnNextGame && (
+                <button
+                  type="button"
+                  onClick={resolvedOnNextGame}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm transition-colors"
+                >
+                  <span>
+                    {resolvedNextTitle
+                      ? `${nextGameLabel}: ${resolvedNextTitle}`
+                      : nextGameLabel}
+                  </span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onBack}

@@ -233,10 +233,25 @@ export type FunActivity50Id =
   | 'fun-opposites-flip'
   | 'fun-fun-chants';
 
+export type Batch1GameId =
+  | 'b1-coin-piggy-bank'
+  | 'b1-times-array-garden'
+  | 'b1-vowel-train-builder'
+  | 'b1-hindi-shabd-jodo'
+  | 'b1-assamese-shobdo-gohon'
+  | 'b1-bengali-shobdo-gothon'
+  | 'b1-firefly-memory-grid'
+  | 'b1-pattern-quilt-matrix'
+  | 'b1-food-chain-builder'
+  | 'b1-pixel-mosaic-studio';
+
+export type GameDifficulty = 'easy' | 'medium' | 'hard';
+
 export type GameId =
   | ExistingGameId
   | ExpandedGameId
   | NewGameId
+  | Batch1GameId
   | NewActivityId
   | FunActivity50Id;
 

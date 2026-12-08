@@ -16,6 +16,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import {
   ACTIVITIES_CATALOG,
   filterActivities,
+  getNextPlayableGame,
   LEARNING_CENTRES,
 } from '../data/activitiesCatalog';
 import {
@@ -98,9 +99,12 @@ import {
   AdaptiveScienceLogicGame,
 } from './games/AdaptiveGamesSuite';
 import { NewGameRouter } from './games/NewGamesSuite';
+import { Batch1GameRouter } from './games/Batch1GamesSuite';
 import { NewActivityRouter } from './games/NewActivitiesSuite';
 import { FunActivity50Router } from './games/FunActivities50Suite';
+import { GameNavigationProvider } from './games/GameArena';
 import { NEW_GAMES_CATALOG } from '../data/newGamesBank';
+import { isBatch1GameId } from '../data/batch1GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from '../data/newActivitiesBank';
 import { isFunActivity50Id } from '../data/funActivities50Bank';
 
@@ -157,6 +161,15 @@ export function GamesHub({
   const [contentKind, setContentKind] = useState<ActivityContentKind | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const filteredActivities = filterActivities({
+    centre: selectedCentre,
+    category: selectedCategory,
+    age: selectedAge,
+    adaptiveOnly,
+    contentKind,
+    searchQuery,
+  });
+
   // If a game is currently open, render its playable stage
   if (activeGame) {
     const best = scores[activeGame]?.bestScore;
@@ -168,16 +181,31 @@ export function GamesHub({
       onFinish: finish,
     };
 
+    const nextGame = getNextPlayableGame(activeGame, filteredActivities);
+    const wrapStage = (node: React.ReactNode) => (
+      <GameNavigationProvider
+        key={activeGame}
+        onNextGame={nextGame ? () => onLaunchGame(nextGame.id) : undefined}
+        nextGameTitle={nextGame ? tText(nextGame.title, language) : undefined}
+      >
+        {node}
+      </GameNavigationProvider>
+    );
+
     if (isNewGameId(activeGame)) {
-      return <NewGameRouter gameId={activeGame} {...commonProps} />;
+      return wrapStage(<NewGameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
+    }
+
+    if (isBatch1GameId(activeGame)) {
+      return wrapStage(<Batch1GameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
     }
 
     if (isNewActivityId(activeGame)) {
-      return <NewActivityRouter activityId={activeGame} {...commonProps} />;
+      return wrapStage(<NewActivityRouter key={activeGame} activityId={activeGame} {...commonProps} />);
     }
 
     if (isFunActivity50Id(activeGame)) {
-      return <FunActivity50Router gameId={activeGame} {...commonProps} />;
+      return wrapStage(<FunActivity50Router key={activeGame} gameId={activeGame} {...commonProps} />);
     }
 
     const initialScript: Language =
@@ -191,7 +219,8 @@ export function GamesHub({
         ? 'en'
         : language;
 
-    switch (activeGame) {
+    const renderCoreGame = (): React.ReactNode => {
+      switch (activeGame) {
       // Preserved Core 9 Games (Drawing Studio & Memory Cards upgraded in place)
       case 'number-recognition':
         return (
@@ -424,21 +453,16 @@ export function GamesHub({
             onComplete={finish}
           />
         );
-    }
+      }
+    };
+
+    return wrapStage(renderCoreGame());
   }
 
   const totalStars = getTotalStars(scores);
   const unlockedBadges = getUnlockedBadges(scores);
   const totalGamesCount = ACTIVITIES_CATALOG.filter((a) => (a.contentKind ?? 'game') === 'game').length;
   const totalActivitiesCount = ACTIVITIES_CATALOG.filter((a) => a.contentKind === 'activity').length;
-  const filteredActivities = filterActivities({
-    centre: selectedCentre,
-    category: selectedCategory,
-    age: selectedAge,
-    adaptiveOnly,
-    contentKind,
-    searchQuery,
-  });
 
   const handleSelectCentre = (centreId: LearningCentreId | 'all') => {
     setSelectedCentre(centreId);

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Music, RefreshCw, Sparkles, Volume2 } from 'lucide-react';
-import { Language, NewActivityId } from '../../types/learning';
+import { Language, NewActivityId, tText } from '../../types/learning';
 import { GameArena } from './GameArena';
 import { playGentleTone, speakText } from '../../utils/speechAndAudio';
 import {
@@ -112,7 +112,7 @@ function DiscoveryBoardActivity({
     } else {
       playGentleTone(440, 140);
     }
-    speakText(card.name[language], language);
+    speakText(tText(card.name, language), language);
   };
 
   const handleCheckAnswer = (picked: DiscoveryCard) => {
@@ -122,7 +122,7 @@ function DiscoveryBoardActivity({
       setScore(nextScore);
       setFeedback('correct');
       playGentleTone(660, 200);
-      speakText(currentQuizCard.name[language], language);
+      speakText(tText(currentQuizCard.name, language), language);
       setTimeout(() => {
         if (qIdx + 1 >= quizCards.length) {
           setCompleted(true);
@@ -142,10 +142,10 @@ function DiscoveryBoardActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={mode === 'check' ? score : exploredIds.length}
       total={mode === 'check' ? quizCards.length : cards.length}
       currentStep={mode === 'check' ? qIdx + 1 : exploredIds.length}
@@ -195,13 +195,13 @@ function DiscoveryBoardActivity({
             <div className="flex-1 text-center sm:text-left">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {selectedCard.name[language]}
+                  {tText(selectedCard.name, language)}
                 </h2>
                 <button
                   type="button"
                   onClick={() => {
                     if (selectedCard.toneHz) playGentleTone(selectedCard.toneHz, 320);
-                    speakText(`${selectedCard.name[language]}. ${selectedCard.fact[language]}`, language);
+                    speakText(`${tText(selectedCard.name, language)}. ${tText(selectedCard.fact, language)}`, language);
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-800 shadow-xs"
                 >
@@ -210,7 +210,7 @@ function DiscoveryBoardActivity({
                 </button>
               </div>
               <p className="mt-2 text-base text-slate-700 font-medium leading-relaxed">
-                {selectedCard.fact[language]}
+                {tText(selectedCard.fact, language)}
               </p>
             </div>
           </div>
@@ -241,7 +241,7 @@ function DiscoveryBoardActivity({
                     {card.emoji}
                   </span>
                   <span className="font-display text-sm sm:text-base font-extrabold text-slate-900 block">
-                    {card.name[language]}
+                    {tText(card.name, language)}
                   </span>
                 </button>
               );
@@ -289,11 +289,11 @@ function DiscoveryBoardActivity({
                 : `Discovery Clue ${qIdx + 1} of ${quizCards.length}`}
             </p>
             <p className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug max-w-2xl mx-auto">
-              “{currentQuizCard?.fact[language]}”
+              “{(currentQuizCard ? tText(currentQuizCard.fact, language) : "")}”
             </p>
             <button
               type="button"
-              onClick={() => currentQuizCard && speakText(currentQuizCard.fact[language], language)}
+              onClick={() => currentQuizCard && speakText(tText(currentQuizCard.fact, language), language)}
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-amber-900 hover:bg-amber-50"
             >
               <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
@@ -313,7 +313,7 @@ function DiscoveryBoardActivity({
                   {opt.emoji}
                 </span>
                 <span className="font-display text-base sm:text-lg font-extrabold text-slate-900">
-                  {opt.name[language]}
+                  {tText(opt.name, language)}
                 </span>
               </button>
             ))}
@@ -391,10 +391,10 @@ function SequenceBuilderActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={placedSteps.length}
       total={steps.length}
       currentStep={Math.min(placedSteps.length + 1, steps.length)}
@@ -429,7 +429,7 @@ function SequenceBuilderActivity({
                       {s.emoji}
                     </span>
                     <span className="mt-1 text-xs font-bold text-slate-800 leading-snug">
-                      {s.label[language]}
+                      {tText(s.label, language)}
                     </span>
                   </>
                 ) : (
@@ -463,7 +463,7 @@ function SequenceBuilderActivity({
                   key={s.step}
                   type="button"
                   disabled={used}
-                  onClick={() => handlePickStep(s.step, s.label[language])}
+                  onClick={() => handlePickStep(s.step, tText(s.label, language))}
                   className={`rounded-2xl border-2 p-4 flex items-center gap-3.5 text-left transition-all ${
                     used
                       ? 'bg-slate-50 border-slate-200 opacity-40 cursor-not-allowed'
@@ -474,7 +474,7 @@ function SequenceBuilderActivity({
                     {s.emoji}
                   </span>
                   <span className="font-display text-base font-extrabold text-slate-900">
-                    {s.label[language]}
+                    {tText(s.label, language)}
                   </span>
                 </button>
               );
@@ -519,7 +519,7 @@ function ScenarioChoiceActivity({
       setScore(nextScore);
       setStatus('correct');
       playGentleTone(660, 220);
-      speakText(current.praise[language], language);
+      speakText(tText(current.praise, language), language);
       setTimeout(() => {
         if (idx + 1 >= prompts.length) {
           setCompleted(true);
@@ -538,10 +538,10 @@ function ScenarioChoiceActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={prompts.length}
       currentStep={idx + 1}
@@ -556,11 +556,11 @@ function ScenarioChoiceActivity({
             {current.emoji}
           </div>
           <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 max-w-2xl mx-auto leading-snug">
-            {current.scene[language]}
+            {tText(current.scene, language)}
           </h2>
           <button
             type="button"
-            onClick={() => speakText(current.scene[language], language)}
+            onClick={() => speakText(tText(current.scene, language), language)}
             className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-xs font-bold text-slate-800 hover:bg-white"
           >
             <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
@@ -582,7 +582,7 @@ function ScenarioChoiceActivity({
                     : 'bg-white border-slate-200 text-slate-900 hover:border-[#D94A2B] hover:bg-[#FFF9EC]'
                 }`}
               >
-                {opt[language]}
+                {tText(opt, language)}
               </button>
             );
           })}
@@ -590,7 +590,7 @@ function ScenarioChoiceActivity({
 
         {status === 'correct' && (
           <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center font-bold text-emerald-900">
-            🌟 {current.praise[language]}
+            🌟 {tText(current.praise, language)}
           </div>
         )}
         {status === 'wrong' && (
@@ -674,10 +674,10 @@ function FeelingsBreathingActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={Math.min(explored.length + breathCount, 6)}
       total={6}
       bestScore={bestScore}
@@ -693,10 +693,10 @@ function FeelingsBreathingActivity({
               {currentFeeling.emoji}
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-slate-900">
-              {currentFeeling.name[language]}
+              {tText(currentFeeling.name, language)}
             </h2>
             <p className="mt-1.5 text-sm sm:text-base text-slate-700 font-medium">
-              {currentFeeling.tip[language]}
+              {tText(currentFeeling.tip, language)}
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2.5">
@@ -708,7 +708,7 @@ function FeelingsBreathingActivity({
                   setSelectedIdx(i);
                   if (!explored.includes(i)) setExplored((p) => [...p, i]);
                   playGentleTone(440 + i * 35, 160);
-                  speakText(`${f.name[language]}. ${f.tip[language]}`, language);
+                  speakText(`${tText(f.name, language)}. ${tText(f.tip, language)}`, language);
                 }}
                 className={`rounded-2xl border-2 p-3 text-center transition-all ${
                   selectedIdx === i
@@ -720,7 +720,7 @@ function FeelingsBreathingActivity({
                   {f.emoji}
                 </span>
                 <span className="text-xs font-extrabold text-slate-800 block mt-1">
-                  {f.name[language]}
+                  {tText(f.name, language)}
                 </span>
               </button>
             ))}
@@ -854,10 +854,10 @@ function RegionalNumbersActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={mode === 'quiz' ? score : selectedVal}
       total={mode === 'quiz' ? quizItems.length : 20}
       currentStep={mode === 'quiz' ? qIdx + 1 : undefined}
@@ -1080,10 +1080,10 @@ function TwoLetterWordBlendActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={words.length}
       currentStep={idx + 1}
@@ -1097,7 +1097,7 @@ function TwoLetterWordBlendActivity({
           <div className="text-6xl mb-3" aria-hidden="true">
             {current.emoji}
           </div>
-          <p className="text-sm font-bold text-slate-600 mb-4">{current.meaning[language]}</p>
+          <p className="text-sm font-bold text-slate-600 mb-4">{tText(current.meaning, language)}</p>
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <span className="w-20 h-20 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center font-display text-4xl font-extrabold text-slate-900 shadow-xs">
               {current.first}
@@ -1209,10 +1209,10 @@ function SightWordsFlashActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={mode === 'spot' ? score : cardIdx + 1}
       total={ENGLISH_SIGHT_WORDS.length}
       currentStep={mode === 'spot' ? qIdx + 1 : cardIdx + 1}
@@ -1262,7 +1262,7 @@ function SightWordsFlashActivity({
               {flashItem.word}
             </p>
             <p className="mt-3 text-lg font-bold text-violet-950">“{flashItem.sentence}”</p>
-            <p className="mt-1 text-sm font-medium text-slate-600">{flashItem.meaning[language]}</p>
+            <p className="mt-1 text-sm font-medium text-slate-600">{tText(flashItem.meaning, language)}</p>
             <button
               type="button"
               onClick={() => speakText(`${flashItem.word}. ${flashItem.sentence}`, 'en')}
@@ -1317,7 +1317,7 @@ function SightWordsFlashActivity({
             <p className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
               {quizItem.sentence.replace(quizItem.word, '______')}
             </p>
-            <p className="text-sm text-slate-600 mt-1">{quizItem.meaning[language]}</p>
+            <p className="text-sm text-slate-600 mt-1">{tText(quizItem.meaning, language)}</p>
             <button
               type="button"
               onClick={() => speakText(quizItem.word, 'en')}
@@ -1396,7 +1396,7 @@ function ColorMixingLabActivity({
       setLastRecipe(recipe);
       const key = [...recipe.pair].sort().join('+');
       playGentleTone(660, 240);
-      speakText(recipe.resultName[language], language);
+      speakText(tText(recipe.resultName, language), language);
       if (!discoveredKeys.includes(key)) {
         const nextDiscovered = [...discoveredKeys, key];
         setDiscoveredKeys(nextDiscovered);
@@ -1419,10 +1419,10 @@ function ColorMixingLabActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={discoveredKeys.length}
       total={COLOR_MIX_RECIPES.length}
       bestScore={bestScore}
@@ -1460,7 +1460,7 @@ function ColorMixingLabActivity({
                   aria-hidden="true"
                 />
                 <span className="font-display text-base font-extrabold text-slate-900">
-                  {bottle.label[language]}
+                  {tText(bottle.label, language)}
                 </span>
               </button>
             );
@@ -1483,7 +1483,7 @@ function ColorMixingLabActivity({
                     {language === 'hi' ? 'नया रंग बना!' : language === 'as' ? 'নতুন ৰং তৈয়াৰ হ’ল!' : 'New Colour Created!'}
                   </p>
                   <h2 className="font-display text-3xl font-extrabold text-slate-900">
-                    {lastRecipe.resultName[language]}
+                    {tText(lastRecipe.resultName, language)}
                   </h2>
                 </>
               ) : (
@@ -1546,7 +1546,7 @@ function ColorMixingLabActivity({
                     {found ? r.emoji : '?'}
                   </span>
                   <span className="font-display text-sm font-extrabold text-slate-800">
-                    {found ? r.resultName[language] : '???'}
+                    {found ? tText(r.resultName, language) : '???'}
                   </span>
                 </div>
               );
@@ -1605,10 +1605,10 @@ function RainbowXylophoneActivity({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={freePlay ? 8 : noteStep}
       total={freePlay ? 8 : melody.notes.length}
       currentStep={freePlay ? undefined : Math.min(noteStep + 1, melody.notes.length)}
@@ -1637,7 +1637,7 @@ function RainbowXylophoneActivity({
               }`}
             >
               <Music className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{m.title[language]}</span>
+              <span>{tText(m.title, language)}</span>
             </button>
           ))}
           <button

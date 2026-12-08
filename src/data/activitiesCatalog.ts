@@ -7,6 +7,7 @@ import {
   LocalizedText,
 } from '../types/learning';
 import { NEW_GAMES_CATALOG } from './newGamesBank';
+import { BATCH1_GAMES_CATALOG } from './batch1GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from './newActivitiesBank';
 import { FUN_ACTIVITIES_50_CATALOG } from './funActivities50Bank';
 
@@ -1465,8 +1466,9 @@ export const ACTIVITIES_CATALOG: ActivityCatalogItem[] = [
     categoryLabel: { en: 'Adaptive 6–8 · Science', hi: 'एडेप्टिव 6–8 · विज्ञान', as: 'এডাপ্টিভ ৬–৮ · বিজ্ঞান' },
     ageRange: AGE_6_8,
   },
-  // ================= 20 NEW PLAYABLE GAMES, 30 ACTIVITIES & 50 FUN ACTIVITIES =================
+  // ================= 20 NEW PLAYABLE GAMES, BATCH 1 (10 GAMES), 30 ACTIVITIES & 50 FUN ACTIVITIES =================
   ...NEW_GAMES_CATALOG,
+  ...BATCH1_GAMES_CATALOG,
   ...NEW_ACTIVITIES_CATALOG,
   ...FUN_ACTIVITIES_50_CATALOG,
 ];
@@ -1477,6 +1479,23 @@ export function getActivityById(id: GameId): ActivityCatalogItem {
     return ACTIVITIES_CATALOG[0];
   }
   return found;
+}
+
+export function getNextPlayableGame(
+  currentId: GameId,
+  pool: ActivityCatalogItem[] = ACTIVITIES_CATALOG
+): ActivityCatalogItem | null {
+  const current = ACTIVITIES_CATALOG.find((a) => a.id === currentId);
+  const currentKind: ActivityContentKind = current?.contentKind ?? 'game';
+  const sameKindPool = pool.filter((a) => (a.contentKind ?? 'game') === currentKind);
+  const effectivePool =
+    sameKindPool.length > 1
+      ? sameKindPool
+      : ACTIVITIES_CATALOG.filter((a) => (a.contentKind ?? 'game') === currentKind);
+  if (effectivePool.length <= 1) return null;
+  const idx = effectivePool.findIndex((a) => a.id === currentId);
+  if (idx === -1) return effectivePool[0];
+  return effectivePool[(idx + 1) % effectivePool.length];
 }
 
 export function filterActivities(params: {

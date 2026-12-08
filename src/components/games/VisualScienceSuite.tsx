@@ -106,11 +106,11 @@ export function VisualLearningQuizGame({
           </div>
           <div className="flex items-center justify-center gap-2.5">
             <p className="font-display text-lg sm:text-2xl font-extrabold text-slate-900">
-              {q.prompt[language]}
+              {q.prompt[language] ?? q.prompt.en}
             </p>
             <button
               type="button"
-              onClick={() => speakText(q.prompt[language], language)}
+              onClick={() => speakText(q.prompt[language] ?? q.prompt.en, language)}
               aria-label="Read question aloud"
               className="p-2 rounded-xl bg-white border border-amber-200 text-amber-900 hover:bg-amber-100 shrink-0"
             >

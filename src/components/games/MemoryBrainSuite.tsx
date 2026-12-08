@@ -8,7 +8,7 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react';
-import { Difficulty, GameId, Language } from '../../types/learning';
+import { Difficulty, GameId, Language, LocalizedText, tText } from '../../types/learning';
 import { TRANSLATIONS } from '../../i18n/translations';
 import { getActivityById } from '../../data/activitiesCatalog';
 import {
@@ -29,10 +29,10 @@ interface CommonGameProps {
 function useActivityMeta(id: GameId, language: Language) {
   const item = getActivityById(id);
   return {
-    title: item?.title[language] ?? id,
-    instruction: item?.instruction[language] ?? '',
-    ageRange: item?.ageRange[language] ?? 'Ages 4–8',
-    categoryLabel: item?.categoryLabel[language] ?? 'Memory & Brain',
+    title: item ? tText(item.title, language) : id,
+    instruction: item ? tText(item.instruction, language) : '',
+    ageRange: item ? tText(item.ageRange, language) : 'Ages 4–8',
+    categoryLabel: item ? tText(item.categoryLabel, language) : 'Memory & Brain',
   };
 }
 
@@ -96,15 +96,16 @@ interface DeckCard {
 }
 
 function createShuffledPairs(
-  source: { key: string; emoji: string; name: Record<Language, string> }[],
+  source: { key: string; emoji: string; name: LocalizedText }[],
   pairCount: number,
   language: Language
 ): DeckCard[] {
   const chosen = source.slice(0, pairCount);
   const doubled: DeckCard[] = [];
   chosen.forEach((item) => {
-    doubled.push({ uid: `${item.key}-a`, key: item.key, emoji: item.emoji, label: item.name[language] });
-    doubled.push({ uid: `${item.key}-b`, key: item.key, emoji: item.emoji, label: item.name[language] });
+    const label = tText(item.name, language);
+    doubled.push({ uid: `${item.key}-a`, key: item.key, emoji: item.emoji, label });
+    doubled.push({ uid: `${item.key}-b`, key: item.key, emoji: item.emoji, label });
   });
   for (let i = doubled.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -149,7 +150,7 @@ export function UpgradedMemoryCardsGame({
     setCards((prev) =>
       prev.map((c) => {
         const found = ANIMAL_DECK.find((d) => d.key === c.key);
-        return found ? { ...c, label: found.name[language] } : c;
+        return found ? { ...c, label: tText(found.name, language) } : c;
       })
     );
   }, [language]);
@@ -275,8 +276,8 @@ type PictureTheme = 'fruits' | 'vehicles' | 'nature';
 const PICTURE_THEMES: Record<
   PictureTheme,
   {
-    label: Record<Language, string>;
-    items: { key: string; emoji: string; name: Record<Language, string> }[];
+    label: LocalizedText;
+    items: { key: string; emoji: string; name: LocalizedText }[];
   }
 > = {
   fruits: {
@@ -631,7 +632,7 @@ export function SequenceRecallGame({
                 <span className="text-5xl" aria-hidden="true">
                   {animal.emoji}
                 </span>
-                <span className="mt-2 font-bold text-slate-800">{animal.label[language]}</span>
+                <span className="mt-2 font-bold text-slate-800">{tText(animal.label, language)}</span>
               </button>
             );
           })}
@@ -825,7 +826,7 @@ export function ColourSequenceGame({
                 litPad === pad.id ? pad.lit : `${pad.bg} hover:opacity-95`
               }`}
             >
-              <span className="drop-shadow-xs">{pad.label[language]}</span>
+              <span className="drop-shadow-xs">{tText(pad.label, language)}</span>
             </button>
           ))}
         </div>
@@ -990,7 +991,7 @@ export function MissingObjectGame({
                   <span className="text-4xl" aria-hidden="true">
                     {item.emoji}
                   </span>
-                  <span className="mt-1 text-xs font-bold text-slate-700">{item.label[language]}</span>
+                  <span className="mt-1 text-xs font-bold text-slate-700">{tText(item.label, language)}</span>
                 </div>
               ))}
             </div>
@@ -1005,6 +1006,8 @@ export function MissingObjectGame({
                   ? 'मैं तैयार हूँ — एक चीज़ छिपाएँ!'
                   : language === 'as'
                   ? 'মই সাজু — এটা বস্তু লুকুৱাওক!'
+                  : language === 'bn'
+                  ? 'আমি তৈরি — একটি জিনিস লুকাও!'
                   : 'I Remember — Hide One!'}
               </span>
             </button>
@@ -1016,6 +1019,8 @@ export function MissingObjectGame({
                 ? 'अब ट्रे पर केवल 4 चीज़ें हैं:'
                 : language === 'as'
                 ? 'এতিয়া ট্ৰে’ত ৪টা বস্তু আছে:'
+                : language === 'bn'
+                ? 'এখন ট্রে-তে মাত্র ৪টি জিনিস আছে:'
                 : 'Now only 4 objects remain on the tray:'}
             </p>
             <div className="grid grid-cols-4 gap-3 p-4 rounded-3xl bg-slate-50 border border-slate-200 mb-6">
@@ -1027,7 +1032,7 @@ export function MissingObjectGame({
                   <span className="text-3xl sm:text-4xl" aria-hidden="true">
                     {item.emoji}
                   </span>
-                  <span className="mt-1 text-xs font-bold text-slate-700">{item.label[language]}</span>
+                  <span className="mt-1 text-xs font-bold text-slate-700">{tText(item.label, language)}</span>
                 </div>
               ))}
             </div>
@@ -1037,6 +1042,8 @@ export function MissingObjectGame({
                 ? 'कौन-सी चीज़ गायब है?'
                 : language === 'as'
                 ? 'কোনটো বস্তু নাইকিয়া হ’ল?'
+                : language === 'bn'
+                ? 'কোন জিনিসটি হারিয়ে গেছে?'
                 : 'Which object is MISSING?'}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -1060,7 +1067,7 @@ export function MissingObjectGame({
                     <span className="text-3xl" aria-hidden="true">
                       {opt.emoji}
                     </span>
-                    <span className="mt-1 text-xs font-bold">{opt.label[language]}</span>
+                    <span className="mt-1 text-xs font-bold">{tText(opt.label, language)}</span>
                   </button>
                 );
               })}
@@ -1102,7 +1109,7 @@ interface DiffHotspot {
   cx: number;
   cy: number;
   r: number;
-  label: Record<Language, string>;
+  label: LocalizedText;
 }
 
 const PARK_DIFFERENCES: DiffHotspot[] = [
@@ -1548,11 +1555,13 @@ export function ShadowMatchGame({
           </span>
           <span className="mt-2 text-xs font-bold text-slate-500">
             {selected
-              ? current.target.label[language]
+              ? tText(current.target.label, language)
               : language === 'hi'
               ? 'यह किसकी परछाई है?'
               : language === 'as'
               ? 'এইটো কাৰ ছাঁ?'
+              : language === 'bn'
+              ? 'এটা কার ছায়া?'
               : 'Whose shadow is this?'}
           </span>
         </div>
@@ -1578,7 +1587,7 @@ export function ShadowMatchGame({
                 <span className="text-4xl" aria-hidden="true">
                   {opt.emoji}
                 </span>
-                <span className="mt-1.5 text-sm font-bold text-slate-800">{opt.label[language]}</span>
+                <span className="mt-1.5 text-sm font-bold text-slate-800">{tText(opt.label, language)}</span>
               </button>
             );
           })}
@@ -1844,11 +1853,11 @@ export function VisualRecallGame({
           <div>
             <div className="p-5 rounded-3xl bg-[#FFF9EC] border-2 border-amber-200 mb-5 flex items-center justify-center gap-3">
               <p className="font-display text-xl font-extrabold text-slate-900">
-                {scene.question[language]}
+                {tText(scene.question, language)}
               </p>
               <button
                 type="button"
-                onClick={() => speakText(scene.question[language], language)}
+                onClick={() => speakText(tText(scene.question, language), language)}
                 aria-label="Read question aloud"
                 className="p-2 rounded-xl bg-white border border-amber-200 text-amber-800 hover:bg-amber-100 shrink-0"
               >

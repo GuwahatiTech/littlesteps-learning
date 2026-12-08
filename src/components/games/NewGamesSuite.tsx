@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { RotateCcw, Sparkles, Volume2 } from 'lucide-react';
-import { Language, NewGameId } from '../../types/learning';
+import { Language, NewGameId, tText } from '../../types/learning';
 import { getActivityById } from '../../data/activitiesCatalog';
 import {
   BALANCE_SCALE_ROUNDS,
@@ -94,10 +94,10 @@ function SortingBucketGame({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={data.items.length}
       currentStep={step}
@@ -114,11 +114,11 @@ function SortingBucketGame({
               {current.emoji}
             </span>
             <p className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-              {current.label[language]}
+              {tText(current.label, language)}
             </p>
             <button
               type="button"
-              onClick={() => speakText(current.label[language], language)}
+              onClick={() => speakText(tText(current.label, language), language)}
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 text-xs font-bold text-slate-700"
             >
               <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -160,7 +160,7 @@ function SortingBucketGame({
                     {bucket.emoji}
                   </span>
                   <span className="font-display text-xl font-extrabold text-slate-900 block">
-                    {bucket.label[language]}
+                    {tText(bucket.label, language)}
                   </span>
                   <div className="mt-3 min-h-[36px] rounded-2xl bg-white/80 px-3 py-1.5 flex flex-wrap items-center justify-center gap-1.5 text-xl">
                     {collected.length === 0 ? (
@@ -257,10 +257,10 @@ function WordScrambleGame({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={words.length}
       currentStep={step}
@@ -275,7 +275,7 @@ function WordScrambleGame({
             <span className="text-6xl block mb-2" aria-hidden="true">
               {current.emoji}
             </span>
-            <p className="text-base font-bold text-slate-700">{current.clue[language]}</p>
+            <p className="text-base font-bold text-slate-700">{tText(current.clue, language)}</p>
             <button
               type="button"
               onClick={() => speakText(current.word, 'en')}
@@ -421,10 +421,10 @@ function NumberBondsGame({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={matchedIds.length / 2}
       total={totalPairs}
       bestScore={bestScore}
@@ -526,10 +526,10 @@ function PairMatchBoardGame({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={matchedIds.length}
       total={pairs.length}
       bestScore={bestScore}
@@ -553,7 +553,7 @@ function PairMatchBoardGame({
                   key={`L-${p.id}`}
                   type="button"
                   disabled={matched}
-                  onClick={() => handlePickLeft(p.id, p.leftLabel[language])}
+                  onClick={() => handlePickLeft(p.id, tText(p.leftLabel, language))}
                   className={`w-full px-4 py-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 transition-all ${
                     matched
                       ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
@@ -563,7 +563,7 @@ function PairMatchBoardGame({
                   }`}
                 >
                   <span className="text-2xl">{p.leftEmoji}</span>
-                  <span className="text-sm sm:text-base">{p.leftLabel[language]}</span>
+                  <span className="text-sm sm:text-base">{tText(p.leftLabel, language)}</span>
                 </button>
               );
             })}
@@ -587,7 +587,7 @@ function PairMatchBoardGame({
                   }`}
                 >
                   <span className="text-2xl">{p.rightEmoji}</span>
-                  <span className="text-sm sm:text-base">{p.rightLabel[language]}</span>
+                  <span className="text-sm sm:text-base">{tText(p.rightLabel, language)}</span>
                 </button>
               );
             })}
@@ -641,10 +641,10 @@ function NumberLineHopperGame({ language, bestScore, onBack, onFinish }: Omit<Ne
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={NUMBER_LINE_ROUNDS.length}
       currentStep={step}
@@ -746,10 +746,10 @@ function PlaceValueBlocksGame({ language, bestScore, onBack, onFinish }: Omit<Ne
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={PLACE_VALUE_TARGETS.length}
       currentStep={step}
@@ -914,10 +914,10 @@ function BalanceScaleMathGame({ language, bestScore, onBack, onFinish }: Omit<Ne
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={BALANCE_SCALE_ROUNDS.length}
       currentStep={step}
@@ -1020,10 +1020,10 @@ function ShapeTangramCountGame({ language, bestScore, onBack, onFinish }: Omit<N
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={SHAPE_COUNT_ROUNDS.length}
       currentStep={step}
@@ -1085,7 +1085,7 @@ function ShapeTangramCountGame({ language, bestScore, onBack, onFinish }: Omit<N
               )}
             </svg>
             <h2 className="mt-4 font-display text-xl font-extrabold text-slate-900">
-              {round.prompt[language]}
+              {tText(round.prompt, language)}
             </h2>
           </div>
 
@@ -1155,10 +1155,10 @@ function EmojiCodeBreakerGame({ language, bestScore, onBack, onFinish }: Omit<Ne
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={CODE_BREAKER_ROUNDS.length}
       currentStep={step}
@@ -1272,10 +1272,10 @@ function RhymeCatcherGame({ language, bestScore, onBack, onFinish }: Omit<NewGam
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={RHYME_CATCHER_ROUNDS.length}
       currentStep={step}
@@ -1375,10 +1375,10 @@ function CalendarQuestGame({ language, bestScore, onBack, onFinish }: Omit<NewGa
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={CALENDAR_ROUNDS.length}
       currentStep={step}
@@ -1403,9 +1403,9 @@ function CalendarQuestGame({ language, bestScore, onBack, onFinish }: Omit<NewGa
           <div className="rounded-3xl bg-white border-2 border-orange-200 p-6 text-center">
             <span className="text-4xl block mb-2">📅</span>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
-              {round.prompt[language]}
+              {tText(round.prompt, language)}
             </h2>
-            <p className="mt-2 text-xs font-semibold text-slate-500">💡 {round.hint[language]}</p>
+            <p className="mt-2 text-xs font-semibold text-slate-500">💡 {tText(round.hint, language)}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1423,7 +1423,7 @@ function CalendarQuestGame({ language, bestScore, onBack, onFinish }: Omit<NewGa
                     : 'bg-white border-slate-200 hover:border-orange-400 text-slate-900'
                 }`}
               >
-                {opt[language]}
+                {tText(opt, language)}
               </button>
             ))}
           </div>
@@ -1479,10 +1479,10 @@ function CompoundWordFusionGame({ language, bestScore, onBack, onFinish }: Omit<
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={COMPOUND_WORD_ROUNDS.length}
       currentStep={step}
@@ -1515,7 +1515,7 @@ function CompoundWordFusionGame({ language, bestScore, onBack, onFinish }: Omit<
           {picked && (
             <p className="text-sm font-bold text-teal-900 inline-flex items-center gap-1.5">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
-              <span>{round.meaning[language]}</span>
+              <span>{tText(round.meaning, language)}</span>
             </p>
           )}
 

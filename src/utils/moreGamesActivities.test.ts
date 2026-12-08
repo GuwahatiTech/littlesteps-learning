@@ -35,13 +35,13 @@ import {
   XYLOPHONE_MELODIES,
 } from '../data/newActivitiesBank.ts';
 
-test('All games, activities, Bengali Lab, and 50 fun activities are registered cleanly for 157 total experiences', () => {
+test('All games, activities, Bengali Lab, 50 fun activities, and Batch 1 (10 games) are registered cleanly for 167 total experiences', () => {
   assert.equal(NEW_GAMES_CATALOG.length, 20);
   assert.equal(NEW_ACTIVITIES_CATALOG.length, 30);
-  assert.equal(ACTIVITIES_CATALOG.length, 157);
+  assert.equal(ACTIVITIES_CATALOG.length, 167);
 
   const uniqueIds = new Set(ACTIVITIES_CATALOG.map((item) => item.id));
-  assert.equal(uniqueIds.size, 157);
+  assert.equal(uniqueIds.size, 167);
 
   // Every ID must match Firestore rule pattern ^[a-z0-9-]+$ and <= 64 chars
   for (const item of ACTIVITIES_CATALOG) {
@@ -53,10 +53,10 @@ test('All games, activities, Bengali Lab, and 50 fun activities are registered c
   }
 });
 
-test('filterActivities separates Games (77) and Activities (80) and supports 4-language search', () => {
+test('filterActivities separates Games (87) and Activities (80) and supports 4-language search', () => {
   const games = filterActivities({ contentKind: 'game' });
   const activities = filterActivities({ contentKind: 'activity' });
-  assert.equal(games.length, 77);
+  assert.equal(games.length, 87);
   assert.equal(activities.length, 80);
 
   const xylophoneMatches = filterActivities({ searchQuery: 'xylophone' });

@@ -759,22 +759,22 @@ const SHAPE_BLUEPRINTS: {
 }[] = [
   {
     id: 'house',
-    title: { en: 'Sunny Cottage', hi: 'प्यारा घर', as: 'ধুনীয়া ঘৰ' },
+    title: { en: 'Sunny Cottage', hi: 'प्यारा घर', as: 'ধুনীয়া ঘৰ', bn: 'সুন্দর ঘর' },
     slots: [
-      { id: 'roof', shapeType: 'triangle', color: '#F87171', label: { en: 'Red Triangle Roof', hi: 'त्रिकोण छत', as: 'ত্ৰিভুজ চাল' }, svgPath: 'M 80 130 L 180 48 L 280 130 Z' },
-      { id: 'wall', shapeType: 'square', color: '#FDE68A', label: { en: 'Yellow Square Wall', hi: 'वर्ग दीवार', as: 'বৰ্গ বেৰ' }, svgPath: 'M 105 130 H 255 V 250 H 105 Z' },
-      { id: 'door', shapeType: 'rectangle', color: '#93C5FD', label: { en: 'Blue Rectangle Door', hi: 'आयत दरवाज़ा', as: 'আয়ত দুৱাৰ' }, svgPath: 'M 160 185 H 200 V 250 H 160 Z' },
-      { id: 'sun', shapeType: 'circle', color: '#FACC15', label: { en: 'Circle Sun', hi: 'गोल सूरज', as: 'বৃত্ত বেলি' }, svgPath: 'M 305 60 m -26 0 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0' },
+      { id: 'roof', shapeType: 'triangle', color: '#F87171', label: { en: 'Red Triangle Roof', hi: 'त्रिकोण छत', as: 'ত্ৰিভুজ চাল', bn: 'লাল ত্রিভুজ ছাদ' }, svgPath: 'M 80 130 L 180 48 L 280 130 Z' },
+      { id: 'wall', shapeType: 'square', color: '#FDE68A', label: { en: 'Yellow Square Wall', hi: 'वर्ग दीवार', as: 'বৰ্গ বেৰ', bn: 'হলুদ বর্গ দেয়াল' }, svgPath: 'M 105 130 H 255 V 250 H 105 Z' },
+      { id: 'door', shapeType: 'rectangle', color: '#93C5FD', label: { en: 'Blue Rectangle Door', hi: 'आयत दरवाज़ा', as: 'আয়ত দুৱাৰ', bn: 'নীল আয়ত দরজা' }, svgPath: 'M 160 185 H 200 V 250 H 160 Z' },
+      { id: 'sun', shapeType: 'circle', color: '#FACC15', label: { en: 'Circle Sun', hi: 'गोल सूरज', as: 'বৃত্ত বেলি', bn: 'গোল সূর্য' }, svgPath: 'M 305 60 m -26 0 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0' },
     ],
   },
   {
     id: 'rocket',
-    title: { en: 'Space Rocket', hi: 'अंतरिक्ष रॉकेट', as: 'মহাকাশ ৰকেট' },
+    title: { en: 'Space Rocket', hi: 'अंतरिक्ष रॉकेट', as: 'মহাকাশ ৰকেট', bn: 'মহাকাশ রকেট' },
     slots: [
-      { id: 'nose', shapeType: 'triangle', color: '#FB7185', label: { en: 'Triangle Nose Cone', hi: 'त्रिकोण सिरा', as: 'ত্ৰিভুজ মূৰ' }, svgPath: 'M 140 105 L 180 35 L 220 105 Z' },
-      { id: 'body', shapeType: 'rectangle', color: '#E0E7FF', label: { en: 'Rectangle Body', hi: 'आयत भाग', as: 'আয়ত শৰীৰ' }, svgPath: 'M 140 105 H 220 V 230 H 140 Z' },
-      { id: 'window', shapeType: 'circle', color: '#38BDF8', label: { en: 'Circle Window', hi: 'गोल खिड़की', as: 'বৃত্ত খিৰিকী' }, svgPath: 'M 180 155 m -20 0 a 20 20 0 1 0 40 0 a 20 20 0 1 0 -40 0' },
-      { id: 'base', shapeType: 'square', color: '#FDBA74', label: { en: 'Orange Booster', hi: 'वर्ग बूस्टर', as: 'বৰ্গ বুষ্টাৰ' }, svgPath: 'M 155 230 H 205 V 265 H 155 Z' },
+      { id: 'nose', shapeType: 'triangle', color: '#FB7185', label: { en: 'Triangle Nose Cone', hi: 'त्रिकोण सिरा', as: 'ত্ৰিভুজ মূৰ', bn: 'ত্রিভুজ মাথা' }, svgPath: 'M 140 105 L 180 35 L 220 105 Z' },
+      { id: 'body', shapeType: 'rectangle', color: '#E0E7FF', label: { en: 'Rectangle Body', hi: 'आयत भाग', as: 'আয়ত শৰীৰ', bn: 'আয়ত দেহ' }, svgPath: 'M 140 105 H 220 V 230 H 140 Z' },
+      { id: 'window', shapeType: 'circle', color: '#38BDF8', label: { en: 'Circle Window', hi: 'गोल खिड़की', as: 'বৃত্ত খিৰিকী', bn: 'গোল জানালা' }, svgPath: 'M 180 155 m -20 0 a 20 20 0 1 0 40 0 a 20 20 0 1 0 -40 0' },
+      { id: 'base', shapeType: 'square', color: '#FDBA74', label: { en: 'Orange Booster', hi: 'वर्ग बूस्टर', as: 'বৰ্গ বুষ্টাৰ', bn: 'কমলা বুস্টার' }, svgPath: 'M 155 230 H 205 V 265 H 155 Z' },
     ],
   },
 ];
@@ -920,10 +920,10 @@ export function ShapeArrangementGame({
 // 5. 4x4 PICTURE SUDOKU
 // ============================================================================
 const SUDOKU_EMOJI: Record<SudokuSymbol, { emoji: string; label: Record<Language, string> }> = {
-  apple: { emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল' } },
-  star: { emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা' } },
-  duck: { emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' } },
-  leaf: { emoji: '🍃', label: { en: 'Leaf', hi: 'पत्ता', as: 'পাত' } },
+  apple: { emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল', bn: 'আপেল' } },
+  star: { emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' } },
+  duck: { emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' } },
+  leaf: { emoji: '🍃', label: { en: 'Leaf', hi: 'पत्ता', as: 'পাত', bn: 'পাতা' } },
 };
 
 export function MiniSudokuGame({

@@ -1052,9 +1052,9 @@ export function CompareNumbersGame({
         <div className="grid grid-cols-3 gap-4 max-w-md mx-auto">
           {(
             [
-              { sym: '<' as const, label: { en: 'Less than', hi: 'छोटा (<)', as: 'সৰু (<)' } },
-              { sym: '=' as const, label: { en: 'Equal to', hi: 'बराबर (=)', as: 'সমান (=)' } },
-              { sym: '>' as const, label: { en: 'Greater than', hi: 'बड़ा (>)', as: 'ডাঙৰ (>)' } },
+              { sym: '<' as const, label: { en: 'Less than', hi: 'छोटा (<)', as: 'সৰু (<)', bn: 'ছোট (<)' } },
+              { sym: '=' as const, label: { en: 'Equal to', hi: 'बराबर (=)', as: 'সমান (=)', bn: 'সমান (=)' } },
+              { sym: '>' as const, label: { en: 'Greater than', hi: 'बड़ा (>)', as: 'ডাঙৰ (>)', bn: 'বড় (>)' } },
             ]
           ).map((item) => {
             const isRight = item.sym === r.answer;

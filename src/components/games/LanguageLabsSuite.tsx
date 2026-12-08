@@ -6,13 +6,16 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react';
-import { GameId, Language } from '../../types/learning';
+import { GameId, Language, tText } from '../../types/learning';
 import { TRANSLATIONS } from '../../i18n/translations';
 import { getActivityById } from '../../data/activitiesCatalog';
 import {
   ASSAMESE_BYANJANBORNA,
   ASSAMESE_SWARABORNA,
   ASSAMESE_SWARACIHNA,
+  BENGALI_BYANJANBORNA,
+  BENGALI_SWARABORNA,
+  BENGALI_SWARACIHNA,
   ENGLISH_ALPHABET,
   getAlphabetSequenceRounds,
   getMissingLetterQuestions,
@@ -36,10 +39,10 @@ interface CommonGameProps {
 function useMeta(id: GameId, language: Language) {
   const item = getActivityById(id);
   return {
-    title: item?.title[language] ?? id,
-    instruction: item?.instruction[language] ?? '',
-    ageRange: item?.ageRange[language] ?? 'Ages 4–8',
-    categoryLabel: item?.categoryLabel[language] ?? 'Language',
+    title: tText(item?.title, language, id),
+    instruction: tText(item?.instruction, language, ''),
+    ageRange: tText(item?.ageRange, language, 'Ages 4–8'),
+    categoryLabel: tText(item?.categoryLabel, language, 'Language'),
   };
 }
 
@@ -118,6 +121,8 @@ function MiniTracingPad({
             ? 'उँगली या माउस से अक्षर ट्रेस करें:'
             : language === 'as'
             ? 'আঙুলি বা মাউছেৰে আখৰটো লিখি চাওক:'
+            : language === 'bn'
+            ? 'আঙুল বা মাউস দিয়ে অক্ষরটি ট্রেস করো:'
             : 'Trace over the letter:'}
         </span>
         <button
@@ -126,7 +131,15 @@ function MiniTracingPad({
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
         >
           <Eraser className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : 'Clear'}</span>
+          <span>
+            {language === 'hi'
+              ? 'साफ़ करें'
+              : language === 'as'
+              ? 'মচক'
+              : language === 'bn'
+              ? 'মুছে ফেলো'
+              : 'Clear'}
+          </span>
         </button>
       </div>
       <div className="relative w-full h-44 rounded-xl bg-[#FFFDF7] border border-dashed border-amber-300 overflow-hidden select-none">
@@ -653,7 +666,201 @@ export function AssameseBornamalaLabGame({
 }
 
 // ============================================================================
-// 4. MISSING LETTERS (EN / HI / AS Switchable)
+// 3B. COMPLETE BENGALI BORNOMALA & SWARACIHNA LAB (স্বরবর্ণ 11, ব্যঞ্জনবর্ণ 39, স্বরচিহ্ন 10)
+// ============================================================================
+type BengaliTab = 'swaraborna' | 'byanjanborna' | 'swaracihna';
+
+export function BengaliBornamalaLabGame({
+  language,
+  bestScore,
+  onFinish,
+  onBack,
+}: CommonGameProps) {
+  const meta = useMeta('bengali-bornamala-lab', language);
+  const [tab, setTab] = useState<BengaliTab>('swaraborna');
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [visitedCount, setVisitedCount] = useState(1);
+  const [completed, setCompleted] = useState(false);
+
+  const list = tab === 'swaraborna' ? BENGALI_SWARABORNA : BENGALI_BYANJANBORNA;
+  const activeLetter = list[selectedIdx] ?? list[0];
+  const activeSign = BENGALI_SWARACIHNA[selectedIdx] ?? BENGALI_SWARACIHNA[0];
+
+  const switchTab = (next: BengaliTab) => {
+    setTab(next);
+    setSelectedIdx(0);
+  };
+
+  return (
+    <GameArena
+      language={language}
+      title={meta.title}
+      instruction={meta.instruction}
+      ageRange={meta.ageRange}
+      categoryLabel={meta.categoryLabel}
+      score={Math.min(visitedCount, 12)}
+      total={12}
+      bestScore={bestScore}
+      completed={completed}
+      onBack={onBack}
+      onPlayAgain={() => {
+        setTab('swaraborna');
+        setSelectedIdx(0);
+        setVisitedCount(1);
+        setCompleted(false);
+      }}
+      extraControls={
+        <button
+          type="button"
+          onClick={() => {
+            setCompleted(true);
+            onFinish(Math.max(visitedCount, 8), 12);
+          }}
+          className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+        >
+          {language === 'bn'
+            ? 'অনুশীলন সম্পূর্ণ ⭐'
+            : language === 'as'
+            ? 'অনুশীলন সম্পূৰ্ণ ⭐'
+            : language === 'hi'
+            ? 'अभ्यास पूरा करें ⭐'
+            : 'Finish Practice ⭐'}
+        </button>
+      }
+    >
+      {/* 3 Bengali Tabs */}
+      <div className="flex flex-wrap justify-center gap-2 mb-5">
+        {(
+          [
+            { id: 'swaraborna' as const, label: `স্বরবর্ণ (${BENGALI_SWARABORNA.length})` },
+            { id: 'byanjanborna' as const, label: `ব্যঞ্জনবর্ণ (${BENGALI_BYANJANBORNA.length})` },
+            { id: 'swaracihna' as const, label: `স্বরচিহ্ন (${BENGALI_SWARACIHNA.length})` },
+          ]
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => switchTab(t.id)}
+            className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors ${
+              tab === t.id
+                ? 'bg-[#D94A2B] border-[#D94A2B] text-white'
+                : 'bg-amber-50 border-amber-200 text-amber-950 hover:bg-amber-100'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'swaracihna' ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            {BENGALI_SWARACIHNA.map((s, idx) => (
+              <button
+                key={s.name}
+                type="button"
+                onClick={() => {
+                  setSelectedIdx(idx);
+                  setVisitedCount((c) => c + 1);
+                  speakText(`${s.combinedSample}, ${s.word}`, 'bn');
+                }}
+                className={`p-3 rounded-2xl border-2 text-center transition-all ${
+                  selectedIdx === idx
+                    ? 'bg-[#D94A2B] border-[#D94A2B] text-white'
+                    : 'bg-white border-amber-200 text-slate-900 hover:border-[#D94A2B]'
+                }`}
+              >
+                <div className="font-display text-2xl font-extrabold">{s.combinedSample}</div>
+                <div className="text-[11px] font-bold opacity-85">{s.vowel} ({s.sign})</div>
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-3xl bg-[#FFF9EC] border-2 border-amber-200 p-6 text-center">
+            <span className="text-6xl" aria-hidden="true">
+              {activeSign.emoji}
+            </span>
+            <p className="mt-3 font-display text-3xl font-extrabold text-[#D94A2B]">
+              {activeSign.baseSample} + {activeSign.sign} = {activeSign.combinedSample}
+            </p>
+            <p className="mt-2 text-lg font-bold text-slate-900">
+              {activeSign.word} ({activeSign.meaningEn})
+            </p>
+            <p className="text-sm text-slate-600 mt-1">{activeSign.name}</p>
+            <button
+              type="button"
+              onClick={() => speakText(`${activeSign.combinedSample}, ${activeSign.word}`, 'bn')}
+              className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94A2B] text-white font-bold text-sm"
+            >
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
+              <span>শুনুন / Listen</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-6 sm:grid-cols-11 gap-2 mb-6">
+            {list.map((item, idx) => (
+              <button
+                key={item.letter}
+                type="button"
+                onClick={() => {
+                  setSelectedIdx(idx);
+                  setVisitedCount((c) => c + 1);
+                  speakText(`${item.letter}, ${item.word}`, 'bn');
+                }}
+                className={`h-12 rounded-xl border-2 font-display text-xl font-extrabold transition-all ${
+                  selectedIdx === idx
+                    ? 'bg-[#D94A2B] border-[#D94A2B] text-white scale-105'
+                    : 'bg-white border-amber-200 text-slate-900 hover:border-[#D94A2B]'
+                }`}
+              >
+                {item.letter}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div className="rounded-3xl bg-[#FFF9EC] border-2 border-amber-200 p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="font-display text-6xl font-extrabold text-[#D94A2B]">
+                    {activeLetter.letter}
+                  </span>
+                  <span className="ml-3 text-base font-bold text-slate-500">
+                    ({activeLetter.transliteration})
+                  </span>
+                </div>
+                <span className="text-6xl" aria-hidden="true">
+                  {activeLetter.emoji}
+                </span>
+              </div>
+              <p className="mt-4 font-display text-2xl font-extrabold text-slate-900">
+                {activeLetter.letter} — {activeLetter.word}
+              </p>
+              <p className="text-sm font-semibold text-slate-600 mt-1">
+                Meaning: {activeLetter.meaningEn}
+              </p>
+              <button
+                type="button"
+                onClick={() => speakText(`${activeLetter.letter}, ${activeLetter.word}`, 'bn')}
+                className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94A2B] text-white font-bold text-sm"
+              >
+                <Volume2 className="w-4 h-4" aria-hidden="true" />
+                <span>উচ্চারণ শুনুন / Listen</span>
+              </button>
+            </div>
+
+            <MiniTracingPad glyph={activeLetter.letter} language={language} />
+          </div>
+        </>
+      )}
+    </GameArena>
+  );
+}
+
+// ============================================================================
+// 4. MISSING LETTERS (EN / HI / AS / BN Switchable)
 // ============================================================================
 function ScriptSwitcher({
   script,
@@ -663,12 +870,13 @@ function ScriptSwitcher({
   onChange: (l: Language) => void;
 }) {
   return (
-    <div className="inline-flex gap-1 p-1 rounded-xl bg-amber-50 border border-amber-200">
+    <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-amber-50 border border-amber-200">
       {(
         [
           { id: 'en' as const, label: 'English' },
           { id: 'hi' as const, label: 'हिन्दी' },
           { id: 'as' as const, label: 'অসমীয়া' },
+          { id: 'bn' as const, label: 'বাংলা' },
         ]
       ).map((s) => (
         <button
@@ -1067,7 +1275,7 @@ export function PhonicsSpellingGame({
             {q.emoji}
           </div>
           <p className="font-display text-xl font-extrabold text-slate-900">
-            {q.prompt[language]}
+            {tText(q.prompt, language)}
           </p>
         </div>
 
@@ -1142,7 +1350,7 @@ export function PhonicsSpellingGame({
 
         {selected !== null && (
           <div className="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-sm font-bold text-slate-900">{q.hint[language]}</span>
+            <span className="text-sm font-bold text-slate-900">{tText(q.hint, language)}</span>
             <button
               type="button"
               onClick={next}
@@ -1320,7 +1528,7 @@ export function SentenceBuilderGame({
 }
 
 // ============================================================================
-// 8. HINDI MATRA & ASSAMESE SWARACIHNA QUIZ
+// 8. HINDI MATRA, ASSAMESE & BENGALI SWARACIHNA QUIZ
 // ============================================================================
 export function MatraSwaracihnaQuizGame({
   language,
@@ -1329,21 +1537,24 @@ export function MatraSwaracihnaQuizGame({
   onBack,
 }: CommonGameProps) {
   const meta = useMeta('matra-swaracihna-quiz', language);
-  const [script, setScript] = useState<'hi' | 'as'>(language === 'as' ? 'as' : 'hi');
-  const bank = script === 'hi' ? HINDI_MATRAS.slice(0, 6) : ASSAMESE_SWARACIHNA.slice(0, 6);
+  const [script, setScript] = useState<'hi' | 'as' | 'bn'>(
+    language === 'as' ? 'as' : language === 'bn' ? 'bn' : 'hi'
+  );
+  const fullPool =
+    script === 'hi' ? HINDI_MATRAS : script === 'as' ? ASSAMESE_SWARACIHNA : BENGALI_SWARACIHNA;
+  const bank = fullPool.slice(0, 6);
   const [step, setStep] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
 
   const q = bank[step] ?? bank[0];
-  const fullPool = script === 'hi' ? HINDI_MATRAS : ASSAMESE_SWARACIHNA;
   const distractorIndices = [(step + 1) % fullPool.length, (step + 3) % fullPool.length, (step + 5) % fullPool.length];
   const options = Array.from(
     new Set([q.combinedSample, ...distractorIndices.map((i) => fullPool[i].combinedSample)])
   ).slice(0, 4);
 
-  const reset = (sc: 'hi' | 'as') => {
+  const reset = (sc: 'hi' | 'as' | 'bn') => {
     setScript(sc);
     setStep(0);
     setScore(0);
@@ -1388,7 +1599,7 @@ export function MatraSwaracihnaQuizGame({
       onBack={onBack}
       onPlayAgain={() => reset(script)}
       extraControls={
-        <div className="inline-flex gap-1 p-1 rounded-xl bg-amber-50 border border-amber-200">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-amber-50 border border-amber-200">
           <button
             type="button"
             onClick={() => reset('hi')}
@@ -1406,6 +1617,15 @@ export function MatraSwaracihnaQuizGame({
             }`}
           >
             অসমীয়া স্বৰচিহ্ন
+          </button>
+          <button
+            type="button"
+            onClick={() => reset('bn')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+              script === 'bn' ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-amber-100'
+            }`}
+          >
+            বাংলা স্বরচিহ্ন
           </button>
         </div>
       }

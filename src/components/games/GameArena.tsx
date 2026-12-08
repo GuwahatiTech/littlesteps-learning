@@ -61,8 +61,22 @@ export function GameArena({
   const earnedStars = calculateStarsForRound(score, total);
 
   const audioLabels = {
-    on: language === 'hi' ? 'ध्वनि चालू' : language === 'as' ? 'শব্দ অন' : 'Sound On',
-    off: language === 'hi' ? 'ध्वनि बंद' : language === 'as' ? 'শব্দ বন্ধ' : 'Muted',
+    on:
+      language === 'hi'
+        ? 'ध्वनि चालू'
+        : language === 'as'
+        ? 'শব্দ অন'
+        : language === 'bn'
+        ? 'শব্দ চালু'
+        : 'Sound On',
+    off:
+      language === 'hi'
+        ? 'ध्वनि बंद'
+        : language === 'as'
+        ? 'শব্দ বন্ধ'
+        : language === 'bn'
+        ? 'শব্দ বন্ধ'
+        : 'Muted',
   };
 
   return (

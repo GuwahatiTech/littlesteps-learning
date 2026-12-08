@@ -422,6 +422,7 @@ export function AlphabetRecognitionGame({
               { code: 'en', label: t.gameUi.scriptEnglish },
               { code: 'hi', label: t.gameUi.scriptHindi },
               { code: 'as', label: t.gameUi.scriptAssamese },
+              { code: 'bn', label: t.gameUi.scriptBengali },
             ] as { code: Language; label: string }[]
           ).map((item) => (
             <button

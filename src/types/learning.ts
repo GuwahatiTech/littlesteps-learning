@@ -176,7 +176,69 @@ export type NewActivityId =
   | 'act-color-mixing-lab'
   | 'act-rhythm-xylophone';
 
-export type GameId = ExistingGameId | ExpandedGameId | NewGameId | NewActivityId;
+export type FunActivity50Id =
+  // 14 Fun Tap-to-Discover Picture Boards
+  | 'fun-dinosaur-park'
+  | 'fun-space-rockets'
+  | 'fun-bugs-butterflies'
+  | 'fun-sweet-fruits'
+  | 'fun-crunchy-veggies'
+  | 'fun-yummy-snacks'
+  | 'fun-baby-animals'
+  | 'fun-ocean-wonders'
+  | 'fun-fairy-castles'
+  | 'fun-helper-vehicles'
+  | 'fun-animal-tracks'
+  | 'fun-world-landmarks'
+  | 'fun-cozy-home'
+  | 'fun-playground-fun'
+  // 10 Interactive Creative Pretend-Play Builders
+  | 'fun-build-snowman'
+  | 'fun-decorate-cake'
+  | 'fun-grow-sunflower'
+  | 'fun-pack-schoolbag'
+  | 'fun-weather-dressup'
+  | 'fun-fruit-salad'
+  | 'fun-feed-pets'
+  | 'fun-tidy-toyroom'
+  | 'fun-friendly-monster'
+  | 'fun-dream-treehouse'
+  // 10 Fun Riddles & Mystery Detective Activities
+  | 'fun-animal-riddles'
+  | 'fun-fruit-riddles'
+  | 'fun-sky-riddles'
+  | 'fun-home-riddles'
+  | 'fun-helper-riddles'
+  | 'fun-story-riddles'
+  | 'fun-silly-rhymes'
+  | 'fun-sound-detective'
+  | 'fun-day-or-night'
+  | 'fun-big-or-small'
+  // 8 Tactile Pop, Movement & Play Activities
+  | 'fun-bubble-pop-count'
+  | 'fun-balloon-rainbow-pop'
+  | 'fun-simon-happy-moves'
+  | 'fun-animal-yoga'
+  | 'fun-mood-story'
+  | 'fun-treasure-steps'
+  | 'fun-mirror-symmetry'
+  | 'fun-star-catcher'
+  // 8 Multilingual Word, Number & Bengali Fun Activities
+  | 'fun-bengali-numbers'
+  | 'fun-bengali-two-letter-words'
+  | 'fun-magic-polite-words'
+  | 'fun-days-of-week'
+  | 'fun-months-seasons'
+  | 'fun-body-action-song'
+  | 'fun-opposites-flip'
+  | 'fun-fun-chants';
+
+export type GameId =
+  | ExistingGameId
+  | ExpandedGameId
+  | NewGameId
+  | NewActivityId
+  | FunActivity50Id;
 
 export type ActivityContentKind = 'game' | 'activity';
 

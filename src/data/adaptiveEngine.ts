@@ -1,4 +1,4 @@
-import { AdaptiveTier, Language, LocalizedText } from '../types/learning';
+import { AdaptiveTier, Language, LocalizedText, tText } from '../types/learning';
 
 export type AdaptiveDomainId =
   | 'adaptive-mental-math'
@@ -78,11 +78,11 @@ export function computeAdaptiveStep(
 
 export function getTierLabel(tier: AdaptiveTier, language: Language): string {
   const labels: Record<AdaptiveTier, LocalizedText> = {
-    1: { en: 'Level 1 · Warm-Up', hi: 'स्तर 1 · शुरुआत', as: 'স্তৰ ১ · আৰম্ভণি' },
-    2: { en: 'Level 2 · Explorer', hi: 'स्तर 2 · खोजकर्ता', as: 'স্তৰ ২ · অনুসন্ধানী' },
-    3: { en: 'Level 3 · Master', hi: 'स्तर 3 · मास्टर', as: 'স্তৰ ৩ · পাৰ্গত' },
+    1: { en: 'Level 1 · Warm-Up', hi: 'स्तर 1 · शुरुआत', as: 'স্তৰ ১ · আৰম্ভণি', bn: 'স্তর ১ · প্রস্তুতি' },
+    2: { en: 'Level 2 · Explorer', hi: 'स्तर 2 · खोजकर्ता', as: 'স্তৰ ২ · অনুসন্ধানী', bn: 'স্তর ২ · অভিযাত্রী' },
+    3: { en: 'Level 3 · Master', hi: 'स्तर 3 · मास्टर', as: 'স্তৰ ৩ · পাৰ্গত', bn: 'স্তর ৩ · মাস্টার' },
   };
-  return labels[tier][language];
+  return tText(labels[tier], language);
 }
 
 const MENTAL_MATH_BANK: AdaptiveQuestion[] = [

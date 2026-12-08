@@ -12,6 +12,7 @@ import {
   GameId,
   Language,
   ScoreMap,
+  tText,
   WorksheetId,
 } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -55,6 +56,7 @@ const CATEGORIES_META: {
   { id: 'english', bgClass: 'bg-[#EAF6FF]', borderClass: 'border-sky-200/80' },
   { id: 'hindi', bgClass: 'bg-[#FFF1E6]', borderClass: 'border-orange-200/80' },
   { id: 'assamese', bgClass: 'bg-[#EBFBF2]', borderClass: 'border-emerald-200/80' },
+  { id: 'bengali', bgClass: 'bg-[#FFF5E4]', borderClass: 'border-amber-300/80' },
   { id: 'brain-games', bgClass: 'bg-[#F3EEFF]', borderClass: 'border-violet-200/80' },
   { id: 'puzzles', bgClass: 'bg-[#DCFCE7]', borderClass: 'border-emerald-200/80' },
   { id: 'shapes-patterns', bgClass: 'bg-[#FEF9C3]', borderClass: 'border-yellow-200/80' },
@@ -66,10 +68,10 @@ const CATEGORIES_META: {
 const FEATURED_GAMES: GameId[] = [
   'drawing-studio',
   'jigsaw-puzzle',
-  'counting-explorer',
   'english-alphabet-lab',
   'hindi-varnamala-lab',
   'assamese-bornamala-lab',
+  'bengali-bornamala-lab',
   'memory-cards',
   'solar-system',
   'math-quiz',
@@ -191,9 +193,21 @@ export function HomePage({
               </span>
               <span>
                 {ACTIVITIES_CATALOG.length}{' '}
-                {language === 'hi' ? 'खेल' : language === 'as' ? 'খেল' : 'Games'} ·{' '}
-                {WORKSHEETS_CATALOG.length}{' '}
-                {language === 'hi' ? 'वर्कशीट' : language === 'as' ? 'কৰ্মপত্ৰ' : 'Worksheets'}
+                {language === 'hi'
+                  ? 'खेल व गतिविधियाँ'
+                  : language === 'as'
+                  ? 'খেল আৰু কাৰ্যকলাপ'
+                  : language === 'bn'
+                  ? 'খেলা ও অ্যাক্টিভিটি'
+                  : 'Games & Activities'}{' '}
+                · {WORKSHEETS_CATALOG.length}{' '}
+                {language === 'hi'
+                  ? 'वर्कशीट'
+                  : language === 'as'
+                  ? 'কৰ্মপত্ৰ'
+                  : language === 'bn'
+                  ? 'ওয়ার্কশিট'
+                  : 'Worksheets'}
               </span>
               <span aria-hidden="true" className="text-amber-400">
                 ·
@@ -225,7 +239,7 @@ export function HomePage({
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {CATEGORIES_META.map((cat) => {
             const info = t.categories[cat.id];
             return (
@@ -306,13 +320,13 @@ export function HomePage({
                       )}
                     </div>
                     <p className="text-xs font-semibold text-slate-500 mb-1">
-                      {card.categoryLabel[language]} · {card.ageRange[language]}
+                      {tText(card.categoryLabel, language)} · {tText(card.ageRange, language)}
                     </p>
                     <h3 className="font-display text-xl font-extrabold text-slate-900">
-                      {card.title[language]}
+                      {tText(card.title, language)}
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {card.shortDesc[language]}
+                      {tText(card.shortDesc, language)}
                     </p>
                   </div>
 
@@ -499,13 +513,13 @@ export function HomePage({
                       {item.emoji}
                     </div>
                     <p className="text-xs font-semibold text-slate-500 mb-1">
-                      {sheet.subject[language]} · {sheet.ageRange[language]}
+                      {tText(sheet.subject, language)} · {tText(sheet.ageRange, language)}
                     </p>
                     <h3 className="font-display text-xl font-extrabold text-slate-900">
-                      {sheet.title[language]}
+                      {tText(sheet.title, language)}
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {sheet.description[language]}
+                      {tText(sheet.description, language)}
                     </p>
                   </div>
 

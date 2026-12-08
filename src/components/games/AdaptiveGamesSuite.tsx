@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Lightbulb, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
-import { AdaptiveTier, Language } from '../../types/learning';
+import { AdaptiveTier, Language, tText } from '../../types/learning';
 import {
   AdaptiveDomainId,
   AdaptiveQuestion,
@@ -172,10 +172,10 @@ function AdaptiveGameRunner({
   return (
     <GameArena
       language={language}
-      title={meta.title[language]}
-      instruction={meta.instruction[language]}
-      ageRange={meta.ageRange[language]}
-      categoryLabel={meta.categoryLabel[language]}
+      title={tText(meta.title, language)}
+      instruction={tText(meta.instruction, language)}
+      ageRange={tText(meta.ageRange, language)}
+      categoryLabel={tText(meta.categoryLabel, language)}
       score={score}
       total={TOTAL_ADAPTIVE_QUESTIONS}
       currentStep={step}
@@ -240,7 +240,7 @@ function AdaptiveGameRunner({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => speakText(currentQuestion.prompt[language], language)}
+                onClick={() => speakText(tText(currentQuestion.prompt, language), language)}
                 className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 text-xs font-bold text-slate-700 transition-colors"
               >
                 🔊 {uiText.readAloud}
@@ -260,18 +260,18 @@ function AdaptiveGameRunner({
 
           {currentQuestion.passage && (
             <div className="mb-4 rounded-2xl bg-white border border-slate-200 p-4 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-              {currentQuestion.passage[language]}
+              {tText(currentQuestion.passage, language)}
             </div>
           )}
 
           <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
-            {currentQuestion.prompt[language]}
+            {tText(currentQuestion.prompt, language)}
           </h2>
 
           {showHint && selectedIndex === null && (
             <div className="mt-4 rounded-2xl bg-amber-50/90 border border-amber-200 px-4 py-3 text-sm font-medium text-amber-950 flex items-start gap-2">
               <span aria-hidden="true">💡</span>
-              <span>{currentQuestion.hint[language]}</span>
+              <span>{tText(currentQuestion.hint, language)}</span>
             </div>
           )}
         </div>
@@ -303,7 +303,7 @@ function AdaptiveGameRunner({
                 data-correct={isRight ? 'true' : 'false'}
                 className={`min-h-[64px] px-5 py-4 rounded-2xl border-2 text-left font-bold text-base sm:text-lg transition-all flex items-center justify-between gap-3 ${buttonStyle}`}
               >
-                <span>{opt[language]}</span>
+                <span>{tText(opt, language)}</span>
                 {selectedIndex !== null && isRight && <span aria-hidden="true">✅</span>}
                 {selectedIndex !== null && isChosen && !isRight && <span aria-hidden="true">💭</span>}
               </button>
@@ -327,7 +327,7 @@ function AdaptiveGameRunner({
                   : uiText.tryAgainTitle}
               </p>
               <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                {currentQuestion.explanation[language]}
+                {tText(currentQuestion.explanation, language)}
               </p>
             </div>
             <button

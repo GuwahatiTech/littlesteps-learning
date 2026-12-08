@@ -7,6 +7,9 @@ import {
   ASSAMESE_BYANJANBORNA,
   ASSAMESE_SWARABORNA,
   ASSAMESE_SWARACIHNA,
+  BENGALI_BYANJANBORNA,
+  BENGALI_SWARABORNA,
+  BENGALI_SWARACIHNA,
   ENGLISH_ALPHABET,
   HINDI_ADDITIONAL,
   HINDI_MATRAS,
@@ -44,23 +47,24 @@ import {
   getUnlockedBadges,
 } from './rewardsLogic.ts';
 
-test('Catalog has 106 unique interactive activities across 7 learning centres and 30 unique worksheets', () => {
-  assert.equal(ACTIVITIES_CATALOG.length, 106);
+test('Catalog has 157 unique interactive activities across 7 learning centres and 32 unique worksheets', () => {
+  assert.equal(ACTIVITIES_CATALOG.length, 157);
   assert.equal(LEARNING_CENTRES.length, 7);
   const gameIds = new Set(ACTIVITIES_CATALOG.map((a) => a.id));
-  assert.equal(gameIds.size, 106);
+  assert.equal(gameIds.size, 157);
 
-  assert.equal(WORKSHEETS_CATALOG.length, 30);
+  assert.equal(WORKSHEETS_CATALOG.length, 32);
   const wsIds = new Set(WORKSHEETS_CATALOG.map((w) => w.id));
-  assert.equal(wsIds.size, 30);
+  assert.equal(wsIds.size, 32);
 
   assert.ok(filterActivities({ centre: 'drawing-studio' }).length >= 4);
   assert.ok(filterActivities({ age: '4-5' }).length > 10);
   assert.ok(filterWorksheets({ filter: 'hindi' }).length >= 2);
   assert.ok(filterWorksheets({ filter: 'assamese' }).length >= 2);
+  assert.ok(filterWorksheets({ filter: 'bengali' }).length >= 2);
 });
 
-test('Complete English A-Z, Hindi Varnamala & Matras, and Assamese Bornamala & Swaracihna datasets', () => {
+test('Complete English A-Z, Hindi Varnamala, Assamese Bornamala, and Bengali Bornamala datasets', () => {
   assert.equal(ENGLISH_ALPHABET.length, 26);
   assert.equal(ENGLISH_ALPHABET[0].upper, 'A');
   assert.equal(ENGLISH_ALPHABET[25].upper, 'Z');
@@ -77,10 +81,17 @@ test('Complete English A-Z, Hindi Varnamala & Matras, and Assamese Bornamala & S
   assert.ok(ASSAMESE_BYANJANBORNA.some((l) => l.letter === 'ৰ'));
   assert.ok(ASSAMESE_BYANJANBORNA.some((l) => l.letter === 'ৱ'));
 
+  assert.equal(BENGALI_SWARABORNA.length, 11);
+  assert.equal(BENGALI_BYANJANBORNA.length, 39);
+  assert.equal(BENGALI_SWARACIHNA.length, 10);
+  assert.ok(BENGALI_BYANJANBORNA.some((l) => l.letter === 'র'));
+
   assert.equal(getMissingLetterQuestions('en').length, 6);
   assert.equal(getMissingLetterQuestions('hi').length, 6);
   assert.equal(getMissingLetterQuestions('as').length, 6);
+  assert.equal(getMissingLetterQuestions('bn').length, 6);
   assert.equal(getAlphabetSequenceRounds('as').length, 5);
+  assert.equal(getAlphabetSequenceRounds('bn').length, 5);
 });
 
 test('Jigsaw 4-25 pieces, Mazes, and 4x4 Picture Sudoku logic are valid', () => {
@@ -118,6 +129,7 @@ test('Number Learning Centre generators produce valid ranges and answers', () =>
   assert.equal(getNumberWord(100, 'en'), 'One Hundred');
   assert.equal(getNumberWord(5, 'hi'), 'पाँच');
   assert.equal(getNumberWord(5, 'as'), 'পাঁচ');
+  assert.equal(getNumberWord(5, 'bn'), 'পাঁচ');
 
   const quiz100 = generateCountingQuiz(100);
   assert.equal(quiz100.length, 6);

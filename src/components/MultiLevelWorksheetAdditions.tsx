@@ -1,5 +1,5 @@
 import React from 'react';
-import { Language, WorksheetId, WorksheetLevel } from '../types/learning';
+import { Language, tText, WorksheetId, WorksheetLevel } from '../types/learning';
 import {
   getLevelBonusTask,
   WORKSHEET_LEVEL_META,
@@ -135,7 +135,7 @@ export function MultiLevelWorksheetBody({
               <div key={f.label} className="rounded-xl border border-slate-300 p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-display text-xl font-extrabold text-slate-900">{f.label}</span>
-                  <span className="text-xs font-semibold text-slate-600">{f.prompt[language]}</span>
+                  <span className="text-xs font-semibold text-slate-600">{tText(f.prompt, language)}</span>
                 </div>
                 <div
                   className="grid gap-1 h-12"
@@ -258,24 +258,28 @@ export function MultiLevelWorksheetBody({
         en: 'The bright sun shines in the sky.',
         hi: 'चमकदार सूरज आसमान में चमकता है।',
         as: 'উজ্জ্বল বেলি আকাশত জিলিকি আছে।',
+        bn: 'উজ্জ্বল সূর্য আকাশে আলো ছড়ায়।',
       },
       {
         emoji: '🐘',
         en: 'A gentle elephant drinks cool water.',
         hi: 'प्यारा हाथी ठंडा पानी पीता है।',
         as: 'মৰমলগা হাতীটোৱে ঠাণ্ডা পানী খায়।',
+        bn: 'মিষ্টি হাতিটি ঠান্ডা জল খাচ্ছে।',
       },
       {
         emoji: '🌸',
         en: 'Red and pink flowers bloom in spring.',
         hi: 'वसंत में लाल और गुलाबी फूल खिलते हैं।',
         as: 'বসন্তত ৰঙা আৰু গুলপীয়া ফুল ফুলে।',
+        bn: 'বসন্তে লাল ও গোলাপি ফুল ফোটে।',
       },
       {
         emoji: '📚',
         en: 'We read happy storybooks every day.',
         hi: 'हम हर दिन मज़ेदार कहानियाँ पढ़ते हैं।',
         as: 'আমি প্ৰতিদিনে ধুনীয়া সাধু কিতাপ পঢ়োঁ।',
+        bn: 'আমরা প্রতিদিন মজার গল্পের বই পড়ি।',
       },
     ];
 
@@ -289,6 +293,7 @@ export function MultiLevelWorksheetBody({
                 <p className="font-bold">EN: {row.en}</p>
                 <p className="font-semibold text-slate-700">हिन्दी: {row.hi}</p>
                 <p className="font-semibold text-slate-700">অসমীয়া: {row.as}</p>
+                <p className="font-semibold text-slate-700">বাংলা: {row.bn}</p>
               </div>
             </div>
             <div className="pt-2 space-y-3">
@@ -446,7 +451,7 @@ export function MultiLevelWorksheetExtras({
           <span
             className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${levelMeta.badgeClass}`}
           >
-            {levelMeta.label[language]}
+            {tText(levelMeta.label, language)}
           </span>
         </div>
         <p className="text-sm text-slate-700 leading-relaxed">{bonus.prompt}</p>
@@ -461,20 +466,22 @@ export function MultiLevelWorksheetExtras({
               ? 'अभिभावक मार्गदर्शिका और कौशल जांच'
               : language === 'as'
               ? 'অভিভাৱক সহায়িকা আৰু দক্ষতা তালিকা'
+              : language === 'bn'
+              ? 'অভিভাবক নির্দেশিকা ও দক্ষতা তালিকা'
               : 'Parent Guide & Skill Checklist'}
           </p>
           <p>
             <strong>
-              {language === 'hi' ? 'मुख्य कौशल:' : language === 'as' ? 'মূল দক্ষতা:' : 'Target Skill:'}
+              {language === 'hi' ? 'मुख्य कौशल:' : language === 'as' ? 'মূল দক্ষতা:' : language === 'bn' ? 'মূল দক্ষতা:' : 'Target Skill:'}
             </strong>{' '}
             {bonus.skillGoal}
           </p>
           {sheet.answerHint && (
             <p>
               <strong>
-                {language === 'hi' ? 'उत्तर संकेत:' : language === 'as' ? 'উত্তৰৰ ইংগিত:' : 'Quick Answer Key:'}
+                {language === 'hi' ? 'उत्तर संकेत:' : language === 'as' ? 'উত্তৰৰ ইংগিত:' : language === 'bn' ? 'উত্তরের সংকেত:' : 'Quick Answer Key:'}
               </strong>{' '}
-              {sheet.answerHint[language]}
+              {tText(sheet.answerHint, language)}
             </p>
           )}
           <div className="flex flex-wrap gap-4 pt-1 font-semibold text-slate-800">

@@ -32,8 +32,8 @@
         },
         "preferredLanguage": {
           "type": "string",
-          "enum": ["en", "hi", "as"],
-          "description": "Preferred UI language code (English, Hindi, or Assamese)."
+          "enum": ["en", "hi", "as", "bn"],
+          "description": "Preferred UI language code (English, Hindi, Assamese, or Bengali)."
         },
         "dailyCompletedDate": {
           "type": "string",

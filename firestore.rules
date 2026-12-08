@@ -85,7 +85,7 @@ service cloud.firestore {
         && data.photoURL is string
         && data.photoURL.size() <= 500
         && data.preferredLanguage is string
-        && data.preferredLanguage in ['en', 'hi', 'as']
+        && data.preferredLanguage in ['en', 'hi', 'as', 'bn']
         && isValidDateOrEmpty(data.dailyCompletedDate)
         && data.totalStars is int
         && data.totalStars >= 0

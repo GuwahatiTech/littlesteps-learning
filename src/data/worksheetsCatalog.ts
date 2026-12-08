@@ -2,6 +2,7 @@ import {
   AgeBand,
   Language,
   LocalizedText,
+  tText,
   WorksheetFilterCategory,
   WorksheetId,
   WorksheetLevel,
@@ -28,45 +29,46 @@ export const WORKSHEET_LEVEL_META: Record<
   { label: LocalizedText; badgeClass: string; shortLabel: LocalizedText }
 > = {
   starter: {
-    label: { en: 'Level 1 · Starter', hi: 'स्तर 1 · शुरुआती', as: 'স্তৰ ১ · আৰম্ভণি' },
-    shortLabel: { en: 'Starter', hi: 'शुरुआती', as: 'আৰম্ভণি' },
+    label: { en: 'Level 1 · Starter', hi: 'स्तर 1 · शुरुआती', as: 'স্তৰ ১ · আৰম্ভণি', bn: 'স্তর ১ · প্রাথমিক' },
+    shortLabel: { en: 'Starter', hi: 'शुरुआती', as: 'আৰম্ভণি', bn: 'প্রাথমিক' },
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   },
   builder: {
-    label: { en: 'Level 2 · Builder', hi: 'स्तर 2 · अभ्यास', as: 'স্তৰ ২ · অভ্যাস' },
-    shortLabel: { en: 'Builder', hi: 'अभ्यास', as: 'অভ্যাস' },
+    label: { en: 'Level 2 · Builder', hi: 'स्तर 2 · अभ्यास', as: 'স্তৰ ২ · অভ্যাস', bn: 'স্তর ২ · অনুশীলন' },
+    shortLabel: { en: 'Builder', hi: 'अभ्यास', as: 'অভ্যাস', bn: 'অনুশীলন' },
     badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
   },
   challenge: {
-    label: { en: 'Level 3 · Challenge', hi: 'स्तर 3 · चुनौती', as: 'স্তৰ ৩ · প্ৰত্যাহ্বান' },
-    shortLabel: { en: 'Challenge', hi: 'चुनौती', as: 'প্ৰত্যাহ্বান' },
+    label: { en: 'Level 3 · Challenge', hi: 'स्तर 3 · चुनौती', as: 'স্তৰ ৩ · প্ৰত্যাহ্বান', bn: 'স্তর ৩ · চ্যালেঞ্জ' },
+    shortLabel: { en: 'Challenge', hi: 'चुनौती', as: 'প্ৰত্যাহ্বান', bn: 'চ্যালেঞ্জ' },
     badgeClass: 'bg-violet-50 text-violet-900 border-violet-200',
   },
 };
 
-const AGE_4_5: LocalizedText = { en: 'Ages 4–5', hi: '4–5 वर्ष', as: '৪–৫ বছৰ' };
-const AGE_4_7: LocalizedText = { en: 'Ages 4–7', hi: '4–7 वर्ष', as: '৪–৭ বছৰ' };
-const AGE_6_7: LocalizedText = { en: 'Ages 6–7', hi: '6–7 वर्ष', as: '৬–৭ বছৰ' };
-const AGE_6_8: LocalizedText = { en: 'Ages 6–8', hi: '6–8 वर्ष', as: '৬–৮ বছৰ' };
-const AGE_4_8: LocalizedText = { en: 'Ages 4–8', hi: '4–8 वर्ष', as: '৪–৮ বছৰ' };
+const AGE_4_5: LocalizedText = { en: 'Ages 4–5', hi: '4–5 वर्ष', as: '৪–৫ বছৰ', bn: '৪–৫ বছর' };
+const AGE_4_7: LocalizedText = { en: 'Ages 4–7', hi: '4–7 वर्ष', as: '৪–৭ বছৰ', bn: '৪–৭ বছর' };
+const AGE_6_7: LocalizedText = { en: 'Ages 6–7', hi: '6–7 वर्ष', as: '৬–৭ বছৰ', bn: '৬–৭ বছর' };
+const AGE_6_8: LocalizedText = { en: 'Ages 6–8', hi: '6–8 वर्ष', as: '৬–৮ বছৰ', bn: '৬–৮ বছর' };
+const AGE_4_8: LocalizedText = { en: 'Ages 4–8', hi: '4–8 वर्ष', as: '৪–৮ বছৰ', bn: '৪–৮ বছর' };
 
 type RawWorksheetCatalogItem = Omit<WorksheetCatalogItem, 'level'> & {
   level?: WorksheetLevel;
 };
 
 const WORKSHEET_DEFAULT_LEVELS: Record<WorksheetId, WorksheetLevel> = {
-  // Level 1 · Starter (10)
+  // Level 1 · Starter (11)
   'number-tracing': 'starter',
   'alphabet-tracing': 'starter',
   'counting-objects': 'starter',
   'alphabet-tracing-i-z': 'starter',
   'hindi-swar-tracing': 'starter',
   'assamese-swaraborna-tracing': 'starter',
+  'bengali-swarabarna-tracing': 'starter',
   'number-tracing-11-20': 'starter',
   'pattern-sizes-sheet': 'starter',
   'connect-dots-sheet': 'starter',
   'animal-habitats-sheet': 'starter',
-  // Level 2 · Builder (10)
+  // Level 2 · Builder (11)
   'basic-addition': 'builder',
   'shape-matching': 'builder',
   'vocabulary-practice': 'builder',
@@ -74,6 +76,7 @@ const WORKSHEET_DEFAULT_LEVELS: Record<WorksheetId, WorksheetLevel> = {
   'cvc-word-writing': 'builder',
   'hindi-vyanjan-tracing': 'builder',
   'assamese-byanjan-tracing': 'builder',
+  'bengali-byanjan-tracing': 'builder',
   'basic-subtraction': 'builder',
   'plant-body-senses-sheet': 'builder',
   'trilingual-sentences-sheet': 'builder',
@@ -358,6 +361,60 @@ const RAW_WORKSHEETS_CATALOG: RawWorksheetCatalogItem[] = [
       en: 'Trace each consonant, then combine the consonant and স্বৰচিহ্ন to write the word.',
       hi: 'व्यंजन ट्रेस करें और স্বৰচিহ্ন जोड़कर शब्द लिखें।',
       as: 'ব্যঞ্জনবৰ্ণবোৰ লিখক আৰু স্বৰচিহ্ন যোগ দি শব্দ গঠন কৰক।',
+    },
+  },
+  {
+    id: 'bengali-swarabarna-tracing',
+    filter: 'bengali',
+    ages: ['4-5'],
+    emoji: 'অ',
+    pastelBg: 'bg-[#FEF3C7]',
+    title: {
+      en: 'Bengali Swarabarna Tracing (অ–ঔ)',
+      hi: 'बांग्ला স্বরবর্ণ लेखन (অ–ঔ)',
+      as: 'বাংলা স্বৰবৰ্ণ লিখন (অ–ঔ)',
+      bn: 'বাংলা স্বরবর্ণ লিখন (অ–ঔ)',
+    },
+    description: {
+      en: 'All 11 Bengali vowels (অ to ঔ) with illustrated words and wide dotted tracing lines.',
+      hi: 'सभी 11 बांग्ला स्वर (অ से ঔ) चित्र और लेखन रेखाओं के साथ।',
+      as: 'সকলো ১১টা বাংলা স্বৰবৰ্ণ (অ–ঔ) ছবি আৰু বিন্দুৰেখাৰ সৈতে লিখা অনুশীলন।',
+      bn: 'সব ১১টি বাংলা স্বরবর্ণ (অ থেকে ঔ) ছবি ও বিন্দুরেখার সাথে লেখার অনুশীলন।',
+    },
+    subject: { en: 'Bengali', hi: 'बांग्ला', as: 'বাংলা', bn: 'বাংলা' },
+    ageRange: AGE_4_5,
+    sheetInstruction: {
+      en: 'Trace each Bengali vowel from অ to ঔ carefully, then copy it on the blank line.',
+      hi: 'অ से ঔ तक प्रत्येक बांग्ला स्वर को ट्रेस करें और आगे लिखें।',
+      as: 'অ-ৰ পৰা ঔ-লৈ প্ৰতিটো বাংলা স্বৰবৰ্ণ ট্ৰেছ কৰি খালী ৰেখাত লিখক।',
+      bn: 'অ থেকে ঔ পর্যন্ত প্রতিটি স্বরবর্ণ ধীরে ধীরে ট্রেস করো এবং খালি লাইনে লেখো।',
+    },
+  },
+  {
+    id: 'bengali-byanjan-tracing',
+    filter: 'bengali',
+    ages: ['6-7'],
+    emoji: 'ক',
+    pastelBg: 'bg-[#FFEDD5]',
+    title: {
+      en: 'Bengali Byanjanbarna & Swaracihna',
+      hi: 'बांग्ला ব্যঞ্জনবর্ণ व স্বরচিহ্ন',
+      as: 'বাংলা ব্যঞ্জনবৰ্ণ আৰু স্বৰচিহ্ন',
+      bn: 'বাংলা ব্যঞ্জনবর্ণ ও স্বরচিহ্ন অনুশীলন',
+    },
+    description: {
+      en: 'Trace core Bengali consonants (ক–প, র, ল) and practise joining স্বরচিহ্ন vowel signs.',
+      hi: 'बांग्ला व्यंजन और স্বরচিহ্ন जोड़कर सरल शब्द लिखने का अभ्यास।',
+      as: 'বাংলা ব্যঞ্জনবৰ্ণ লিখা আৰু স্বৰচিহ্ন যোগ কৰি শব্দ গঢ়াৰ অনুশীলন।',
+      bn: 'মূল বাংলা ব্যঞ্জনবর্ণ লেখা ও স্বরচিহ্ন (া, ি, ী, ু, ে, ো) যোগ করে শব্দ লেখার অনুশীলন।',
+    },
+    subject: { en: 'Bengali', hi: 'बांग्ला', as: 'বাংলা', bn: 'বাংলা' },
+    ageRange: AGE_6_7,
+    sheetInstruction: {
+      en: 'Trace each Bengali consonant, then combine consonants with স্বরচিহ্ন to write neat words.',
+      hi: 'व्यंजन ट्रेस करें और স্বরচিহ্ন जोड़कर शब्द लिखें।',
+      as: 'ব্যঞ্জনবৰ্ণ লিখি স্বৰচিহ্ন যোগ দি শব্দ গঠন কৰক।',
+      bn: 'ব্যঞ্জনবর্ণগুলো ট্রেস করো এবং স্বরচিহ্ন যোগ করে সুন্দর করে শব্দ লেখো।',
     },
   },
   {
@@ -802,6 +859,8 @@ export function getLevelBonusTask(
   level: WorksheetLevel,
   language: Language
 ): LevelBonusTask {
+  const sheetTitle = tText(sheet.title, language);
+  const sheetSubject = tText(sheet.subject, language);
   if (level === 'starter') {
     return {
       heading:
@@ -809,18 +868,24 @@ export function getLevelBonusTask(
           ? 'स्तर 1 बोनस (शुरुआती अभ्यास)'
           : language === 'as'
           ? 'স্তৰ ১ বোনাছ (আৰম্ভণি অভ্যাস)'
+          : language === 'bn'
+          ? 'স্তর ১ বোনাস (প্রাথমিক অনুশীলন)'
           : 'Level 1 Starter Bonus',
       prompt:
         language === 'hi'
-          ? `“${sheet.title.hi}” से अपनी पसंद का एक उदाहरण चुनें, उसे ज़ोर से बोलें और नीचे एक सुंदर चित्र या अक्षर बनाएँ।`
+          ? `“${sheetTitle}” से अपनी पसंद का एक उदाहरण चुनें, उसे ज़ोर से बोलें और नीचे एक सुंदर चित्र या अक्षर बनाएँ।`
           : language === 'as'
-          ? `“${sheet.title.as}” ৰ পৰা নিজৰ প্ৰিয় এটা অংশ বাছনি কৰি ডাঙৰকৈ কওক আৰু তলত আঁকক বা লিখক।`
-          : `Pick your favourite item from "${sheet.title.en}", say it aloud clearly, and copy or draw it once below.`,
+          ? `“${sheetTitle}” ৰ পৰা নিজৰ প্ৰিয় এটা অংশ বাছনি কৰি ডাঙৰকৈ কওক আৰু তলত আঁকক বা লিখক।`
+          : language === 'bn'
+          ? `“${sheetTitle}” থেকে তোমার প্রিয় একটি উদাহরণ বেছে নাও, জোরে পড়ো এবং নিচে লেখো বা আঁকো।`
+          : `Pick your favourite item from "${sheetTitle}", say it aloud clearly, and copy or draw it once below.`,
       skillGoal:
         language === 'hi'
           ? 'आत्मविश्वास, पहचान और पेंसिल नियंत्रण'
           : language === 'as'
           ? 'আত্মবিশ্বাস, চিনাক্তকৰণ আৰু পেঞ্চিল ধৰাৰ অভ্যাস'
+          : language === 'bn'
+          ? 'আত্মবিশ্বাস, চেনা এবং সুন্দর হাতের লেখা'
           : 'Foundational recognition, calm focus, and pencil control',
     };
   }
@@ -832,18 +897,24 @@ export function getLevelBonusTask(
           ? 'स्तर 2 बोनस (अभ्यास विस्तार)'
           : language === 'as'
           ? 'স্তৰ ২ বোনাছ (অভ্যাস বঢ়াওক)'
+          : language === 'bn'
+          ? 'স্তর ২ বোনাস (অনুশীলন বাড়াও)'
           : 'Level 2 Builder Bonus',
       prompt:
         language === 'hi'
-          ? `इस शीट के विषय (${sheet.subject.hi}) पर आधारित दो नए उदाहरण या सवाल स्वयं नीचे लिखें।`
+          ? `इस शीट के विषय (${sheetSubject}) पर आधारित दो नए उदाहरण या सवाल स्वयं नीचे लिखें।`
           : language === 'as'
-          ? `এই পাতখনৰ বিষয় (${sheet.subject.as}) অনুসৰি নিজে দুটা নতুন উদাহৰণ বা প্ৰশ্ন তলত লিখক।`
-          : `Create two extra examples of your own for "${sheet.title.en}" and explain one aloud to a family member.`,
+          ? `এই পাতখনৰ বিষয় (${sheetSubject}) অনুসৰি নিজে দুটা নতুন উদাহৰণ বা প্ৰশ্ন তলত লিখক।`
+          : language === 'bn'
+          ? `এই ওয়ার্কশিটের বিষয় (${sheetSubject}) নিয়ে নিজে আরও দুটি নতুন উদাহরণ নিচে লেখো।`
+          : `Create two extra examples of your own for "${sheetTitle}" and explain one aloud to a family member.`,
       skillGoal:
         language === 'hi'
           ? 'स्वतंत्र अभ्यास और अवधारणा की समझ'
           : language === 'as'
           ? 'স্বাধীন অনুশীলন আৰু বিষয়ৰ স্পষ্ট ধাৰণা'
+          : language === 'bn'
+          ? 'স্বাধীন অনুশীলন এবং স্পষ্ট ধারণা'
           : 'Independent recall, neat writing, and explaining ideas aloud',
     };
   }
@@ -854,18 +925,24 @@ export function getLevelBonusTask(
         ? 'स्तर 3 चुनौती (मास्टर टास्क)'
         : language === 'as'
         ? 'স্তৰ ৩ প্ৰত্যাহ্বান (মাষ্টাৰ কাৰ্য)'
+        : language === 'bn'
+        ? 'স্তর ৩ চ্যালেঞ্জ (মাস্টার কাজ)'
         : 'Level 3 Challenge Extension',
     prompt:
       language === 'hi'
         ? `इस शीट से एक छोटा मिनी-क्विज़ (2 सवाल) बनाएँ और अपने माता-पिता या दोस्त से पूछें!`
         : language === 'as'
         ? `এই পাতখনৰ পৰা নিজে ২টা প্ৰশ্নৰ এটা সৰু কুইজ বনাওক আৰু অভিভাৱক বা বন্ধুক সুধক!`
-        : `Design a 2-question mini quiz based on "${sheet.title.en}", write the answers on the back, and test a parent or sibling!`,
+        : language === 'bn'
+        ? `এই পাতা থেকে নিজে ২টি প্রশ্নের একটি ছোট কুইজ বানাও এবং মা-বাবা বা বন্ধুকে জিজ্ঞাসা করো!`
+        : `Design a 2-question mini quiz based on "${sheetTitle}", write the answers on the back, and test a parent or sibling!`,
     skillGoal:
       language === 'hi'
         ? 'उच्च सोच, समस्या-समाधान और रचनात्मक अभ्यास'
         : language === 'as'
         ? 'উচ্চ চিন্তন, সমস্যা সমাধান আৰু সৃজনশীলতা'
+        : language === 'bn'
+        ? 'যুক্তি, সমস্যা সমাধান এবং সৃজনশীল চিন্তা'
         : 'Higher-order reasoning, multi-step problem solving, and teaching back',
   };
 }
@@ -885,9 +962,9 @@ export function buildDownloadableWorksheetHtml(
   language: Language
 ): string {
   const bonus = getLevelBonusTask(sheet, level, language);
-  const levelLabel = WORKSHEET_LEVEL_META[level].label[language];
+  const levelLabel = tText(WORKSHEET_LEVEL_META[level].label, language);
   const answerBlock = sheet.answerHint
-    ? `<div class="box"><h3>Parent Answer Key</h3><p>${escapeHtml(sheet.answerHint[language])}</p></div>`
+    ? `<div class="box"><h3>Parent Answer Key</h3><p>${escapeHtml(tText(sheet.answerHint, language))}</p></div>`
     : '';
 
   return `<!DOCTYPE html>
@@ -895,7 +972,7 @@ export function buildDownloadableWorksheetHtml(
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${escapeHtml(sheet.title[language])} — LittleSteps Learning</title>
+<title>${escapeHtml(tText(sheet.title, language))} — LittleSteps Learning</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; max-width: 780px; margin: 24px auto; padding: 24px; line-height: 1.55; }
   header { border-bottom: 2px solid #cbd5e1; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; gap: 16px; }
@@ -911,8 +988,8 @@ export function buildDownloadableWorksheetHtml(
 <body>
   <header>
     <div>
-      <div style="font-size:12px;font-weight:700;color:#475569;">LittleSteps Learning · ${escapeHtml(sheet.subject[language])} · ${escapeHtml(sheet.ageRange[language])}</div>
-      <h1>${escapeHtml(sheet.emoji)} ${escapeHtml(sheet.title[language])}</h1>
+      <div style="font-size:12px;font-weight:700;color:#475569;">LittleSteps Learning · ${escapeHtml(tText(sheet.subject, language))} · ${escapeHtml(tText(sheet.ageRange, language))}</div>
+      <h1>${escapeHtml(sheet.emoji)} ${escapeHtml(tText(sheet.title, language))}</h1>
       <span class="pill">${escapeHtml(levelLabel)}</span>
     </div>
     <div style="font-size:13px;font-weight:600;min-width:190px;text-align:right;">
@@ -922,10 +999,10 @@ export function buildDownloadableWorksheetHtml(
   </header>
 
   <div class="box">
-    <strong>Instructions:</strong> ${escapeHtml(sheet.sheetInstruction[language])}
+    <strong>Instructions:</strong> ${escapeHtml(tText(sheet.sheetInstruction, language))}
   </div>
 
-  <p>${escapeHtml(sheet.description[language])}</p>
+  <p>${escapeHtml(tText(sheet.description, language))}</p>
 
   <div class="lines">
     <div class="line"></div>

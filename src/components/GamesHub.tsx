@@ -10,6 +10,7 @@ import {
   NewActivityId,
   NewGameId,
   ScoreMap,
+  tText,
 } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 import {
@@ -71,6 +72,7 @@ import {
 import {
   AlphabetSequencingGame,
   AssameseBornamalaLabGame,
+  BengaliBornamalaLabGame,
   EnglishAlphabetLabGame,
   HindiVarnamalaLabGame,
   MatraSwaracihnaQuizGame,
@@ -97,8 +99,10 @@ import {
 } from './games/AdaptiveGamesSuite';
 import { NewGameRouter } from './games/NewGamesSuite';
 import { NewActivityRouter } from './games/NewActivitiesSuite';
+import { FunActivity50Router } from './games/FunActivities50Suite';
 import { NEW_GAMES_CATALOG } from '../data/newGamesBank';
 import { NEW_ACTIVITIES_CATALOG } from '../data/newActivitiesBank';
+import { isFunActivity50Id } from '../data/funActivities50Bank';
 
 const NEW_GAME_ID_SET = new Set<string>(NEW_GAMES_CATALOG.map((g) => g.id));
 const NEW_ACTIVITY_ID_SET = new Set<string>(NEW_ACTIVITIES_CATALOG.map((a) => a.id));
@@ -127,6 +131,7 @@ const CATEGORY_ORDER: CategoryId[] = [
   'english',
   'hindi',
   'assamese',
+  'bengali',
   'brain-games',
   'puzzles',
   'shapes-patterns',
@@ -171,11 +176,17 @@ export function GamesHub({
       return <NewActivityRouter activityId={activeGame} {...commonProps} />;
     }
 
+    if (isFunActivity50Id(activeGame)) {
+      return <FunActivity50Router gameId={activeGame} {...commonProps} />;
+    }
+
     const initialScript: Language =
       selectedCategory === 'hindi'
         ? 'hi'
         : selectedCategory === 'assamese'
         ? 'as'
+        : selectedCategory === 'bengali'
+        ? 'bn'
         : selectedCategory === 'english'
         ? 'en'
         : language;
@@ -343,6 +354,8 @@ export function GamesHub({
         return <HindiVarnamalaLabGame {...commonProps} />;
       case 'assamese-bornamala-lab':
         return <AssameseBornamalaLabGame {...commonProps} />;
+      case 'bengali-bornamala-lab':
+        return <BengaliBornamalaLabGame {...commonProps} />;
       case 'missing-letters':
         return <MissingLettersGame {...commonProps} />;
       case 'alphabet-sequencing':
@@ -442,10 +455,50 @@ export function GamesHub({
   };
 
   const ageLabels: { id: AgeBand | 'all'; label: string }[] = [
-    { id: 'all', label: language === 'hi' ? 'सभी आयु (4–8)' : language === 'as' ? 'সকলো বয়স (৪–৮)' : 'All Ages (4–8)' },
-    { id: '4-5', label: language === 'hi' ? '4–5 वर्ष' : language === 'as' ? '৪–৫ বছৰ' : 'Ages 4–5' },
-    { id: '6-7', label: language === 'hi' ? '6–7 वर्ष' : language === 'as' ? '৬–৭ বছৰ' : 'Ages 6–7' },
-    { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : 'Age 8' },
+    {
+      id: 'all',
+      label:
+        language === 'hi'
+          ? 'सभी आयु (4–8)'
+          : language === 'as'
+          ? 'সকলো বয়স (৪–৮)'
+          : language === 'bn'
+          ? 'সব বয়স (৪–৮)'
+          : 'All Ages (4–8)',
+    },
+    {
+      id: '4-5',
+      label:
+        language === 'hi'
+          ? '4–5 वर्ष'
+          : language === 'as'
+          ? '৪–৫ বছৰ'
+          : language === 'bn'
+          ? '৪–৫ বছর'
+          : 'Ages 4–5',
+    },
+    {
+      id: '6-7',
+      label:
+        language === 'hi'
+          ? '6–7 वर्ष'
+          : language === 'as'
+          ? '৬–৭ বছৰ'
+          : language === 'bn'
+          ? '৬–৭ বছর'
+          : 'Ages 6–7',
+    },
+    {
+      id: '8',
+      label:
+        language === 'hi'
+          ? '8 वर्ष'
+          : language === 'as'
+          ? '৮ বছৰ'
+          : language === 'bn'
+          ? '৮ বছর'
+          : 'Age 8',
+    },
   ];
 
   return (
@@ -459,6 +512,8 @@ export function GamesHub({
               ? 'इंटरैक्टिव गतिविधियाँ'
               : language === 'as'
               ? 'ইন্টাৰেক্টিভ কাৰ্যকলাপ'
+              : language === 'bn'
+              ? 'ইন্টারেক্টিভ খেলা ও অ্যাক্টিভিটি'
               : 'Interactive Activities'}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -469,7 +524,7 @@ export function GamesHub({
           </p>
         </div>
 
-        {/* Local Progress & Badges Summary (100% browser-local, zero accounts) */}
+        {/* Local Progress & Badges Summary */}
         <div className="rounded-3xl bg-[#FFF9EC] border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2.5 pr-4 border-r border-amber-200">
             <div className="w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center">
@@ -477,7 +532,13 @@ export function GamesHub({
             </div>
             <div>
               <p className="text-xs font-bold text-amber-900">
-                {language === 'hi' ? 'मेरे सितारे' : language === 'as' ? 'মোৰ তৰা' : 'My Stars'}
+                {language === 'hi'
+                  ? 'मेरे सितारे'
+                  : language === 'as'
+                  ? 'মোৰ তৰা'
+                  : language === 'bn'
+                  ? 'আমার তারা'
+                  : 'My Stars'}
               </p>
               <p className="font-display text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">
                 {totalStars}
@@ -493,6 +554,8 @@ export function GamesHub({
                   ? `बैज (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`
                   : language === 'as'
                   ? `বেজ (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`
+                  : language === 'bn'
+                  ? `ব্যাজ (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`
                   : `Badges (${unlockedBadges.length}/${BADGE_DEFINITIONS.length})`}
               </span>
             </p>
@@ -502,7 +565,7 @@ export function GamesHub({
                 return (
                   <span
                     key={b.id}
-                    title={`${b.title[language]} — ${b.description[language]}`}
+                    title={`${tText(b.title, language)} — ${tText(b.description, language)}`}
                     className={`w-8 h-8 rounded-xl border flex items-center justify-center text-base transition-all ${
                       earned
                         ? `${b.pastelBg} ${b.borderClass} scale-100`
@@ -526,6 +589,8 @@ export function GamesHub({
               ? '7 लर्निंग सेंटर चुनें'
               : language === 'as'
               ? '৭টা শিক্ষণ কেন্দ্ৰ বাছক'
+              : language === 'bn'
+              ? '৭টি শেখার কেন্দ্র ঘুরে দেখুন'
               : 'Explore All 7 Learning Centres'}
           </h2>
           {selectedCentre !== 'all' && (
@@ -534,7 +599,13 @@ export function GamesHub({
               onClick={() => setSelectedCentre('all')}
               className="text-xs font-bold text-[#D94A2B] hover:underline"
             >
-              {language === 'hi' ? 'सभी सेंटर दिखाएँ' : language === 'as' ? 'সকলো কেন্দ্ৰ চাওক' : 'Show All Centres'}
+              {language === 'hi'
+                ? 'सभी सेंटर दिखाएँ'
+                : language === 'as'
+                ? 'সকলো কেন্দ্ৰ চাওক'
+                : language === 'bn'
+                ? 'সব কেন্দ্র দেখুন'
+                : 'Show All Centres'}
             </button>
           )}
         </div>
@@ -567,7 +638,7 @@ export function GamesHub({
                   </span>
                 </div>
                 <p className="font-display text-sm font-extrabold leading-snug">
-                  {centre.title[language]}
+                  {tText(centre.title, language)}
                 </p>
               </button>
             );
@@ -625,6 +696,8 @@ export function GamesHub({
                     ? `सभी (${ACTIVITIES_CATALOG.length})`
                     : language === 'as'
                     ? `সকলো (${ACTIVITIES_CATALOG.length})`
+                    : language === 'bn'
+                    ? `সব (${ACTIVITIES_CATALOG.length})`
                     : `All (${ACTIVITIES_CATALOG.length})`,
               },
               {
@@ -634,6 +707,8 @@ export function GamesHub({
                     ? `खेल (${totalGamesCount})`
                     : language === 'as'
                     ? `খেল (${totalGamesCount})`
+                    : language === 'bn'
+                    ? `খেলা (${totalGamesCount})`
                     : `Games (${totalGamesCount})`,
               },
               {
@@ -643,6 +718,8 @@ export function GamesHub({
                     ? `गतिविधियाँ (${totalActivitiesCount})`
                     : language === 'as'
                     ? `কাৰ্যকলাপ (${totalActivitiesCount})`
+                    : language === 'bn'
+                    ? `অ্যাক্টিভিটি (${totalActivitiesCount})`
                     : `Activities (${totalActivitiesCount})`,
               },
             ]
@@ -674,10 +751,12 @@ export function GamesHub({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
               language === 'hi'
-                ? 'खेल या गतिविधि खोजें (जैसे: रंग, योग, पक्षी)...'
+                ? 'खेल या गतिविधि खोजें (जैसे: रंग, योग, पहेली)...'
                 : language === 'as'
-                ? 'খেল বা কাৰ্যকলাপ বিচাৰক (যেনে: ৰং, চৰাই)...'
-                : 'Search 106 games & activities...'
+                ? 'খেল বা কাৰ্যকলাপ বিচাৰক (যেনে: ৰং, সাঁথৰ)...'
+                : language === 'bn'
+                ? `${ACTIVITIES_CATALOG.length}টি খেলা ও অ্যাক্টিভিটি খুঁজুন (যেমন: বাংলা, ধাঁধা)...`
+                : `Search ${ACTIVITIES_CATALOG.length} games & activities...`
             }
             aria-label="Search games and activities"
             className="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#D94A2B]"
@@ -738,6 +817,8 @@ export function GamesHub({
               ? 'एडेप्टिव 6–8 (4)'
               : language === 'as'
               ? 'এডাপ্টিভ ৬–৮ (৪)'
+              : language === 'bn'
+              ? 'অ্যাডাপ্টিভ ৬–৮ (৪)'
               : 'Adaptive 6–8 (4)'}
           </span>
         </button>
@@ -794,25 +875,37 @@ export function GamesHub({
 
                 <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                   <p className="text-xs font-semibold text-slate-500">
-                    {card.categoryLabel[language]} · {card.ageRange[language]} · {t.gameUi.freeLabel}
+                    {tText(card.categoryLabel, language)} · {tText(card.ageRange, language)} · {t.gameUi.freeLabel}
                   </p>
                   {card.isAdaptive && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-50 border border-violet-200 text-[11px] font-extrabold text-violet-800">
                       <Sparkles className="w-3 h-3" aria-hidden="true" />
-                      {language === 'hi' ? 'एडेप्टिव' : language === 'as' ? 'এডাপ্টিভ' : 'Adaptive'}
+                      {language === 'hi'
+                        ? 'एडेप्टिव'
+                        : language === 'as'
+                        ? 'এডাপ্টিভ'
+                        : language === 'bn'
+                        ? 'অ্যাডাপ্টিভ'
+                        : 'Adaptive'}
                     </span>
                   )}
                   {card.contentKind === 'activity' && (
                     <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800">
-                      {language === 'hi' ? 'गतिविधि' : language === 'as' ? 'কাৰ্যকলাপ' : 'Activity'}
+                      {language === 'hi'
+                        ? 'गतिविधि'
+                        : language === 'as'
+                        ? 'কাৰ্যকলাপ'
+                        : language === 'bn'
+                        ? 'অ্যাক্টিভিটি'
+                        : 'Activity'}
                     </span>
                   )}
                 </div>
                 <h2 className="font-display text-xl font-extrabold text-slate-900">
-                  {card.title[language]}
+                  {tText(card.title, language)}
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {card.shortDesc[language]}
+                  {tText(card.shortDesc, language)}
                 </p>
               </div>
 
@@ -828,6 +921,8 @@ export function GamesHub({
                       ? 'गतिविधि शुरू करें'
                       : language === 'as'
                       ? 'কাৰ্যকলাপ আৰম্ভ কৰক'
+                      : language === 'bn'
+                      ? 'অ্যাক্টিভিটি শুরু করো'
                       : 'Start Activity'
                     : t.gameUi.playNow}
                 </span>
@@ -844,6 +939,8 @@ export function GamesHub({
               ? 'इस खोज से कोई खेल या गतिविधि नहीं मिली।'
               : language === 'as'
               ? 'এই অনুসন্ধানত কোনো খেল বা কাৰ্যকলাপ পোৱা নগ’ল।'
+              : language === 'bn'
+              ? 'এই খোঁজে কোনো খেলা বা অ্যাক্টিভিটি পাওয়া যায়নি।'
               : 'No matching games or activities found.'}
           </p>
           <button
@@ -862,6 +959,8 @@ export function GamesHub({
               ? `सभी ${ACTIVITIES_CATALOG.length} दिखाएँ`
               : language === 'as'
               ? `সকলো ${ACTIVITIES_CATALOG.length} চাওক`
+              : language === 'bn'
+              ? `সব ${ACTIVITIES_CATALOG.length}টি দেখুন`
               : `Show All ${ACTIVITIES_CATALOG.length}`}
           </button>
         </div>

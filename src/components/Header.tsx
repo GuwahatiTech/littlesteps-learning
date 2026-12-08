@@ -19,6 +19,7 @@ const LANGUAGE_OPTIONS: { code: Language; label: string; short: string }[] = [
   { code: 'en', label: 'English', short: 'EN' },
   { code: 'hi', label: 'हिन्दी', short: 'हिं' },
   { code: 'as', label: 'অসমীয়া', short: 'অস' },
+  { code: 'bn', label: 'বাংলা', short: 'বাং' },
 ];
 
 const AUTH_LABELS: Record<
@@ -42,6 +43,12 @@ const AUTH_LABELS: Record<
     signup: 'চাইন আপ',
     loginSignup: 'লগ ইন / চাইন আপ',
     account: 'মোৰ একাউণ্ট',
+  },
+  bn: {
+    login: 'লগ ইন',
+    signup: 'সাইন আপ',
+    loginSignup: 'লগ ইন / সাইন আপ',
+    account: 'আমার অ্যাকাউন্ট',
   },
 };
 
@@ -226,7 +233,7 @@ export function Header({
             <p className="text-xs font-semibold text-slate-500 mb-2 px-1">
               {t.nav.selectLanguage}
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}

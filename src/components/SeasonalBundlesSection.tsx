@@ -8,7 +8,7 @@ import {
   Scissors,
   Sparkles,
 } from 'lucide-react';
-import { GameId, Language, WorksheetId } from '../types/learning';
+import { GameId, Language, tText, WorksheetId } from '../types/learning';
 import {
   buildDownloadableBundleHtml,
   SEASONAL_BUNDLES,
@@ -113,13 +113,13 @@ export function SeasonalBundlePreview({
         <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b-2 border-slate-200">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">
-              LittleSteps Learning · {bundle.seasonTag[language]} · {bundle.ageRange[language]}
+              LittleSteps Learning · {tText(bundle.seasonTag, language)} · {tText(bundle.ageRange, language)}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-              {bundle.emoji} {bundle.title[language]}
+              {bundle.emoji} {tText(bundle.title, language)}
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
-              {bundle.subtitle[language]}
+              {tText(bundle.subtitle, language)}
             </p>
           </div>
           <div className="text-xs font-semibold text-slate-700 space-y-2 shrink-0 min-w-[200px]">
@@ -178,7 +178,7 @@ export function SeasonalBundlePreview({
             {bundle.miniChallenges.map((ch, idx) => (
               <div key={ch.en} className="rounded-2xl border border-slate-300 p-4">
                 <p className="font-display text-base font-extrabold text-slate-900">
-                  {idx + 1}. {ch[language]}
+                  {idx + 1}. {tText(ch, language)}
                 </p>
                 <div className="mt-3 space-y-2.5">
                   <div className="border-b border-dashed border-slate-400 h-6" />
@@ -198,10 +198,12 @@ export function SeasonalBundlePreview({
                 ? 'भाग 3: घर पर ऑफ़लाइन क्राफ्ट'
                 : language === 'as'
                 ? 'অংশ ৩: ঘৰুৱা অফলাইন ক্ৰাফ্ট'
+                : language === 'bn'
+                ? 'অংশ ৩: ঘরে বসে অফলাইন ক্রাফট'
                 : 'Part 3: Offline Family Craft'}
             </span>
           </p>
-          <p className="text-sm text-slate-700 leading-relaxed">{bundle.offlineCraft[language]}</p>
+          <p className="text-sm text-slate-700 leading-relaxed">{tText(bundle.offlineCraft, language)}</p>
         </div>
 
         {/* Interactive Links (hidden when printing) */}
@@ -211,6 +213,8 @@ export function SeasonalBundlePreview({
               ? 'इस बंडल के साथ जुड़े खेल और वर्कशीट'
               : language === 'as'
               ? 'এই বাণ্ডিলৰ লগত জড়িত খেল আৰু পাত'
+              : language === 'bn'
+              ? 'এই বান্ডিলের সাথে যুক্ত খেলা ও ওয়ার্কশিট'
               : 'Companion Games & Printable Worksheets in This Bundle'}
           </p>
           <div className="flex flex-wrap gap-2.5">
@@ -225,7 +229,7 @@ export function SeasonalBundlePreview({
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>
-                    {sheet.emoji} {sheet.title[language]}
+                    {sheet.emoji} {tText(sheet.title, language)}
                   </span>
                 </button>
               );
@@ -242,7 +246,7 @@ export function SeasonalBundlePreview({
                   >
                     <Gamepad2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>
-                      {game.emoji} {game.title[language]}
+                      {game.emoji} {tText(game.title, language)}
                     </span>
                   </button>
                 );
@@ -304,15 +308,15 @@ export function SeasonalBundlesSection({
                   {bundle.emoji}
                 </div>
                 <span className="text-xs font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
-                  {bundle.seasonTag[language]} · {bundle.ageRange[language]}
+                  {tText(bundle.seasonTag, language)} · {tText(bundle.ageRange, language)}
                 </span>
               </div>
 
               <h3 className="font-display text-xl font-extrabold text-slate-900">
-                {bundle.title[language]}
+                {tText(bundle.title, language)}
               </h3>
               <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                {bundle.subtitle[language]}
+                {tText(bundle.subtitle, language)}
               </p>
 
               <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700">

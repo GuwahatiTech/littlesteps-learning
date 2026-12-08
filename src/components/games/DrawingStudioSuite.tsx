@@ -13,11 +13,12 @@ import {
   Undo2,
   Volume2,
 } from 'lucide-react';
-import { GameId, Language, SavedDrawing } from '../../types/learning';
+import { GameId, Language, LocalizedText, SavedDrawing, tText } from '../../types/learning';
 import { getActivityById } from '../../data/activitiesCatalog';
 import { CONNECT_DOTS_PUZZLES } from '../../data/puzzleEngineLogic';
 import {
   ASSAMESE_SWARABORNA,
+  BENGALI_SWARABORNA,
   ENGLISH_ALPHABET,
   HINDI_SWAR,
 } from '../../data/languageAlphabets';
@@ -362,10 +363,10 @@ export function UpgradedDrawingStudioGame({
   return (
     <GameArena
       language={language}
-      title={info.title[language]}
-      instruction={info.instruction[language]}
-      ageRange={info.ageRange[language]}
-      categoryLabel={info.categoryLabel[language]}
+      title={tText(info.title, language)}
+      instruction={tText(info.instruction, language)}
+      ageRange={tText(info.ageRange, language)}
+      categoryLabel={tText(info.categoryLabel, language)}
       score={0}
       total={0}
       completed={false}
@@ -596,11 +597,11 @@ export function UpgradedDrawingStudioGame({
 // =========================================================================
 type ColouringPageId = 'elephant' | 'peacock' | 'lotus' | 'train';
 
-const COLOURING_PAGES: { id: ColouringPageId; emoji: string; label: Record<Language, string> }[] = [
-  { id: 'elephant', emoji: '🐘', label: { en: 'Baby Elephant', hi: 'नन्हा हाथी', as: 'পোৱালি হাতী' } },
-  { id: 'peacock', emoji: '🦚', label: { en: 'Dancing Peacock', hi: 'नाचता मोर', as: 'ময়ূৰ চৰাই' } },
-  { id: 'lotus', emoji: '🪷', label: { en: 'Pond Lotus', hi: 'तालाब का कमल', as: 'পুখুৰীৰ পদুম' } },
-  { id: 'train', emoji: '🚂', label: { en: 'Happy Train', hi: 'छुक-छुक ट्रेन', as: 'মজাৰ ৰেলগাড়ী' } },
+const COLOURING_PAGES: { id: ColouringPageId; emoji: string; label: LocalizedText }[] = [
+  { id: 'elephant', emoji: '🐘', label: { en: 'Baby Elephant', hi: 'नन्हा हाथी', as: 'পোৱালি হাতী', bn: 'ছোট্ট হাতি' } },
+  { id: 'peacock', emoji: '🦚', label: { en: 'Dancing Peacock', hi: 'नाचता मोर', as: 'ময়ূৰ চৰাই', bn: 'নাচতে থাকা ময়ূর' } },
+  { id: 'lotus', emoji: '🪷', label: { en: 'Pond Lotus', hi: 'तालाब का कमल', as: 'পুখুৰীৰ পদুম', bn: 'পুকুরের পদ্মফুল' } },
+  { id: 'train', emoji: '🚂', label: { en: 'Happy Train', hi: 'छुक-छुक ट्रेन', as: 'মজাৰ ৰেলগাড়ী', bn: 'খুশি রেলগাড়ি' } },
 ];
 
 export function ColouringBookGame({
@@ -690,10 +691,10 @@ export function ColouringBookGame({
   return (
     <GameArena
       language={language}
-      title={info.title[language]}
-      instruction={info.instruction[language]}
-      ageRange={info.ageRange[language]}
-      categoryLabel={info.categoryLabel[language]}
+      title={tText(info.title, language)}
+      instruction={tText(info.instruction, language)}
+      ageRange={tText(info.ageRange, language)}
+      categoryLabel={tText(info.categoryLabel, language)}
       score={0}
       total={0}
       completed={false}
@@ -745,7 +746,7 @@ export function ColouringBookGame({
               }`}
             >
               <span aria-hidden="true">{p.emoji}</span>
-              <span>{p.label[language]}</span>
+              <span>{tText(p.label, language)}</span>
             </button>
           ))}
         </div>
@@ -935,10 +936,10 @@ export function ConnectTheDotsGame({
   return (
     <GameArena
       language={language}
-      title={info.title[language]}
-      instruction={info.instruction[language]}
-      ageRange={info.ageRange[language]}
-      categoryLabel={info.categoryLabel[language]}
+      title={tText(info.title, language)}
+      instruction={tText(info.instruction, language)}
+      ageRange={tText(info.ageRange, language)}
+      categoryLabel={tText(info.categoryLabel, language)}
       score={connectedCount}
       total={totalDots}
       currentStep={Math.max(0, connectedCount - 1)}
@@ -962,7 +963,7 @@ export function ConnectTheDotsGame({
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
               }`}
             >
-              {p.revealEmoji} {p.title[language]}
+              {p.revealEmoji} {tText(p.title, language)}
             </button>
           ))}
         </div>
@@ -974,8 +975,10 @@ export function ConnectTheDotsGame({
                 ? `अगला बिंदु दबाएँ: ${puzzle.points[connectedCount].label}`
                 : language === 'as'
                 ? `পৰৱৰ্তী বিন্দুত টেপ কৰক: ${puzzle.points[connectedCount].label}`
+                : language === 'bn'
+                ? `পরের বিন্দুতে ট্যাপ করো: ${puzzle.points[connectedCount].label}`
                 : `Tap next dot: ${puzzle.points[connectedCount].label}`
-              : `${puzzle.revealEmoji} ${puzzle.title[language]}`}
+              : `${puzzle.revealEmoji} ${tText(puzzle.title, language)}`}
           </p>
 
           <svg viewBox="0 0 400 320" className="w-full max-w-lg h-auto select-none">
@@ -1078,9 +1081,9 @@ export function ConnectTheDotsGame({
 }
 
 // =========================================================================
-// 4. GUIDED TRACING STUDIO (EN A-Z, Hindi, Assamese, Numbers 1-20, Shapes)
+// 4. GUIDED TRACING STUDIO (EN A-Z, Hindi, Assamese, Bengali, Numbers 1-20, Shapes)
 // =========================================================================
-type TraceMode = 'en' | 'hi' | 'as' | 'numbers' | 'shapes';
+type TraceMode = 'en' | 'hi' | 'as' | 'bn' | 'numbers' | 'shapes';
 
 export function TracingStudioGame({
   language,
@@ -1096,7 +1099,9 @@ export function TracingStudioGame({
   const drawingRef = useRef(false);
   const lastPosRef = useRef<{ x: number; y: number } | null>(null);
 
-  const [mode, setMode] = useState<TraceMode>(language === 'hi' ? 'hi' : language === 'as' ? 'as' : 'en');
+  const [mode, setMode] = useState<TraceMode>(
+    language === 'hi' ? 'hi' : language === 'as' ? 'as' : language === 'bn' ? 'bn' : 'en'
+  );
   const [itemIndex, setItemIndex] = useState(0);
   const [penColor, setPenColor] = useState('#D94A2B');
   const [tracedCount, setTracedCount] = useState(0);
@@ -1121,6 +1126,13 @@ export function TracingStudioGame({
           display: l.letter,
           speak: `${l.letter}, ${l.word}`,
           speakLang: 'as',
+          caption: `${l.emoji} ${l.word} (${l.meaningEn})`,
+        }))
+      : mode === 'bn'
+      ? BENGALI_SWARABORNA.map((l) => ({
+          display: l.letter,
+          speak: `${l.letter}, ${l.word}`,
+          speakLang: 'bn',
           caption: `${l.emoji} ${l.word} (${l.meaningEn})`,
         }))
       : mode === 'numbers'
@@ -1201,10 +1213,10 @@ export function TracingStudioGame({
   return (
     <GameArena
       language={language}
-      title={info.title[language]}
-      instruction={info.instruction[language]}
-      ageRange={info.ageRange[language]}
-      categoryLabel={info.categoryLabel[language]}
+      title={tText(info.title, language)}
+      instruction={tText(info.instruction, language)}
+      ageRange={tText(info.ageRange, language)}
+      categoryLabel={tText(info.categoryLabel, language)}
       score={0}
       total={0}
       completed={false}
@@ -1219,6 +1231,7 @@ export function TracingStudioGame({
               { id: 'en', label: 'English A–Z' },
               { id: 'hi', label: 'हिन्दी स्वर' },
               { id: 'as', label: 'অসমীয়া স্বৰবৰ্ণ' },
+              { id: 'bn', label: 'বাংলা স্বরবর্ণ' },
               { id: 'numbers', label: '1–20' },
               { id: 'shapes', label: 'Shapes' },
             ] as const

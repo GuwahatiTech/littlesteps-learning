@@ -88,10 +88,10 @@ test('All 4 adaptive games have trilingual questions across Tiers 1, 2, and 3 an
   }
 });
 
-test('Multi-level worksheet library has 30 balanced sheets (10 starter, 10 builder, 10 challenge) and valid HTML export', () => {
-  assert.equal(WORKSHEETS_CATALOG.length, 30);
-  assert.equal(filterWorksheets({ level: 'starter' }).length, 10);
-  assert.equal(filterWorksheets({ level: 'builder' }).length, 10);
+test('Multi-level worksheet library has 32 balanced sheets (11 starter, 11 builder, 10 challenge) and valid HTML export', () => {
+  assert.equal(WORKSHEETS_CATALOG.length, 32);
+  assert.equal(filterWorksheets({ level: 'starter' }).length, 11);
+  assert.equal(filterWorksheets({ level: 'builder' }).length, 11);
   assert.equal(filterWorksheets({ level: 'challenge' }).length, 10);
 
   const sheet = WORKSHEETS_CATALOG.find((w) => w.id === 'multiplication-arrays-sheet');
@@ -101,6 +101,11 @@ test('Multi-level worksheet library has 30 balanced sheets (10 starter, 10 build
   const html = buildDownloadableWorksheetHtml(sheet, 'challenge', 'en');
   assert.ok(html.includes('<!DOCTYPE html>'));
   assert.ok(html.includes('Multiplication Arrays'));
+
+  const bnSheet = WORKSHEETS_CATALOG.find((w) => w.id === 'bengali-swarabarna-tracing');
+  assert.ok(bnSheet);
+  const bnHtml = buildDownloadableWorksheetHtml(bnSheet, 'starter', 'bn');
+  assert.ok(bnHtml.includes('<!DOCTYPE html>'));
 });
 
 test('Seasonal activity bundles link only to valid games and worksheets and build printable HTML', () => {

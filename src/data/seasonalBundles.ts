@@ -1,4 +1,4 @@
-import { GameId, Language, LocalizedText, WorksheetId } from '../types/learning';
+import { GameId, Language, LocalizedText, tText, WorksheetId } from '../types/learning';
 
 export type SeasonalBundleId =
   | 'spring-bihu'
@@ -11,6 +11,7 @@ export interface SeasonalWordItem {
   en: string;
   hi: string;
   as: string;
+  bn?: string;
 }
 
 export interface SeasonalBundle {
@@ -218,18 +219,18 @@ function escapeHtml(text: string): string {
 }
 
 export function buildDownloadableBundleHtml(bundle: SeasonalBundle, language: Language): string {
-  const title = escapeHtml(bundle.title[language]);
-  const subtitle = escapeHtml(bundle.subtitle[language]);
-  const seasonTag = escapeHtml(bundle.seasonTag[language]);
-  const ageRange = escapeHtml(bundle.ageRange[language]);
-  const craft = escapeHtml(bundle.offlineCraft[language]);
+  const title = escapeHtml(tText(bundle.title, language));
+  const subtitle = escapeHtml(tText(bundle.subtitle, language));
+  const seasonTag = escapeHtml(tText(bundle.seasonTag, language));
+  const ageRange = escapeHtml(tText(bundle.ageRange, language));
+  const craft = escapeHtml(tText(bundle.offlineCraft, language));
 
   const wordsHtml = bundle.words
     .map(
       (w) => `
       <div class="word-card">
         <div class="emoji">${w.emoji}</div>
-        <div class="word-main">${escapeHtml(w[language])}</div>
+        <div class="word-main">${escapeHtml(tText(w, language))}</div>
         <div class="word-sub">${escapeHtml(w.en)} · ${escapeHtml(w.hi)} · ${escapeHtml(w.as)}</div>
         <div class="line"></div>
       </div>`
@@ -240,7 +241,7 @@ export function buildDownloadableBundleHtml(bundle: SeasonalBundle, language: La
     .map(
       (ch, idx) => `
       <div class="challenge">
-        <strong>${idx + 1}.</strong> ${escapeHtml(ch[language])}
+        <strong>${idx + 1}.</strong> ${escapeHtml(tText(ch, language))}
         <div class="write-box"></div>
       </div>`
     )

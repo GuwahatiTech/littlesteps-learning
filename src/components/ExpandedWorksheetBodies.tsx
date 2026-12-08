@@ -3,6 +3,8 @@ import { ExpandedWorksheetId, Language } from '../types/learning';
 import {
   ASSAMESE_BYANJANBORNA,
   ASSAMESE_SWARABORNA,
+  BENGALI_BYANJANBORNA,
+  BENGALI_SWARABORNA,
   ENGLISH_ALPHABET,
   HINDI_SWAR,
   HINDI_VYANJAN,
@@ -157,6 +159,58 @@ export function ExpandedWorksheetBody({
   // 5. Hindi Vyanjan Tracing (क - ह sample sheet + practice grid)
   if (worksheetId === 'hindi-vyanjan-tracing') {
     const subset = HINDI_VYANJAN.slice(0, 20);
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {subset.map((v) => (
+          <div
+            key={v.letter}
+            className="border border-slate-300 rounded-xl p-3 bg-white flex flex-col items-center gap-1.5"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-xl" aria-hidden="true">
+                {v.emoji}
+              </span>
+              <span className="font-display text-3xl font-extrabold text-slate-900">{v.letter}</span>
+            </div>
+            <span className="text-[11px] font-semibold text-slate-500">{v.word}</span>
+            <div className="flex items-center gap-3 pt-1">
+              <span className="trace-letter text-2xl font-extrabold">{v.letter}</span>
+              <span className="w-10 border-b-2 border-dashed border-slate-300 h-6 inline-block" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  // 7B. Bengali Swarabarna Tracing (অ - ঔ)
+  if (worksheetId === 'bengali-swarabarna-tracing') {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {BENGALI_SWARABORNA.map((s) => (
+          <div
+            key={s.letter}
+            className="border border-slate-300 rounded-xl px-4 py-2.5 bg-white flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2.5 min-w-[125px]">
+              <span className="text-2xl" aria-hidden="true">
+                {s.emoji}
+              </span>
+              <span className="font-display text-3xl font-extrabold text-slate-900">{s.letter}</span>
+              <span className="text-xs font-semibold text-slate-500">{s.word}</span>
+            </div>
+            <span className="trace-letter text-3xl font-extrabold">{s.letter}</span>
+            <span className="trace-letter text-3xl font-extrabold">{s.letter}</span>
+            <span className="w-14 border-b-2 border-dashed border-slate-300 h-7 inline-block" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  // 7C. Bengali Byanjanbarna Tracing (ক - প + র, ল)
+  if (worksheetId === 'bengali-byanjan-tracing') {
+    const subset = [...BENGALI_BYANJANBORNA.slice(0, 18), BENGALI_BYANJANBORNA[26], BENGALI_BYANJANBORNA[27]];
     return (
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {subset.map((v) => (

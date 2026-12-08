@@ -127,5 +127,16 @@ test('Dirty Dozen adversarial payloads are all rejected', () => {
 
 test('Valid UserAccount and GameProgress payloads pass', () => {
   assert.equal(validateUserCreate(alice, 'alice_123', validUserPayload), true);
+  assert.equal(
+    validateUserCreate(alice, 'alice_123', { ...validUserPayload, preferredLanguage: 'bn' }),
+    true
+  );
   assert.equal(validateGameProgressCreate(alice, 'alice_123', 'counting', true, validProgressPayload), true);
+  assert.equal(
+    validateGameProgressCreate(alice, 'alice_123', 'fun-build-snowman', true, {
+      ...validProgressPayload,
+      gameId: 'fun-build-snowman',
+    }),
+    true
+  );
 });

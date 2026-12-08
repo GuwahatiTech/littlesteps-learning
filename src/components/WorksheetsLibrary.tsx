@@ -5,6 +5,7 @@ import {
   ExpandedWorksheetId,
   GameId,
   Language,
+  tText,
   WorksheetFilterCategory,
   WorksheetId,
   WorksheetLevel,
@@ -213,6 +214,7 @@ function PrintableWorksheetBody({
       en: ['Star', 'Circle', 'Heart', 'Triangle', 'Square'],
       hi: ['तारा', 'गोला', 'दिल', 'त्रिभुज', 'वर्ग'],
       as: ['তৰা', 'গোল', 'হৃদয়', 'ত্ৰিভুজ', 'বৰ্গ'],
+      bn: ['তারা', 'বৃত্ত', 'হৃদয়', 'ত্রিভুজ', 'বর্গ'],
     };
     return (
       <div className="grid grid-cols-2 gap-10 sm:gap-16 py-2">
@@ -244,12 +246,12 @@ function PrintableWorksheetBody({
 
   if (worksheetId === 'vocabulary-practice') {
     const vocab = [
-      { emoji: '☀️', en: 'Sun', hi: 'सूरज', as: 'বেলি' },
-      { emoji: '🍎', en: 'Apple', hi: 'सेब', as: 'আপেল' },
-      { emoji: '🌳', en: 'Tree', hi: 'पेड़', as: 'গছ' },
-      { emoji: '🐟', en: 'Fish', hi: 'मछली', as: 'মাছ' },
-      { emoji: '🏠', en: 'House', hi: 'घर', as: 'ঘৰ' },
-      { emoji: '⭐', en: 'Star', hi: 'तारा', as: 'তৰা' },
+      { emoji: '☀️', en: 'Sun', hi: 'सूरज', as: 'বেলি', bn: 'সূর্য' },
+      { emoji: '🍎', en: 'Apple', hi: 'सेब', as: 'আপেল', bn: 'আপেল' },
+      { emoji: '🌳', en: 'Tree', hi: 'पेड़', as: 'গছ', bn: 'গাছ' },
+      { emoji: '🐟', en: 'Fish', hi: 'मछली', as: 'মাছ', bn: 'মাছ' },
+      { emoji: '🏠', en: 'House', hi: 'घर', as: 'ঘৰ', bn: 'বাড়ি' },
+      { emoji: '⭐', en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' },
     ];
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -265,7 +267,7 @@ function PrintableWorksheetBody({
               <div>
                 <p className="font-display text-xl font-extrabold text-slate-900">{v[language]}</p>
                 <p className="text-xs text-slate-500">
-                  {v.en} · {v.hi} · {v.as}
+                  {v.en} · {v.hi} · {v.as} · {v.bn}
                 </p>
               </div>
             </div>
@@ -398,7 +400,7 @@ export function WorksheetsLibrary({
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-100'
                 }`}
               >
-                {WORKSHEET_LEVEL_META[lvl].label[language]}
+                {tText(WORKSHEET_LEVEL_META[lvl].label, language)}
               </button>
             ))}
           </div>
@@ -419,6 +421,8 @@ export function WorksheetsLibrary({
                 ? 'अभिभावक उत्तर कुंजी'
                 : language === 'as'
                 ? 'অভিভাৱক উত্তৰ-সংকেত'
+                : language === 'bn'
+                ? 'অভিভাবক উত্তর নির্দেশিকা'
                 : 'Parent Guide & Key'}
             </span>
           </button>
@@ -434,16 +438,16 @@ export function WorksheetsLibrary({
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-0.5">
                   <p className="text-xs font-bold text-slate-500">
-                    {t.brandName} · {sheet.subject[language]} · {sheet.ageRange[language]}
+                    {t.brandName} · {tText(sheet.subject, language)} · {tText(sheet.ageRange, language)}
                   </p>
                   <span
                     className={`px-2 py-0.5 rounded-md border text-[11px] font-extrabold ${levelMeta.badgeClass}`}
                   >
-                    {levelMeta.label[language]}
+                    {tText(levelMeta.label, language)}
                   </span>
                 </div>
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {sheet.title[language]}
+                  {tText(sheet.title, language)}
                 </h1>
               </div>
             </div>
@@ -453,7 +457,7 @@ export function WorksheetsLibrary({
           </header>
 
           <p className="text-base font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6">
-            {sheet.sheetInstruction[language]}
+            {tText(sheet.sheetInstruction, language)}
           </p>
 
           <PrintableWorksheetBody
@@ -489,20 +493,21 @@ export function WorksheetsLibrary({
   const subjectTabs: { id: WorksheetFilterCategory; label: string }[] = [
     { id: 'all', label: `${t.worksheetUi.filterAll} (${WORKSHEETS_CATALOG.length})` },
     { id: 'math', label: t.worksheetUi.filterMath },
-    { id: 'english', label: language === 'hi' ? 'अंग्रेज़ी' : language === 'as' ? 'ইংৰাজী' : 'English' },
+    { id: 'english', label: language === 'hi' ? 'अंग्रेज़ी' : language === 'as' ? 'ইংৰাজী' : language === 'bn' ? 'ইংরেজি' : 'English' },
     { id: 'hindi', label: 'हिन्दी' },
     { id: 'assamese', label: 'অসমীয়া' },
-    { id: 'visual', label: language === 'hi' ? 'आकार व पैटर्न' : language === 'as' ? 'আকৃতি আৰু আৰ্হি' : 'Shapes & Patterns' },
-    { id: 'drawing', label: language === 'hi' ? 'चित्रकला' : language === 'as' ? 'চিত্ৰকলা' : 'Drawing' },
-    { id: 'puzzles', label: language === 'hi' ? 'पहेलियाँ' : language === 'as' ? 'সাঁথৰ' : 'Puzzles' },
-    { id: 'science', label: language === 'hi' ? 'विज्ञान व GK' : language === 'as' ? 'বিজ্ঞান ও GK' : 'Science & GK' },
+    { id: 'bengali', label: 'বাংলা' },
+    { id: 'visual', label: language === 'hi' ? 'आकार व पैटर्न' : language === 'as' ? 'আকৃতি আৰু আৰ্হি' : language === 'bn' ? 'আকার ও প্যাটার্ন' : 'Shapes & Patterns' },
+    { id: 'drawing', label: language === 'hi' ? 'चित्रकला' : language === 'as' ? 'চিত্ৰকলা' : language === 'bn' ? 'ছবি আঁকা' : 'Drawing' },
+    { id: 'puzzles', label: language === 'hi' ? 'पहेलियाँ' : language === 'as' ? 'সাঁথৰ' : language === 'bn' ? 'ধাঁধা' : 'Puzzles' },
+    { id: 'science', label: language === 'hi' ? 'विज्ञान व GK' : language === 'as' ? 'বিজ্ঞান ও GK' : language === 'bn' ? 'বিজ্ঞান ও GK' : 'Science & GK' },
   ];
 
   const ageTabs: { id: AgeBand | 'all'; label: string }[] = [
-    { id: 'all', label: language === 'hi' ? 'सभी आयु (4–8)' : language === 'as' ? 'সকলো বয়স (৪–৮)' : 'All Ages (4–8)' },
-    { id: '4-5', label: language === 'hi' ? '4–5 वर्ष' : language === 'as' ? '৪–৫ বছৰ' : 'Ages 4–5' },
-    { id: '6-7', label: language === 'hi' ? '6–7 वर्ष' : language === 'as' ? '৬–৭ বছৰ' : 'Ages 6–7' },
-    { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : 'Age 8' },
+    { id: 'all', label: language === 'hi' ? 'सभी आयु (4–8)' : language === 'as' ? 'সকলো বয়স (৪–৮)' : language === 'bn' ? 'সব বয়স (৪–৮)' : 'All Ages (4–8)' },
+    { id: '4-5', label: language === 'hi' ? '4–5 वर्ष' : language === 'as' ? '৪–৫ বছৰ' : language === 'bn' ? '৪–৫ বছর' : 'Ages 4–5' },
+    { id: '6-7', label: language === 'hi' ? '6–7 वर्ष' : language === 'as' ? '৬–৭ বছৰ' : language === 'bn' ? '৬–৭ বছর' : 'Ages 6–7' },
+    { id: '8', label: language === 'hi' ? '8 वर्ष' : language === 'as' ? '৮ বছৰ' : language === 'bn' ? '৮ বছর' : 'Age 8' },
   ];
 
   const levelTabs: { id: WorksheetLevel | 'all'; label: string }[] = [
@@ -510,14 +515,16 @@ export function WorksheetsLibrary({
       id: 'all',
       label:
         language === 'hi'
-          ? 'सभी स्तर (30)'
+          ? `सभी स्तर (${WORKSHEETS_CATALOG.length})`
           : language === 'as'
-          ? 'সকলো স্তৰ (৩০)'
+          ? `সকলো স্তৰ (${WORKSHEETS_CATALOG.length})`
+          : language === 'bn'
+          ? `সব স্তর (${WORKSHEETS_CATALOG.length})`
           : `All Levels (${WORKSHEETS_CATALOG.length})`,
     },
-    { id: 'starter', label: WORKSHEET_LEVEL_META.starter.label[language] },
-    { id: 'builder', label: WORKSHEET_LEVEL_META.builder.label[language] },
-    { id: 'challenge', label: WORKSHEET_LEVEL_META.challenge.label[language] },
+    { id: 'starter', label: tText(WORKSHEET_LEVEL_META.starter.label, language) },
+    { id: 'builder', label: tText(WORKSHEET_LEVEL_META.builder.label, language) },
+    { id: 'challenge', label: tText(WORKSHEET_LEVEL_META.challenge.label, language) },
   ];
 
   return (
@@ -529,6 +536,8 @@ export function WorksheetsLibrary({
             ? 'बहु-स्तरीय प्रिंट करने योग्य शीट'
             : language === 'as'
             ? 'বহু-স্তৰৰ প্ৰিণ্ট কৰিব পৰা পত্ৰ'
+            : language === 'bn'
+            ? 'বহু-স্তরের প্রিন্টযোগ্য ওয়ার্কশিট'
             : 'Multi-Level Printable Sheets'}
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
@@ -619,17 +628,17 @@ export function WorksheetsLibrary({
                   <span
                     className={`px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${lvlMeta.badgeClass}`}
                   >
-                    {lvlMeta.label[language]}
+                    {tText(lvlMeta.label, language)}
                   </span>
                 </div>
                 <p className="text-xs font-semibold text-slate-500 mb-1.5">
-                  {item.subject[language]} · {item.ageRange[language]} · {t.gameUi.freeLabel}
+                  {tText(item.subject, language)} · {tText(item.ageRange, language)} · {t.gameUi.freeLabel}
                 </p>
                 <h2 className="font-display text-xl font-extrabold text-slate-900">
-                  {item.title[language]}
+                  {tText(item.title, language)}
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {item.description[language]}
+                  {tText(item.description, language)}
                 </p>
               </div>
 

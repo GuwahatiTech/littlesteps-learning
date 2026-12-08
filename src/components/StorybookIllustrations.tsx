@@ -561,6 +561,13 @@ export function CategoryArtwork({ category }: { category: CategoryId }) {
           <text x="32" y="41" textAnchor="middle" fill="#064E3B" fontSize="26" fontWeight="700">অ আ</text>
         </svg>
       );
+    case 'bengali':
+      return (
+        <svg viewBox="0 0 64 64" className="w-12 h-12" aria-hidden="true">
+          <rect x="8" y="10" width="48" height="44" rx="12" fill="#F59E0B" />
+          <text x="32" y="41" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="800">অ আ</text>
+        </svg>
+      );
     case 'brain-games':
       return (
         <svg viewBox="0 0 64 64" className="w-12 h-12" aria-hidden="true">

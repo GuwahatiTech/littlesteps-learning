@@ -18,13 +18,13 @@ import {
 import { TRANSLATIONS } from '../i18n/translations';
 import { Language } from '../types/learning';
 
-test('all three languages provide complete matching top-level and nested translation structures', () => {
-  const languages: Language[] = ['en', 'hi', 'as'];
+test('all four languages provide complete matching top-level and nested translation structures', () => {
+  const languages: Language[] = ['en', 'hi', 'as', 'bn'];
   const enKeys = Object.keys(TRANSLATIONS.en).sort();
   for (const lang of languages) {
     assert.deepEqual(Object.keys(TRANSLATIONS[lang]).sort(), enKeys);
     assert.ok(TRANSLATIONS[lang].tagline.length > 0);
-    assert.equal(Object.keys(TRANSLATIONS[lang].categories).length, 10);
+    assert.equal(Object.keys(TRANSLATIONS[lang].categories).length, 11);
     assert.equal(Object.keys(TRANSLATIONS[lang].worksheets).length, 6);
     assert.equal(Object.keys(TRANSLATIONS[lang].games).length, 9);
   }
@@ -54,7 +54,7 @@ test('math quiz computes exact addition and subtraction answers across difficult
 });
 
 test('alphabet, shape, colour, word matching, and GK generators return valid localized content', () => {
-  for (const lang of ['en', 'hi', 'as'] as Language[]) {
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
     const alpha = generateAlphabetQuestions(lang);
     assert.equal(alpha.length, 6);
     alpha.forEach((q) => assert.ok(q.options.includes(q.letter)));

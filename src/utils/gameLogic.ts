@@ -77,6 +77,7 @@ export const CATEGORY_TO_DEFAULT_GAME: Record<CategoryId, GameId> = {
   english: 'english-alphabet-lab',
   hindi: 'hindi-varnamala-lab',
   assamese: 'assamese-bornamala-lab',
+  bengali: 'bengali-bornamala-lab',
   'brain-games': 'memory-cards',
   'general-knowledge': 'general-knowledge',
   science: 'solar-system',
@@ -97,6 +98,7 @@ const NUMBER_WORDS: Record<Language, string[]> = {
   en: ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'],
   hi: ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस', 'ग्यारह', 'बारह'],
   as: ['শূন্য', 'এক', 'দুই', 'তিনি', 'চাৰি', 'পাঁচ', 'ছয়', 'সাত', 'আঠ', 'ন', 'দহ', 'এঘাৰ', 'বাৰ'],
+  bn: ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ', 'এগারো', 'বারো'],
 };
 
 export function generateNumberQuestions(lang: Language): NumberQuestion[] {
@@ -198,6 +200,16 @@ const ALPHABET_BANK: Record<Language, { letter: string; word: string; emoji: str
     { letter: 'চ', word: 'চৰাই', emoji: '🐦' },
     { letter: 'ম', word: 'মাছ', emoji: '🐟' },
   ],
+  bn: [
+    { letter: 'অ', word: 'অজগর', emoji: '🐍' },
+    { letter: 'আ', word: 'আম', emoji: '🥭' },
+    { letter: 'ক', word: 'কলা', emoji: '🍌' },
+    { letter: 'খ', word: 'খরগোশ', emoji: '🐰' },
+    { letter: 'গ', word: 'গরু', emoji: '🐄' },
+    { letter: 'ঘ', word: 'ঘর', emoji: '🏠' },
+    { letter: 'চ', word: 'চাঁদ', emoji: '🌙' },
+    { letter: 'ম', word: 'মাছ', emoji: '🐟' },
+  ],
 };
 
 export function generateAlphabetQuestions(scriptLang: Language): AlphabetQuestion[] {
@@ -248,6 +260,13 @@ export function getWordMatchPairs(lang: Language): WordMatchPair[] {
       { id: 'book', emoji: '📖', word: 'কিতাপ', hint: 'সাধু কথা পঢ়োঁ' },
       { id: 'star', emoji: '⭐', word: 'তৰা', hint: 'ৰাতি জিলিকে' },
     ],
+    bn: [
+      { id: 'sun', emoji: '☀️', word: 'সূর্য', hint: 'দিনের আকাশে আলো দেয়' },
+      { id: 'fish', emoji: '🐟', word: 'মাছ', hint: 'জলে সাঁতার কাটে' },
+      { id: 'tree', emoji: '🌳', word: 'গাছ', hint: 'সবুজ পাতা থাকে' },
+      { id: 'book', emoji: '📖', word: 'বই', hint: 'মজার গল্পে ভরা' },
+      { id: 'star', emoji: '⭐', word: 'তারা', hint: 'রাতে মিটমিট করে জ্বলে' },
+    ],
   };
   return data[lang];
 }
@@ -256,37 +275,37 @@ const MEMORY_ANIMALS: Omit<MemoryCardItem, 'id'>[] = [
   {
     pairId: 'elephant',
     emoji: '🐘',
-    label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী' },
+    label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী', bn: 'হাতি' },
     bgClass: 'bg-sky-100',
   },
   {
     pairId: 'fox',
     emoji: '🦊',
-    label: { en: 'Fox', hi: 'लोमड़ी', as: 'শিয়াল' },
+    label: { en: 'Fox', hi: 'लोमड़ी', as: 'শিয়াল', bn: 'শিয়াল' },
     bgClass: 'bg-orange-100',
   },
   {
     pairId: 'rabbit',
     emoji: '🐰',
-    label: { en: 'Rabbit', hi: 'खरगोश', as: 'খৰগোচ' },
+    label: { en: 'Rabbit', hi: 'खरगोश', as: 'খৰগোচ', bn: 'খরগোশ' },
     bgClass: 'bg-rose-100',
   },
   {
     pairId: 'owl',
     emoji: '🦉',
-    label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা' },
+    label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা', bn: 'পেঁচা' },
     bgClass: 'bg-amber-100',
   },
   {
     pairId: 'turtle',
     emoji: '🐢',
-    label: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ' },
+    label: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ', bn: 'কচ্ছপ' },
     bgClass: 'bg-emerald-100',
   },
   {
     pairId: 'duck',
     emoji: '🦆',
-    label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' },
+    label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' },
     bgClass: 'bg-violet-100',
   },
 ];
@@ -354,6 +373,16 @@ export function getShapeQuestions(lang: Language): ShapeQuestion[] {
       oval: 'ডিম্বাকৃতি',
       diamond: 'হীৰা',
     },
+    bn: {
+      circle: 'বৃত্ত',
+      square: 'বর্গক্ষেত্র',
+      triangle: 'ত্রিভুজ',
+      star: 'তারা',
+      rectangle: 'আয়তক্ষেত্র',
+      heart: 'হৃদয়',
+      oval: 'ডিম্বাকৃতি',
+      diamond: 'হীরে',
+    },
   };
 
   const clues: Record<Language, Record<'circle' | 'square' | 'triangle' | 'star' | 'rectangle' | 'heart', string>> = {
@@ -380,6 +409,14 @@ export function getShapeQuestions(lang: Language): ShapeQuestion[] {
       star: 'ৰাতিৰ আকাশত জিলিকা পাঁচটা কোণ',
       rectangle: 'কিতাপৰ দৰে দুটা দীঘল আৰু দুটা চুটি বাহু',
       heart: 'মৰম আৰু চেনেহৰ আকৃতি',
+    },
+    bn: {
+      circle: 'চাকা বা পূর্ণিমার চাঁদের মতো গোল',
+      square: 'চারটি সমান বাহু আর চারটি কোণ',
+      triangle: 'তিনটি বাহু — তরমুজের টুকরোর মতো',
+      star: 'রাতের আকাশে ঝিকিমিকি পাঁচটি কোণা',
+      rectangle: 'বইয়ের মতো দুটি লম্বা আর দুটি ছোট বাহু',
+      heart: 'ভালোবাসা ও যত্নের মিষ্টি আকৃতি',
     },
   };
 
@@ -441,6 +478,15 @@ export function getColourQuestions(lang: Language): ColourQuestion[] {
       purple: 'বেঙুনীয়া',
       pink: 'গুলপীয়া',
     },
+    bn: {
+      red: 'লাল',
+      blue: 'নীল',
+      yellow: 'হলুদ',
+      green: 'সবুজ',
+      orange: 'কমলা',
+      purple: 'বেগুনি',
+      pink: 'গোলাপি',
+    },
   };
 
   const clues: Record<Language, Record<'red' | 'blue' | 'yellow' | 'green' | 'orange' | 'purple', string>> = {
@@ -467,6 +513,14 @@ export function getColourQuestions(lang: Language): ColourQuestion[] {
       green: 'সতেজ গছৰ পাতৰ ৰং',
       orange: 'মিঠা কমলা আৰু গাজৰৰ ৰং',
       purple: 'পকা আঙুৰৰ ৰং',
+    },
+    bn: {
+      red: 'রসালো আপেলের রঙ',
+      blue: 'পরিষ্কার আকাশের রঙ',
+      yellow: 'উজ্জ্বল সূর্যমুখী ফুলের রঙ',
+      green: 'তাজা সবুজ পাতার রঙ',
+      orange: 'মিষ্টি গাজর ও কমলার রঙ',
+      purple: 'পাকা আঙুরের রঙ',
     },
   };
 
@@ -671,6 +725,62 @@ export function getGeneralKnowledgeQuestions(lang: Language): GkQuestion[] {
         topic: 'gk',
       },
     ],
+    bn: [
+      {
+        id: 'gk-1',
+        emoji: '🌱',
+        prompt: 'সবুজ গাছের খাবার তৈরি করতে আকাশ থেকে কী প্রয়োজন?',
+        options: ['সূর্যের আলো', 'রঙপেন্সিল', 'বালিশ', 'জুতো'],
+        correctAnswer: 'সূর্যের আলো',
+        explanation: 'গাছ সূর্যের আলো, জল ও বাতাসের সাহায্যে সুন্দর হয়ে বেড়ে ওঠে।',
+        topic: 'science',
+      },
+      {
+        id: 'gk-2',
+        emoji: '🐘',
+        prompt: 'কোন শান্ত স্থলচর প্রাণীর লম্বা শুঁড় ও বড় কান আছে?',
+        options: ['বিড়াল', 'হাতি', 'হাঁস', 'ব্যাঙ'],
+        correctAnswer: 'হাতি',
+        explanation: 'হাতি শুঁড় দিয়ে জল খায়, পাতা ছিঁড়ে খায় আর বন্ধুত্ব করে!',
+        topic: 'gk',
+      },
+      {
+        id: 'gk-3',
+        emoji: '👂',
+        prompt: 'পাখির গান শুনতে আমাদের শরীরের কোন অঙ্গ সাহায্য করে?',
+        options: ['নাক', 'কান', 'হাঁটু', 'কনুই'],
+        correctAnswer: 'কান',
+        explanation: 'আমাদের কান পাঁচটি ইন্দ্রিয়ের একটি — এটি শব্দ শুনতে সাহায্য করে।',
+        topic: 'science',
+      },
+      {
+        id: 'gk-4',
+        emoji: '🌧️',
+        prompt: 'কালো মেঘ থেকে পৃথিবীতে কী ঝরে পড়ে?',
+        options: ['বৃষ্টির ফোঁটা', 'মার্বেল', 'পেন্সিল', 'বেলুন'],
+        correctAnswer: 'বৃষ্টির ফোঁটা',
+        explanation: 'বৃষ্টি নদী ভরিয়ে দেয় এবং ফুল ও গাছ বড় হতে সাহায্য করে।',
+        topic: 'science',
+      },
+      {
+        id: 'gk-5',
+        emoji: '🌈',
+        prompt: 'রংধনুতে কয়টি রঙ থাকে?',
+        options: ['তিনটি', 'পাঁচটি', 'সাতটি', 'বারোটি'],
+        correctAnswer: 'সাতটি',
+        explanation: 'বৃষ্টি ও রোদ একসাথে থাকলে আকাশে সাত রঙের রংধনু দেখা যায়।',
+        topic: 'gk',
+      },
+      {
+        id: 'gk-6',
+        emoji: '🐝',
+        prompt: 'কোন ছোট্ট পরিশ্রমী পোকা মিষ্টি মধু বানায়?',
+        options: ['মৌমাছি', 'কচ্ছপ', 'মাছ', 'খরগোশ'],
+        correctAnswer: 'মৌমাছি',
+        explanation: 'মৌমাছি ফুলে ফুলে ঘুরে মধু সংগ্রহ করে।',
+        topic: 'gk',
+      },
+    ],
   };
 
   return bank[lang];
@@ -695,12 +805,14 @@ export function getDailyChallenge(dateKey: string, lang: Language): DailyChallen
     en: 'How many bright stars do you count?',
     hi: 'आप कितने चमकते तारे गिन सकते हैं?',
     as: 'আপুনি কেইটা জিলিকা তৰা গণনা কৰিব পাৰে?',
+    bn: 'তুমি কয়টি উজ্জ্বল তারা গুনতে পারছ?',
   };
 
   const shapePrompt: Record<Language, string> = {
     en: `Which shape is this? (${shapeQ.clue})`,
     hi: `यह कौन-सी आकृति है? (${shapeQ.clue})`,
     as: `এইটো কি আকৃতি? (${shapeQ.clue})`,
+    bn: `এটি কোন আকৃতি? (${shapeQ.clue})`,
   };
 
   return [

@@ -41,4 +41,12 @@ test('formatAuthErrorDetails suggests opening in a new tab for iframe/popup/cook
     { hostname: 'ais-dev.run.app', isInIframe: false }
   );
   assert.ok(unknown.message.includes('auth/custom-test-error'));
+
+  const bnBlocked = formatAuthErrorDetails(
+    { code: 'auth/popup-blocked' },
+    { hostname: 'ais-dev.run.app', isInIframe: true },
+    'bn'
+  );
+  assert.equal(bnBlocked.showOpenInNewTab, true);
+  assert.ok(bnBlocked.message.length > 0);
 });

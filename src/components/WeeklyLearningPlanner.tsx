@@ -10,7 +10,7 @@ import {
   Printer,
   RotateCcw,
 } from 'lucide-react';
-import { AgeBand, GameId, Language, WorksheetId } from '../types/learning';
+import { AgeBand, GameId, Language, tText, WorksheetId } from '../types/learning';
 import {
   buildDownloadableWeeklyPlanHtml,
   getWeeklyPlanByAge,
@@ -120,10 +120,10 @@ export function WeeklyLearningPlanner({
             </span>
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-            {plan.title[language]}
+            {tText(plan.title, language)}
           </h2>
           <p className="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
-            {plan.goalSummary[language]}
+            {tText(plan.goalSummary, language)}
           </p>
         </div>
 
@@ -221,9 +221,9 @@ export function WeeklyLearningPlanner({
       <div className="mt-4 rounded-2xl bg-[#FFFDF8] border border-amber-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
         <span className="font-bold text-amber-950 flex items-center gap-1.5">
           <Clock className="w-4 h-4 text-amber-700" aria-hidden="true" />
-          <span>{plan.dailyDuration[language]}</span>
+          <span>{tText(plan.dailyDuration, language)}</span>
         </span>
-        <span className="text-slate-600 font-medium">{plan.goalSummary[language]}</span>
+        <span className="text-slate-600 font-medium">{tText(plan.goalSummary, language)}</span>
       </div>
 
       {/* 7-Day Grid */}
@@ -246,10 +246,10 @@ export function WeeklyLearningPlanner({
                 <div className="flex items-start justify-between gap-2 mb-2.5">
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
-                      {day.dayLabel[language]} · {day.minutes} min
+                      {tText(day.dayLabel, language)} · {day.minutes} min
                     </p>
                     <h3 className="font-display text-lg font-extrabold text-slate-900 mt-0.5">
-                      {game.emoji} {day.theme[language]}
+                      {game.emoji} {tText(day.theme, language)}
                     </h3>
                   </div>
 
@@ -294,7 +294,7 @@ export function WeeklyLearningPlanner({
                   >
                     <Gamepad2 className="w-4 h-4 text-[#D94A2B] shrink-0" aria-hidden="true" />
                     <span className="truncate">
-                      {game.emoji} {game.title[language]}
+                      {game.emoji} {tText(game.title, language)}
                     </span>
                   </button>
 
@@ -305,7 +305,7 @@ export function WeeklyLearningPlanner({
                   >
                     <FileText className="w-4 h-4 text-slate-700 shrink-0" aria-hidden="true" />
                     <span className="truncate">
-                      {sheet.emoji} {sheet.title[language]}
+                      {sheet.emoji} {tText(sheet.title, language)}
                     </span>
                   </button>
                 </div>
@@ -318,9 +318,11 @@ export function WeeklyLearningPlanner({
                     ? 'ऑफ़लाइन गतिविधि:'
                     : language === 'as'
                     ? 'অফলাইন কাৰ্যকলাপ:'
+                    : language === 'bn'
+                    ? 'অফলাইন অ্যাক্টিভিটি:'
                     : 'Offline Activity:'}
                 </strong>{' '}
-                {day.offlineActivity[language]}
+                {tText(day.offlineActivity, language)}
               </p>
             </article>
           );

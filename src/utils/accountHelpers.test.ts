@@ -29,6 +29,7 @@ test('sanitizePhotoURL accepts only http(s) URLs within max length', () => {
 test('sanitizeLanguage and sanitizeIsoDateOrEmpty enforce strict formats', () => {
   assert.equal(sanitizeLanguage('hi'), 'hi');
   assert.equal(sanitizeLanguage('as'), 'as');
+  assert.equal(sanitizeLanguage('bn'), 'bn');
   assert.equal(sanitizeLanguage('fr'), 'en');
   assert.equal(sanitizeIsoDateOrEmpty('2026-12-06'), '2026-12-06');
   assert.equal(sanitizeIsoDateOrEmpty('bad-date'), '');

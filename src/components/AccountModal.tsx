@@ -186,6 +186,42 @@ const COPY: Record<
     cancelBtn: 'বাতিল কৰক',
     closeLabel: 'একাউণ্ট উইণ্ডো বন্ধ কৰক',
   },
+  bn: {
+    loginTab: 'লগ ইন',
+    signupTab: 'সাইন আপ',
+    loginHeading: 'আবার স্বাগতম!',
+    signupHeading: 'বিনামূল্যে অ্যাকাউন্ট তৈরি করুন',
+    loginSubtitle: 'আপনার তারা, ব্যাজ ও ভাষার পছন্দ ফিরে পেতে Google অ্যাকাউন্ট দিয়ে লগ ইন করুন।',
+    signupSubtitle: 'যেকোনো ডিভাইসে শেখার অগ্রগতি ও তারা সংরক্ষণ করতে বিনামূল্যে পারিবারিক অ্যাকাউন্ট খুলুন।',
+    googleLoginBtn: 'Google দিয়ে লগ ইন করুন',
+    googleSignupBtn: 'Google দিয়ে সাইন আপ করুন',
+    signingIn: 'Google-এর সাথে সংযুক্ত হচ্ছে...',
+    guestBtn: 'অতিথি হিসেবে চালিয়ে যান (অ্যাকাউন্ট প্রয়োজন নেই)',
+    benefit1: 'ফোন ও কম্পিউটারে তারা, ব্যাজ ও সম্পূর্ণ খেলা সিঙ্ক রাখুন',
+    benefit2: 'আপনার পছন্দের ভাষা (ইংরেজি, হিন্দি, অসমীয়া বা বাংলা) মনে রাখুন',
+    benefit3: '১০০% বিজ্ঞাপন-মুক্ত ও ব্যক্তিগত — শুধুমাত্র আপনিই নিজের অগ্রগতি দেখতে পারবেন',
+    privacyNote: 'অভিভাবক-বান্ধব অ্যাকাউন্ট। সাইন ইন না করেও অতিথি মোড সবসময় সম্পূর্ণ বিনামূল্যে ব্যবহার করা যাবে।',
+    accountTitle: 'আমার লিটলস্টেপস অ্যাকাউন্ট',
+    syncedLabel: 'ক্লাউড সিঙ্ক সক্রিয়',
+    syncingLabel: 'অগ্রগতি সিঙ্ক হচ্ছে...',
+    starsLabel: 'অর্জিত তারা',
+    gamesLabel: 'খেলা অ্যাক্টিভিটি',
+    badgesLabel: 'অর্জিত ব্যাজ',
+    dailyLabel: 'দৈনিক চ্যালেঞ্জ',
+    dailyDone: 'আজ সম্পূর্ণ',
+    dailyPending: 'খেলার জন্য প্রস্তুত',
+    displayNameLabel: 'অ্যাকাউন্টের নাম',
+    saveNameBtn: 'নাম সংরক্ষণ করুন',
+    savedToast: 'নাম সংরক্ষিত হয়েছে!',
+    nameRequired: 'অনুগ্রহ করে ১–৮০ অক্ষরের একটি নাম লিখুন।',
+    languageLabel: 'পছন্দের ভাষা',
+    signOutBtn: 'সাইন আউট',
+    resetBtn: 'অগ্রগতি রিসেট করুন',
+    resetConfirmTitle: 'এই অ্যাকাউন্টের সমস্ত তারা ও স্কোর কি রিসেট করতে চান?',
+    resetConfirmBtn: 'হ্যাঁ, রিসেট করুন',
+    cancelBtn: 'বাতিল করুন',
+    closeLabel: 'অ্যাকাউন্ট ডায়ালগ বন্ধ করুন',
+  },
 };
 
 function GoogleMark() {
@@ -417,6 +453,8 @@ export function AccountModal({
                         ? 'साइन इन के लिए नए टैब में खोलें'
                         : language === 'as'
                         ? 'লগ ইনৰ বাবে নতুন টেবত খোলক'
+                        : language === 'bn'
+                        ? 'সাইন ইনের জন্য নতুন ট্যাবে খুলুন'
                         : 'Open in New Tab to Sign In'}
                     </span>
                   </a>
@@ -454,6 +492,8 @@ export function AccountModal({
                       ? 'पॉपअप न खुलने पर नए टैब में खोलें'
                       : language === 'as'
                       ? 'পপ-আপ নুখুলিলে নতুন টেবত খোলক'
+                      : language === 'bn'
+                      ? 'পপ-আপ না খুললে নতুন ট্যাবে খুলুন'
                       : 'Having trouble with the popup? Open in a new tab'}
                   </span>
                 </a>
@@ -567,12 +607,13 @@ export function AccountModal({
               <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 {c.languageLabel}
               </p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {(
                   [
                     { code: 'en', label: 'English' },
                     { code: 'hi', label: 'हिन्दी' },
                     { code: 'as', label: 'অসমীয়া' },
+                    { code: 'bn', label: 'বাংলা' },
                   ] as const
                 ).map((opt) => (
                   <button

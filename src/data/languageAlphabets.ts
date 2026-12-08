@@ -231,6 +231,78 @@ export const ASSAMESE_SWARACIHNA: MatraEntry[] = [
   { sign: 'ৌ', vowel: 'ঔ', name: 'ঔ-কাৰ', baseSample: 'ম + ৌ', combinedSample: 'মৌ', word: 'মৌমাখি', meaningEn: 'Honeybee', emoji: '🐝' },
 ];
 
+/** Complete Bengali স্বরবর্ণ (11) */
+export const BENGALI_SWARABORNA: IndicLetterEntry[] = [
+  { letter: 'অ', transliteration: 'o', word: 'অজগর', meaningEn: 'Python', emoji: '🐍', group: 'vowel' },
+  { letter: 'আ', transliteration: 'aa', word: 'আম', meaningEn: 'Mango', emoji: '🥭', group: 'vowel' },
+  { letter: 'ই', transliteration: 'i', word: 'ইঁদুর', meaningEn: 'Mouse', emoji: '🐭', group: 'vowel' },
+  { letter: 'ঈ', transliteration: 'ee', word: 'ঈগল', meaningEn: 'Eagle', emoji: '🦅', group: 'vowel' },
+  { letter: 'উ', transliteration: 'u', word: 'উট', meaningEn: 'Camel', emoji: '🐪', group: 'vowel' },
+  { letter: 'ঊ', transliteration: 'oo', word: 'ঊষা', meaningEn: 'Dawn', emoji: '🌅', group: 'vowel' },
+  { letter: 'ঋ', transliteration: 'ri', word: 'ঋতু', meaningEn: 'Season', emoji: '🌦️', group: 'vowel' },
+  { letter: 'এ', transliteration: 'e', word: 'একতারা', meaningEn: 'Ektara', emoji: '🪕', group: 'vowel' },
+  { letter: 'ঐ', transliteration: 'oi', word: 'ঐরাবত', meaningEn: 'Elephant', emoji: '🐘', group: 'vowel' },
+  { letter: 'ও', transliteration: 'o', word: 'ওড়না', meaningEn: 'Scarf', emoji: '🧣', group: 'vowel' },
+  { letter: 'ঔ', transliteration: 'ou', word: 'ঔষধ', meaningEn: 'Medicine', emoji: '🌿', group: 'vowel' },
+];
+
+/** Complete Bengali ব্যঞ্জনবর্ণ (39) */
+export const BENGALI_BYANJANBORNA: IndicLetterEntry[] = [
+  { letter: 'ক', transliteration: 'ko', word: 'কলা', meaningEn: 'Banana', emoji: '🍌', group: 'consonant' },
+  { letter: 'খ', transliteration: 'kho', word: 'খরগোশ', meaningEn: 'Rabbit', emoji: '🐰', group: 'consonant' },
+  { letter: 'গ', transliteration: 'go', word: 'গরু', meaningEn: 'Cow', emoji: '🐄', group: 'consonant' },
+  { letter: 'ঘ', transliteration: 'gho', word: 'ঘর', meaningEn: 'House', emoji: '🏠', group: 'consonant' },
+  { letter: 'ঙ', transliteration: 'ngo', word: 'ব্যাঙ', meaningEn: 'Frog', emoji: '🐸', group: 'consonant' },
+  { letter: 'চ', transliteration: 'cho', word: 'চাঁদ', meaningEn: 'Moon', emoji: '🌙', group: 'consonant' },
+  { letter: 'ছ', transliteration: 'chho', word: 'ছাতা', meaningEn: 'Umbrella', emoji: '☂️', group: 'consonant' },
+  { letter: 'জ', transliteration: 'jo', word: 'জাহাজ', meaningEn: 'Ship', emoji: '🚢', group: 'consonant' },
+  { letter: 'ঝ', transliteration: 'jho', word: 'ঝুড়ি', meaningEn: 'Basket', emoji: '🧺', group: 'consonant' },
+  { letter: 'ঞ', transliteration: 'nyo', word: 'মিঞা', meaningEn: 'Soft nasal', emoji: '✨', group: 'consonant' },
+  { letter: 'ট', transliteration: 'to', word: 'টুপি', meaningEn: 'Cap', emoji: '🧢', group: 'consonant' },
+  { letter: 'ঠ', transliteration: 'tho', word: 'ঠোঁট', meaningEn: 'Beak', emoji: '🦜', group: 'consonant' },
+  { letter: 'ড', transliteration: 'do', word: 'ডালিম', meaningEn: 'Pomegranate', emoji: '🍎', group: 'consonant' },
+  { letter: 'ঢ', transliteration: 'dho', word: 'ঢাক', meaningEn: 'Dhak Drum', emoji: '🥁', group: 'consonant' },
+  { letter: 'ণ', transliteration: 'no', word: 'হরিণ', meaningEn: 'Deer', emoji: '🦌', group: 'consonant' },
+  { letter: 'ত', transliteration: 'to', word: 'তারা', meaningEn: 'Star', emoji: '⭐', group: 'consonant' },
+  { letter: 'থ', transliteration: 'tho', word: 'থালা', meaningEn: 'Plate', emoji: '🍽️', group: 'consonant' },
+  { letter: 'দ', transliteration: 'do', word: 'দোলনা', meaningEn: 'Swing', emoji: '🌿', group: 'consonant' },
+  { letter: 'ধ', transliteration: 'dho', word: 'ধান', meaningEn: 'Paddy', emoji: '🌾', group: 'consonant' },
+  { letter: 'ন', transliteration: 'no', word: 'নৌকা', meaningEn: 'Boat', emoji: '⛵', group: 'consonant' },
+  { letter: 'প', transliteration: 'po', word: 'পদ্ম', meaningEn: 'Lotus', emoji: '🪷', group: 'consonant' },
+  { letter: 'ফ', transliteration: 'pho', word: 'ফুল', meaningEn: 'Flower', emoji: '🌸', group: 'consonant' },
+  { letter: 'ব', transliteration: 'bo', word: 'বই', meaningEn: 'Book', emoji: '📖', group: 'consonant' },
+  { letter: 'ভ', transliteration: 'bho', word: 'ভালুক', meaningEn: 'Bear', emoji: '🐻', group: 'consonant' },
+  { letter: 'ম', transliteration: 'mo', word: 'মাছ', meaningEn: 'Fish', emoji: '🐟', group: 'consonant' },
+  { letter: 'য', transliteration: 'jo', word: 'যন্ত্র', meaningEn: 'Tool / Machine', emoji: '⚙️', group: 'consonant' },
+  { letter: 'র', transliteration: 'ro', word: 'রংধনু', meaningEn: 'Rainbow', emoji: '🌈', group: 'consonant' },
+  { letter: 'ল', transliteration: 'lo', word: 'লাটিম', meaningEn: 'Spinning Top', emoji: '🪀', group: 'consonant' },
+  { letter: 'শ', transliteration: 'sho', word: 'শাপলা', meaningEn: 'Water Lily', emoji: '🪷', group: 'consonant' },
+  { letter: 'ষ', transliteration: 'sho', word: 'ষাঁড়', meaningEn: 'Bull', emoji: '🐂', group: 'consonant' },
+  { letter: 'স', transliteration: 'so', word: 'সূর্য', meaningEn: 'Sun', emoji: '☀️', group: 'consonant' },
+  { letter: 'হ', transliteration: 'ho', word: 'হাতি', meaningEn: 'Elephant', emoji: '🐘', group: 'consonant' },
+  { letter: 'ড়', transliteration: 'ro', word: 'গাড়ি', meaningEn: 'Car', emoji: '🚗', group: 'additional' },
+  { letter: 'ঢ়', transliteration: 'rho', word: 'আষাঢ়', meaningEn: 'Monsoon month', emoji: '🌧️', group: 'additional' },
+  { letter: 'য়', transliteration: 'yo', word: 'ময়ূর', meaningEn: 'Peacock', emoji: '🦚', group: 'additional' },
+  { letter: 'ৎ', transliteration: 't', word: 'উৎসব', meaningEn: 'Festival', emoji: '🎉', group: 'additional' },
+  { letter: 'ং', transliteration: 'ng', word: 'রং', meaningEn: 'Colour', emoji: '🎨', group: 'additional' },
+  { letter: 'ঃ', transliteration: 'h', word: 'দুঃখ', meaningEn: 'Visarga sign', emoji: '💧', group: 'additional' },
+  { letter: 'ঁ', transliteration: 'n', word: 'হাঁস', meaningEn: 'Duck', emoji: '🦆', group: 'additional' },
+];
+
+/** Bengali স্বরচিহ্ন / কার-চিহ্ন (10) */
+export const BENGALI_SWARACIHNA: MatraEntry[] = [
+  { sign: 'া', vowel: 'আ', name: 'আ-কার', baseSample: 'ক + া', combinedSample: 'কা', word: 'কান', meaningEn: 'Ear', emoji: '👂' },
+  { sign: 'ি', vowel: 'ই', name: 'হ্রস্ব ই-কার', baseSample: 'ক + ি', combinedSample: 'কি', word: 'কিরণ', meaningEn: 'Sunbeam', emoji: '☀️' },
+  { sign: 'ী', vowel: 'ঈ', name: 'দীর্ঘ ঈ-কার', baseSample: 'ন + ী', combinedSample: 'নী', word: 'নীল', meaningEn: 'Blue', emoji: '🔵' },
+  { sign: 'ু', vowel: 'উ', name: 'হ্রস্ব উ-কার', baseSample: 'ফ + ু', combinedSample: 'ফু', word: 'ফুল', meaningEn: 'Flower', emoji: '🌸' },
+  { sign: 'ূ', vowel: 'ঊ', name: 'দীর্ঘ ঊ-কার', baseSample: 'স + ূ', combinedSample: 'সূ', word: 'সূর্য', meaningEn: 'Sun', emoji: '🌞' },
+  { sign: 'ৃ', vowel: 'ঋ', name: 'ঋ-কার', baseSample: 'ব + ৃ', combinedSample: 'বৃ', word: 'বৃষ্টি', meaningEn: 'Rain', emoji: '🌧️' },
+  { sign: 'ে', vowel: 'এ', name: 'এ-কার', baseSample: 'ম + ে', combinedSample: 'মে', word: 'মেঘ', meaningEn: 'Cloud', emoji: '☁️' },
+  { sign: 'ৈ', vowel: 'ঐ', name: 'ঐ-কার', baseSample: 'ব + ৈ', combinedSample: 'বৈ', word: 'বৈঠা', meaningEn: 'Oar', emoji: '🚣' },
+  { sign: 'ো', vowel: 'ও', name: 'ও-কার', baseSample: 'গ + ো', combinedSample: 'গো', word: 'গোলাপ', meaningEn: 'Rose', emoji: '🌹' },
+  { sign: 'ৌ', vowel: 'ঔ', name: 'ঔ-কার', baseSample: 'ন + ৌ', combinedSample: 'নৌ', word: 'নৌকা', meaningEn: 'Boat', emoji: '⛵' },
+];
+
 export const PHONICS_QUIZ_BANK: PhonicsQuizItem[] = [
   // Beginning sounds (Easy)
   {
@@ -399,6 +471,13 @@ export const SENTENCE_BUILDER_BANK: Record<Language, SentenceBuilderItem[]> = {
     { id: 'sen-as-4', emoji: '📚', words: ['মই', 'কিতাপ', 'পঢ়োঁ।'] },
     { id: 'sen-as-5', emoji: '🐘', words: ['হাতী', 'বৰ', 'ডাঙৰ।'] },
   ],
+  bn: [
+    { id: 'sen-bn-1', emoji: '☀️', words: ['সূর্য', 'আলো', 'দেয়।'] },
+    { id: 'sen-bn-2', emoji: '🐟', words: ['মাছ', 'জলে', 'সাঁতার', 'কাটে।'] },
+    { id: 'sen-bn-3', emoji: '🐦', words: ['পাখি', 'আকাশে', 'ওড়ে।'] },
+    { id: 'sen-bn-4', emoji: '📚', words: ['আমি', 'বই', 'পড়তে', 'ভালোবাসি।'] },
+    { id: 'sen-bn-5', emoji: '🐘', words: ['হাতি', 'খুব', 'বড়', 'প্রাণী।'] },
+  ],
 };
 
 export interface MissingLetterQuestion {
@@ -429,6 +508,16 @@ export function getMissingLetterQuestions(script: Language): MissingLetterQuesti
       { id: 'ml-as-4', emoji: '🐟', fullWord: 'মাছ', maskedWord: '_াছ', missingLetter: 'ম', options: ['ৰ', 'ল', 'ম', 'হ'] },
       { id: 'ml-as-5', emoji: '🐘', fullWord: 'হাতী', maskedWord: '_াতী', missingLetter: 'হ', options: ['হ', 'দ', 'ফ', 'জ'] },
       { id: 'ml-as-6', emoji: '⭐', fullWord: 'তৰা', maskedWord: '_ৰা', missingLetter: 'ত', options: ['ক', 'ত', 'প', 'ম'] },
+    ];
+  }
+  if (script === 'bn') {
+    return [
+      { id: 'ml-bn-1', emoji: '🍌', fullWord: 'কলা', maskedWord: '_লা', missingLetter: 'ক', options: ['ক', 'গ', 'চ', 'প'] },
+      { id: 'ml-bn-2', emoji: '🏠', fullWord: 'ঘর', maskedWord: '_র', missingLetter: 'ঘ', options: ['ব', 'ঘ', 'ন', 'ত'] },
+      { id: 'ml-bn-3', emoji: '🥭', fullWord: 'আম', maskedWord: '_ম', missingLetter: 'আ', options: ['ই', 'আ', 'উ', 'এ'] },
+      { id: 'ml-bn-4', emoji: '🐟', fullWord: 'মাছ', maskedWord: '_াছ', missingLetter: 'ম', options: ['র', 'ল', 'ম', 'হ'] },
+      { id: 'ml-bn-5', emoji: '🐘', fullWord: 'হাতি', maskedWord: '_াতি', missingLetter: 'হ', options: ['হ', 'দ', 'ফ', 'জ'] },
+      { id: 'ml-bn-6', emoji: '⭐', fullWord: 'তারা', maskedWord: '_ারা', missingLetter: 'ত', options: ['ক', 'ত', 'প', 'ম'] },
     ];
   }
   return [
@@ -464,6 +553,15 @@ export function getAlphabetSequenceRounds(script: Language): SequenceLettersRoun
       { id: 'seq-as-3', ordered: ['ক', 'খ', 'গ', 'ঘ'], shuffled: ['গ', 'ক', 'ঘ', 'খ'] },
       { id: 'seq-as-4', ordered: ['চ', 'ছ', 'জ', 'ঝ'], shuffled: ['জ', 'চ', 'ঝ', 'ছ'] },
       { id: 'seq-as-5', ordered: ['প', 'ফ', 'ব', 'ভ', 'ম'], shuffled: ['ব', 'প', 'ম', 'ফ', 'ভ'] },
+    ];
+  }
+  if (script === 'bn') {
+    return [
+      { id: 'seq-bn-1', ordered: ['অ', 'আ', 'ই', 'ঈ'], shuffled: ['ই', 'অ', 'ঈ', 'আ'] },
+      { id: 'seq-bn-2', ordered: ['উ', 'ঊ', 'এ', 'ঐ'], shuffled: ['এ', 'উ', 'ঐ', 'ঊ'] },
+      { id: 'seq-bn-3', ordered: ['ক', 'খ', 'গ', 'ঘ'], shuffled: ['গ', 'ক', 'ঘ', 'খ'] },
+      { id: 'seq-bn-4', ordered: ['চ', 'ছ', 'জ', 'ঝ'], shuffled: ['জ', 'চ', 'ঝ', 'ছ'] },
+      { id: 'seq-bn-5', ordered: ['প', 'ফ', 'ব', 'ভ', 'ম'], shuffled: ['ব', 'প', 'ম', 'ফ', 'ভ'] },
     ];
   }
   return [

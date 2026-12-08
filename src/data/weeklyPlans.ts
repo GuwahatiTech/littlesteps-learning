@@ -1,4 +1,4 @@
-import { AgeBand, GameId, Language, LocalizedText, WorksheetId } from '../types/learning';
+import { AgeBand, GameId, Language, LocalizedText, tText, WorksheetId } from '../types/learning';
 
 export interface WeeklyPlanDay {
   dayId: 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -329,11 +329,11 @@ export function buildDownloadableWeeklyPlanHtml(plan: AgeWeeklyPlan, language: L
     .map(
       (d) => `
       <tr>
-        <td><strong>${escapeHtml(d.dayLabel[language])}</strong><br/><span class="muted">${d.minutes} min</span></td>
-        <td><strong>${escapeHtml(d.theme[language])}</strong></td>
-        <td>🎮 ${escapeHtml(d.gameLabel[language])}</td>
-        <td>📄 ${escapeHtml(d.worksheetLabel[language])}</td>
-        <td>🌿 ${escapeHtml(d.offlineActivity[language])}</td>
+        <td><strong>${escapeHtml(tText(d.dayLabel, language))}</strong><br/><span class="muted">${d.minutes} min</span></td>
+        <td><strong>${escapeHtml(tText(d.theme, language))}</strong></td>
+        <td>🎮 ${escapeHtml(tText(d.gameLabel, language))}</td>
+        <td>📄 ${escapeHtml(tText(d.worksheetLabel, language))}</td>
+        <td>🌿 ${escapeHtml(tText(d.offlineActivity, language))}</td>
         <td class="check">☐</td>
       </tr>`
     )
@@ -343,7 +343,7 @@ export function buildDownloadableWeeklyPlanHtml(plan: AgeWeeklyPlan, language: L
 <html lang="${language}">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(plan.title[language])} — LittleSteps Learning</title>
+  <title>${escapeHtml(tText(plan.title, language))} — LittleSteps Learning</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 20px auto; padding: 20px; color: #1e293b; }
     header { border-bottom: 2px solid #10b981; padding-bottom: 12px; margin-bottom: 16px; }
@@ -359,9 +359,9 @@ export function buildDownloadableWeeklyPlanHtml(plan: AgeWeeklyPlan, language: L
 </head>
 <body>
   <header>
-    <div style="font-size:12px;font-weight:700;color:#047857;">LittleSteps Learning · ${escapeHtml(plan.dailyDuration[language])}</div>
-    <h1>${escapeHtml(plan.title[language])}</h1>
-    <p class="sub">${escapeHtml(plan.goalSummary[language])}</p>
+    <div style="font-size:12px;font-weight:700;color:#047857;">LittleSteps Learning · ${escapeHtml(tText(plan.dailyDuration, language))}</div>
+    <h1>${escapeHtml(tText(plan.title, language))}</h1>
+    <p class="sub">${escapeHtml(tText(plan.goalSummary, language))}</p>
   </header>
   <table>
     <thead>

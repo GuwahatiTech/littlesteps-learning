@@ -596,18 +596,18 @@ export function ExpandedWorksheetBody({
   // 16. Animals & Their Homes
   if (worksheetId === 'animal-habitats-sheet') {
     const animals = [
-      { emoji: '🐦', name: language === 'hi' ? 'चिड़िया' : language === 'as' ? 'চৰাই' : 'Bird' },
-      { emoji: '🐝', name: language === 'hi' ? 'मधुमक्खी' : language === 'as' ? 'মৌমাখি' : 'Bee' },
-      { emoji: '🦁', name: language === 'hi' ? 'शेर' : language === 'as' ? 'সিংহ' : 'Lion' },
-      { emoji: '🐟', name: language === 'hi' ? 'मछली' : language === 'as' ? 'মাছ' : 'Fish' },
-      { emoji: '🐰', name: language === 'hi' ? 'खरगोश' : language === 'as' ? 'খৰগোচ' : 'Rabbit' },
+      { emoji: '🐦', name: language === 'hi' ? 'चिड़िया' : language === 'as' ? 'চৰাই' : language === 'bn' ? 'পাখি' : 'Bird' },
+      { emoji: '🐝', name: language === 'hi' ? 'मधुमक्खी' : language === 'as' ? 'মৌমাখি' : language === 'bn' ? 'মৌমাছি' : 'Bee' },
+      { emoji: '🦁', name: language === 'hi' ? 'शेर' : language === 'as' ? 'সিংহ' : language === 'bn' ? 'সিংহ' : 'Lion' },
+      { emoji: '🐟', name: language === 'hi' ? 'मछली' : language === 'as' ? 'মাছ' : language === 'bn' ? 'মাছ' : 'Fish' },
+      { emoji: '🐰', name: language === 'hi' ? 'खरगोश' : language === 'as' ? 'খৰগোচ' : language === 'bn' ? 'খরগোশ' : 'Rabbit' },
     ];
     const homes = [
-      { emoji: '🌊', name: language === 'hi' ? 'नदी / पानी' : language === 'as' ? 'পানী' : 'Water / Pond' },
-      { emoji: '🪺', name: language === 'hi' ? 'घोंसला' : language === 'as' ? 'বাহ' : 'Nest' },
-      { emoji: '🕳️', name: language === 'hi' ? 'बिल' : language === 'as' ? 'গাঁত' : 'Burrow' },
-      { emoji: '🍯', name: language === 'hi' ? 'छत्ता' : language === 'as' ? 'মৌ-বাহ' : 'Beehive' },
-      { emoji: '🪨', name: language === 'hi' ? 'गुफ़ा' : language === 'as' ? 'গুহা' : 'Den / Cave' },
+      { emoji: '🌊', name: language === 'hi' ? 'नदी / पानी' : language === 'as' ? 'পানী' : language === 'bn' ? 'জল / পুকুর' : 'Water / Pond' },
+      { emoji: '🪺', name: language === 'hi' ? 'घोंसला' : language === 'as' ? 'বাহ' : language === 'bn' ? 'পাখির বাসা' : 'Nest' },
+      { emoji: '🕳️', name: language === 'hi' ? 'बिल' : language === 'as' ? 'গাঁত' : language === 'bn' ? 'গর্ত' : 'Burrow' },
+      { emoji: '🍯', name: language === 'hi' ? 'छत्ता' : language === 'as' ? 'মৌ-বাহ' : language === 'bn' ? 'মৌচাক' : 'Beehive' },
+      { emoji: '🪨', name: language === 'hi' ? 'गुफ़ा' : language === 'as' ? 'গুহা' : language === 'bn' ? 'গুহা' : 'Den / Cave' },
     ];
     return (
       <div className="grid grid-cols-2 gap-10 py-2">

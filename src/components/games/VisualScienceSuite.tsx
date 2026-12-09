@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Sparkles, Volume2, XCircle } from 'lucide-react';
-import { GameId, Language } from '../../types/learning';
+import { GameId, Language, tText } from '../../types/learning';
 import { TRANSLATIONS } from '../../i18n/translations';
 import { getActivityById } from '../../data/activitiesCatalog';
 import {
@@ -29,10 +29,10 @@ interface CommonGameProps {
 function useMeta(id: GameId, language: Language) {
   const item = getActivityById(id);
   return {
-    title: item?.title[language] ?? id,
-    instruction: item?.instruction[language] ?? '',
-    ageRange: item?.ageRange[language] ?? 'Ages 4–8',
-    categoryLabel: item?.categoryLabel[language] ?? 'Visual Learning',
+    title: item ? tText(item.title, language) : id,
+    instruction: item ? tText(item.instruction, language) : '',
+    ageRange: item ? tText(item.ageRange, language) : 'Ages 4–8',
+    categoryLabel: item ? tText(item.categoryLabel, language) : 'Visual Learning',
   };
 }
 
@@ -144,7 +144,7 @@ export function VisualLearningQuizGame({
                 <span className="text-3xl" aria-hidden="true">
                   {opt.emoji}
                 </span>
-                <span>{opt.label[language]}</span>
+                <span>{tText(opt.label, language)}</span>
               </button>
             );
           })}
@@ -158,7 +158,7 @@ export function VisualLearningQuizGame({
               ) : (
                 <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
               )}
-              <span>{q.fact[language]}</span>
+              <span>{tText(q.fact, language)}</span>
             </div>
             <button
               type="button"
@@ -204,7 +204,7 @@ export function SolarSystemExplorerGame({
     const p = SOLAR_SYSTEM_PLANETS.find((x) => x.id === id);
     if (p) {
       playGentleTone(520, 120);
-      speakText(`${p.name[language]}. ${p.funFact[language]}`, language);
+      speakText(`${tText(p.name, language)}. ${tText(p.funFact, language)}`, language);
     }
   };
 
@@ -260,7 +260,7 @@ export function SolarSystemExplorerGame({
               mode === 'explore' ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-amber-100'
             }`}
           >
-            {language === 'hi' ? 'ग्रह जानें' : language === 'as' ? 'গ্ৰহ চিনাকী' : 'Explore Planets'}
+            {language === 'hi' ? 'ग्रह जानें' : language === 'as' ? 'গ্ৰহ চিনাকী' : language === 'bn' ? 'গ্রহ চেনো' : 'Explore Planets'}
           </button>
           <button
             type="button"
@@ -275,7 +275,7 @@ export function SolarSystemExplorerGame({
               mode === 'quiz' ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-amber-100'
             }`}
           >
-            {language === 'hi' ? 'अंतरिक्ष क्विज़' : language === 'as' ? 'মহাকাশ কুইজ' : 'Space Quiz'}
+            {language === 'hi' ? 'अंतरिक्ष क्विज़' : language === 'as' ? 'মহাকাশ কুইজ' : language === 'bn' ? 'মহাকাশ কুইজ' : 'Space Quiz'}
           </button>
         </div>
       }
@@ -294,7 +294,7 @@ export function SolarSystemExplorerGame({
                   ☀️
                 </div>
                 <span className="mt-2 text-xs font-bold text-amber-200">
-                  {language === 'hi' ? 'सूरज' : language === 'as' ? 'সূৰ্য' : 'Sun'}
+                  {language === 'hi' ? 'सूरज' : language === 'as' ? 'সূৰ্য' : language === 'bn' ? 'সূর্য' : 'Sun'}
                 </span>
               </div>
 
@@ -332,7 +332,7 @@ export function SolarSystemExplorerGame({
                         active ? 'text-amber-300' : 'text-slate-200 group-hover:text-white'
                       }`}
                     >
-                      {planet.name[language]}
+                      {tText(planet.name, language)}
                     </span>
                   </button>
                 );
@@ -355,26 +355,28 @@ export function SolarSystemExplorerGame({
                       ? 'ग्रह जानकारी'
                       : language === 'as'
                       ? 'গ্ৰহৰ তথ্য'
+                      : language === 'bn'
+                      ? 'গ্রহের তথ্য'
                       : 'Planet Discovery'}
                   </span>
                 </p>
                 <h2 className="font-display text-2xl font-extrabold text-slate-900">
-                  {activePlanet.name[language]}
+                  {tText(activePlanet.name, language)}
                 </h2>
                 <p className="mt-1 text-base font-medium text-slate-700">
-                  {activePlanet.funFact[language]}
+                  {tText(activePlanet.funFact, language)}
                 </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() =>
-                speakText(`${activePlanet.name[language]}. ${activePlanet.funFact[language]}`, language)
+                speakText(`${tText(activePlanet.name, language)}. ${tText(activePlanet.funFact, language)}`, language)
               }
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D94A2B] text-white font-bold text-sm shrink-0"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Hear Fact'}</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Hear Fact'}</span>
             </button>
           </div>
         </div>
@@ -385,7 +387,7 @@ export function SolarSystemExplorerGame({
               {q.visual}
             </div>
             <p className="font-display text-xl font-extrabold text-slate-900">
-              {q.prompt[language]}
+              {tText(q.prompt, language)}
             </p>
           </div>
 
@@ -410,7 +412,7 @@ export function SolarSystemExplorerGame({
                   <span className="text-4xl" aria-hidden="true">
                     {opt.emoji}
                   </span>
-                  <span>{opt.label[language]}</span>
+                  <span>{tText(opt.label, language)}</span>
                 </button>
               );
             })}
@@ -419,7 +421,7 @@ export function SolarSystemExplorerGame({
           {picked !== null && (
             <div className="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
               <span className="text-sm font-semibold text-slate-800 text-left">
-                {q.fact[language]}
+                {tText(q.fact, language)}
               </span>
               <button
                 type="button"

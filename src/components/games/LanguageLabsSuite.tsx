@@ -218,7 +218,13 @@ export function EnglishAlphabetLabGame({
           }}
           className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
         >
-          {language === 'hi' ? 'अभ्यास पूरा करें ⭐' : language === 'as' ? 'অনুশীলন সম্পূৰ্ণ ⭐' : 'Finish Practice ⭐'}
+          {language === 'hi'
+            ? 'अभ्यास पूरा करें ⭐'
+            : language === 'as'
+            ? 'অনুশীলন সম্পূৰ্ণ ⭐'
+            : language === 'bn'
+            ? 'অনুশীলন সম্পূর্ণ ⭐'
+            : 'Finish Practice ⭐'}
         </button>
       }
     >
@@ -276,7 +282,15 @@ export function EnglishAlphabetLabGame({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D94A2B] text-white font-bold text-sm hover:bg-[#BE3D21]"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'उच्चारण सुनें' : language === 'as' ? 'উচ্চাৰণ শুনক' : 'Hear Letter & Sentence'}</span>
+              <span>
+                {language === 'hi'
+                  ? 'उच्चारण सुनें'
+                  : language === 'as'
+                  ? 'উচ্চাৰণ শুনক'
+                  : language === 'bn'
+                  ? 'অক্ষর ও বাক্য শোনো'
+                  : 'Hear Letter & Sentence'}
+              </span>
             </button>
           </div>
         </div>
@@ -341,7 +355,13 @@ export function HindiVarnamalaLabGame({
           }}
           className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
         >
-          {language === 'hi' ? 'अभ्यास पूरा करें ⭐' : language === 'as' ? 'সম্পূৰ্ণ কৰক ⭐' : 'Finish Practice ⭐'}
+          {language === 'hi'
+            ? 'अभ्यास पूरा करें ⭐'
+            : language === 'as'
+            ? 'সম্পূৰ্ণ কৰক ⭐'
+            : language === 'bn'
+            ? 'অনুশীলন সম্পূর্ণ ⭐'
+            : 'Finish Practice ⭐'}
         </button>
       }
     >
@@ -530,7 +550,13 @@ export function AssameseBornamalaLabGame({
           }}
           className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
         >
-          {language === 'as' ? 'অনুশীলন সম্পূৰ্ণ ⭐' : language === 'hi' ? 'अभ्यास पूरा करें ⭐' : 'Finish Practice ⭐'}
+          {language === 'as'
+            ? 'অনুশীলন সম্পূৰ্ণ ⭐'
+            : language === 'hi'
+            ? 'अभ्यास पूरा करें ⭐'
+            : language === 'bn'
+            ? 'অনুশীলন সম্পূর্ণ ⭐'
+            : 'Finish Practice ⭐'}
         </button>
       }
     >
@@ -970,7 +996,15 @@ export function MissingLettersGame({
             className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-amber-900"
           >
             <Volume2 className="w-4 h-4" aria-hidden="true" />
-            <span>{language === 'hi' ? 'शब्द सुनें' : language === 'as' ? 'শব্দ শুনক' : 'Hear Word'}</span>
+            <span>
+              {language === 'hi'
+                ? 'शब्द सुनें'
+                : language === 'as'
+                ? 'শব্দ শুনক'
+                : language === 'bn'
+                ? 'শব্দ শোনো'
+                : 'Hear Word'}
+            </span>
           </button>
         </div>
 
@@ -1132,7 +1166,15 @@ export function AlphabetSequencingGame({
             className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{language === 'hi' ? 'फिर से चुनें' : language === 'as' ? 'আকৌ বাছক' : 'Clear'}</span>
+            <span>
+              {language === 'hi'
+                ? 'फिर से चुनें'
+                : language === 'as'
+                ? 'আকৌ বাছক'
+                : language === 'bn'
+                ? 'মুছে ফেলো'
+                : 'Clear'}
+            </span>
           </button>
         )}
 
@@ -1250,9 +1292,9 @@ export function PhonicsSpellingGame({
         <div className="inline-flex gap-1 p-1 rounded-xl bg-amber-50 border border-amber-200">
           {(
             [
-              { id: 'sound' as const, label: language === 'hi' ? 'ध्वनि' : language === 'as' ? 'ধ্বনি' : 'Sounds' },
-              { id: 'rhyme' as const, label: language === 'hi' ? 'तुकबंदी' : language === 'as' ? 'ছন্দ' : 'Rhyming' },
-              { id: 'spell' as const, label: language === 'hi' ? 'स्पेलिंग' : language === 'as' ? 'বানান' : 'Spelling' },
+              { id: 'sound' as const, label: language === 'hi' ? 'ध्वनि' : language === 'as' ? 'ধ্বনি' : language === 'bn' ? 'ধ্বনি' : 'Sounds' },
+              { id: 'rhyme' as const, label: language === 'hi' ? 'तुकबंदी' : language === 'as' ? 'ছন্দ' : language === 'bn' ? 'ছন্দ' : 'Rhyming' },
+              { id: 'spell' as const, label: language === 'hi' ? 'स्पेलिंग' : language === 'as' ? 'বানান' : language === 'bn' ? 'বানান' : 'Spelling' },
             ]
           ).map((m) => (
             <button
@@ -1318,7 +1360,7 @@ export function PhonicsSpellingGame({
                 className="mt-4 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Clear</span>
+                <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : language === 'bn' ? 'মুছে ফেলো' : 'Clear'}</span>
               </button>
             )}
           </>
@@ -1456,6 +1498,8 @@ export function SentenceBuilderGame({
                 ? 'सही वाक्य बनाने के लिए नीचे से शब्दों पर टैप करें...'
                 : language === 'as'
                 ? 'সঠিক বাক্য সাজিবলৈ তলৰ শব্দবোৰত টিপক...'
+                : language === 'bn'
+                ? 'সঠিক বাক্য তৈরি করতে নিচের শব্দগুলো ক্রমানুসারে ট্যাপ করো...'
                 : 'Tap the word tiles below in order to build the sentence...'}
             </span>
           ) : (
@@ -1499,7 +1543,7 @@ export function SentenceBuilderGame({
             className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : 'Clear'}</span>
+            <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : language === 'bn' ? 'মুছে ফেলো' : 'Clear'}</span>
           </button>
         )}
 

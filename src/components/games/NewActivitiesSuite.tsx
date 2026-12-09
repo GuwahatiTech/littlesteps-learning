@@ -164,7 +164,7 @@ function DiscoveryBoardActivity({
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
             }`}
           >
-            {language === 'hi' ? 'खोज बोर्ड' : language === 'as' ? 'অন্বেষণ ব’ৰ্ড' : 'Explore Board'}
+            {language === 'hi' ? 'खोज बोर्ड' : language === 'as' ? 'অন্বেষণ ব’ৰ্ড' : language === 'bn' ? 'অন্বেষণ বোর্ড' : 'Explore Board'}
           </button>
           <button
             type="button"
@@ -180,7 +180,7 @@ function DiscoveryBoardActivity({
                 : 'bg-[#FFF9EC] text-amber-950 border-amber-200 hover:bg-amber-100'
             }`}
           >
-            {language === 'hi' ? '3-प्रश्न अभ्यास' : language === 'as' ? '৩-প্ৰশ্ন অনুশীলন' : '3-Step Check'}
+            {language === 'hi' ? '3-प्रश्न अभ्यास' : language === 'as' ? '৩-প্ৰশ্ন অনুশীলন' : language === 'bn' ? '৩-প্রশ্ন অনুশীলন' : '3-Step Check'}
           </button>
         </div>
       }
@@ -206,7 +206,7 @@ function DiscoveryBoardActivity({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-800 shadow-xs"
                 >
                   <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-                  <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Listen'}</span>
+                  <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Listen'}</span>
                 </button>
               </div>
               <p className="mt-2 text-base text-slate-700 font-medium leading-relaxed">
@@ -255,6 +255,8 @@ function DiscoveryBoardActivity({
                 ? `खोजे गए कार्ड: ${exploredIds.length} / ${cards.length}`
                 : language === 'as'
                 ? `শিকা কাৰ্ড: ${exploredIds.length} / ${cards.length}`
+                : language === 'bn'
+                ? `দেখা কার্ড: ${exploredIds.length} / ${cards.length}`
                 : `Cards Explored: ${exploredIds.length} / ${cards.length}`}
             </p>
             <button
@@ -273,6 +275,8 @@ function DiscoveryBoardActivity({
                   ? '3-प्रश्न खोज अभ्यास शुरू करें'
                   : language === 'as'
                   ? '৩-প্ৰশ্নৰ অনুশীলন আৰম্ভ কৰক'
+                  : language === 'bn'
+                  ? '৩-প্রশ্নের অনুশীলন শুরু করো'
                   : 'Start 3-Step Discovery Check'}
               </span>
             </button>
@@ -286,6 +290,8 @@ function DiscoveryBoardActivity({
                 ? `सुराग ${qIdx + 1} / ${quizCards.length}`
                 : language === 'as'
                 ? `সূত্ৰ ${qIdx + 1} / ${quizCards.length}`
+                : language === 'bn'
+                ? `ইঙ্গিত ${qIdx + 1} / ${quizCards.length}`
                 : `Discovery Clue ${qIdx + 1} of ${quizCards.length}`}
             </p>
             <p className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug max-w-2xl mx-auto">
@@ -297,7 +303,7 @@ function DiscoveryBoardActivity({
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-amber-900 hover:bg-amber-50"
             >
               <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुराग सुनें' : language === 'as' ? 'সূত্ৰ শুনক' : 'Read Clue Aloud'}</span>
+              <span>{language === 'hi' ? 'सुराग सुनें' : language === 'as' ? 'সূত্ৰ শুনক' : language === 'bn' ? 'ইঙ্গিত শোনো' : 'Read Clue Aloud'}</span>
             </button>
           </div>
 
@@ -321,12 +327,12 @@ function DiscoveryBoardActivity({
 
           {feedback === 'correct' && (
             <p className="text-center font-display text-lg font-extrabold text-emerald-700">
-              ⭐ {language === 'hi' ? 'बहुत बढ़िया! बिलकुल सही पहचाना!' : language === 'as' ? 'অতি সুন্দৰ! সঠিক উত্তৰ!' : 'Wonderful! You spotted it!'}
+              ⭐ {language === 'hi' ? 'बहुत बढ़िया! बिलकुल सही पहचाना!' : language === 'as' ? 'অতি সুন্দৰ! সঠিক উত্তৰ!' : language === 'bn' ? 'দারুণ! একদম ঠিক চিনেছ!' : 'Wonderful! You spotted it!'}
             </p>
           )}
           {feedback === 'try' && (
             <p className="text-center font-display text-base font-bold text-amber-800">
-              💛 {language === 'hi' ? 'अच्छी कोशिश! सुराग पढ़कर फिर से चुनें।' : language === 'as' ? 'ভাল চেষ্টা! আকৌ এবাৰ চেষ্টা কৰক।' : 'Nice try! Read the clue gently and try another card.'}
+              💛 {language === 'hi' ? 'अच्छी कोशिश! सुराग पढ़कर फिर से चुनें।' : language === 'as' ? 'ভাল চেষ্টা! আকৌ এবাৰ চেষ্টা কৰক।' : language === 'bn' ? 'ভালো চেষ্টা! ইঙ্গিতটি পড়ে অন্য কার্ড বেছে নাও।' : 'Nice try! Read the clue gently and try another card.'}
             </p>
           )}
         </div>
@@ -383,6 +389,8 @@ function SequenceBuilderActivity({
           ? `कृपया चरण ${nextExpectedStep} के लिए सही कार्ड चुनें!`
           : language === 'as'
           ? `অনুগ্ৰহ কৰি স্তৰ ${nextExpectedStep} ৰ বাবে সঠিক কাৰ্ড বাছনি কৰক!`
+          : language === 'bn'
+          ? `অনুগ্রহ করে ধাপ ${nextExpectedStep}-এর সঠিক কার্ডটি বেছে নাও!`
           : `Look carefully for Step ${nextExpectedStep} next!`
       );
     }
@@ -421,7 +429,7 @@ function SequenceBuilderActivity({
                 }`}
               >
                 <span className="text-xs font-extrabold text-slate-500 mb-1">
-                  {language === 'hi' ? `चरण ${s.step}` : language === 'as' ? `স্তৰ ${s.step}` : `Step ${s.step}`}
+                  {language === 'hi' ? `चरण ${s.step}` : language === 'as' ? `স্তৰ ${s.step}` : language === 'bn' ? `ধাপ ${s.step}` : `Step ${s.step}`}
                 </span>
                 {isPlaced ? (
                   <>
@@ -453,6 +461,8 @@ function SequenceBuilderActivity({
               ? `अब चरण ${nextExpectedStep} के लिए कार्ड टैप करें:`
               : language === 'as'
               ? `এতিয়া স্তৰ ${nextExpectedStep} ৰ বাবে কাৰ্ড টেপ কৰক:`
+              : language === 'bn'
+              ? `এখন ধাপ ${nextExpectedStep}-এর কার্ডে ট্যাপ করো:`
               : `Tap the card that comes at Step ${nextExpectedStep}:`}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -564,7 +574,7 @@ function ScenarioChoiceActivity({
             className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/90 border border-slate-200 text-xs font-bold text-slate-800 hover:bg-white"
           >
             <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-            <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Read Aloud'}</span>
+            <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Read Aloud'}</span>
           </button>
         </div>
 
@@ -595,7 +605,14 @@ function ScenarioChoiceActivity({
         )}
         {status === 'wrong' && (
           <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center font-bold text-amber-900">
-            💛 {language === 'hi' ? 'आइए सोचें — कौन-सा विकल्प सबसे सुरक्षित और दयालु है?' : language === 'as' ? 'অলপ ভাবি চাওক — কোনটো আটাইতকৈ ভাল আৰু সুৰক্ষিত?' : 'Let’s think together — which choice is kinder or safer?'}
+            💛{' '}
+            {language === 'hi'
+              ? 'आइए सोचें — कौन-सा विकल्प सबसे सुरक्षित और दयालु है?'
+              : language === 'as'
+              ? 'অলপ ভাবি চাওক — কোনটো আটাইতকৈ ভাল আৰু সুৰক্ষিত?'
+              : language === 'bn'
+              ? 'একটু ভেবে দেখো — কোন বিকল্পটি সবচেয়ে দয়ালু ও নিরাপদ?'
+              : 'Let’s think together — which choice is kinder or safer?'}
           </div>
         )}
       </div>
@@ -652,23 +669,31 @@ function FeelingsBreathingActivity({
         ? 'धीरे-धीरे साँस अंदर लें...'
         : language === 'as'
         ? 'লাহে লাহে উশাহ লওক...'
+        : language === 'bn'
+        ? 'ধীরে ধীরে শ্বাস নাও...'
         : 'Breathe In Slowly...'
       : breathStage === 'hold'
       ? language === 'hi'
         ? 'आराम से रोकें...'
         : language === 'as'
         ? 'অলপ ৰখক...'
+        : language === 'bn'
+        ? 'একটু থামো...'
         : 'Hold Gently...'
       : breathStage === 'out'
       ? language === 'hi'
         ? 'धीरे से साँस छोड़ें...'
         : language === 'as'
         ? 'লাহে লাহে নিশাহ এৰক...'
+        : language === 'bn'
+        ? 'ধীরে ধীরে শ্বাস ছাড়ো...'
         : 'Breathe Out Softly...'
       : language === 'hi'
       ? 'शांत साँस बबल शुरू करें'
       : language === 'as'
       ? 'শান্ত উশাহ বেলুন আৰম্ভ কৰক'
+      : language === 'bn'
+      ? 'শান্ত শ্বাসের বুদবুদ শুরু করো'
       : 'Tap to Start Calm Breath';
 
   return (
@@ -735,6 +760,8 @@ function FeelingsBreathingActivity({
                 ? 'शांत साँस बबल'
                 : language === 'as'
                 ? 'শান্ত উশাহৰ বেলুন'
+                : language === 'bn'
+                ? 'শান্ত শ্বাসের বুদবুদ'
                 : 'Calm Breathing Bubble'}
             </h3>
             <p className="text-xs font-bold text-sky-900 mt-1">
@@ -742,6 +769,8 @@ function FeelingsBreathingActivity({
                 ? `पूरे किए गए शांत श्वास: ${breathCount}`
                 : language === 'as'
                 ? `সম্পূৰ্ণ কৰা শান্ত উশাহ: ${breathCount}`
+                : language === 'bn'
+                ? `সম্পূর্ণ শান্ত শ্বাস: ${breathCount}`
                 : `Calm breaths completed: ${breathCount}`}
             </p>
           </div>
@@ -778,6 +807,8 @@ function FeelingsBreathingActivity({
               ? 'गतिविधि पूरी करें और सितारे पाएँ'
               : language === 'as'
               ? 'কাৰ্যকলাপ সম্পূৰ্ণ কৰি তৰা লাভ কৰক'
+              : language === 'bn'
+              ? 'কার্যক্রম শেষ করে তারা সংগ্রহ করো'
               : 'Complete Activity & Collect Stars'}
           </button>
         </div>
@@ -892,7 +923,7 @@ function RegionalNumbersActivity({
                 : 'bg-[#FFF9EC] text-amber-950 border-amber-200'
             }`}
           >
-            {language === 'hi' ? '5-प्रश्न क्विज़' : language === 'as' ? '৫-প্ৰশ্ন কুইজ' : '5-Number Quiz'}
+            {language === 'hi' ? '5-प्रश्न क्विज़' : language === 'as' ? '৫-প্ৰশ্ন কুইজ' : language === 'bn' ? '৫-প্রশ্নের কুইজ' : '5-Number Quiz'}
           </button>
         </div>
       }
@@ -905,7 +936,9 @@ function RegionalNumbersActivity({
                 {selectedItem.numeral}
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-500">Number {selectedItem.value}</p>
+                <p className="text-xs font-bold text-slate-500">
+                  {language === 'hi' ? `संख्या ${selectedItem.value}` : language === 'as' ? `সংখ্যা ${selectedItem.value}` : language === 'bn' ? `সংখ্যা ${selectedItem.value}` : `Number ${selectedItem.value}`}
+                </p>
                 <p className="font-display text-3xl font-extrabold text-slate-900">
                   {selectedItem.word}
                 </p>
@@ -920,7 +953,7 @@ function RegionalNumbersActivity({
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'उच्चारण सुनें' : language === 'as' ? 'উচ্চাৰণ শুনক' : 'Hear Pronunciation'}</span>
+              <span>{language === 'hi' ? 'उच्चारण सुनें' : language === 'as' ? 'উচ্চাৰণ শুনক' : language === 'bn' ? 'উচ্চারণ শোনো' : 'Hear Pronunciation'}</span>
             </button>
           </div>
 
@@ -961,7 +994,7 @@ function RegionalNumbersActivity({
               }}
               className="px-6 py-3 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm"
             >
-              {language === 'hi' ? '5-प्रश्न संख्या क्विज़ खेलें →' : language === 'as' ? '৫-প্ৰশ্নৰ সংখ্যা কুইজ খেলক →' : 'Try 5-Number Quiz →'}
+              {language === 'hi' ? '5-प्रश्न संख्या क्विज़ खेलें →' : language === 'as' ? '৫-প্ৰশ্নৰ সংখ্যা কুইজ খেলক →' : language === 'bn' ? '৫-প্রশ্নের সংখ্যা কুইজ খেলো →' : 'Try 5-Number Quiz →'}
             </button>
           </div>
         </div>
@@ -973,6 +1006,8 @@ function RegionalNumbersActivity({
                 ? 'सही अंक पहचानें:'
                 : language === 'as'
                 ? 'সঠিক সংখ্যাটো বাছনি কৰক:'
+                : language === 'bn'
+                ? 'সঠিক সংখ্যাটি বেছে নাও:'
                 : 'Tap the matching numeral for:'}
             </p>
             <p className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900">
@@ -985,7 +1020,7 @@ function RegionalNumbersActivity({
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-amber-900"
             >
               <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Listen'}</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Listen'}</span>
             </button>
           </div>
 
@@ -1004,12 +1039,12 @@ function RegionalNumbersActivity({
 
           {feedback === 'correct' && (
             <p className="text-center font-display text-lg font-extrabold text-emerald-700">
-              ⭐ {language === 'hi' ? 'शाबाश! सही अंक!' : language === 'as' ? 'বঢ়িয়া! শুদ্ধ সংখ্যা!' : 'Awesome! Exact match!'}
+              ⭐ {language === 'hi' ? 'शाबाश! सही अंक!' : language === 'as' ? 'বঢ়িয়া! শুদ্ধ সংখ্যা!' : language === 'bn' ? 'দারুণ! একদম সঠিক সংখ্যা!' : 'Awesome! Exact match!'}
             </p>
           )}
           {feedback === 'wrong' && (
             <p className="text-center font-bold text-amber-800">
-              💛 {language === 'hi' ? 'फिर से कोशिश करें!' : language === 'as' ? 'আকৌ এবাৰ চেষ্টা কৰক!' : 'Try another numeral!'}
+              💛 {language === 'hi' ? 'फिर से कोशिश करें!' : language === 'as' ? 'আকৌ এবাৰ চেষ্টা কৰক!' : language === 'bn' ? 'আবার চেষ্টা করো!' : 'Try another numeral!'}
             </p>
           )}
         </div>
@@ -1117,7 +1152,7 @@ function TwoLetterWordBlendActivity({
             className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800"
           >
             <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-            <span>{language === 'hi' ? 'शब्द सुनें' : language === 'as' ? 'শব্দ শুনক' : 'Hear Word'}</span>
+            <span>{language === 'hi' ? 'शब्द सुनें' : language === 'as' ? 'শব্দ শুনক' : language === 'bn' ? 'শব্দ শোনো' : 'Hear Word'}</span>
           </button>
         </div>
 
@@ -1141,7 +1176,14 @@ function TwoLetterWordBlendActivity({
         )}
         {feedback === 'wrong' && (
           <p className="text-center font-bold text-amber-800">
-            💛 {language === 'hi' ? 'दोनों अक्षरों को जोड़कर फिर से देखें!' : language === 'as' ? 'দুটা আখৰ একেলগ কৰি আকৌ চাওক!' : 'Blend the two letters together and try again!'}
+            💛{' '}
+            {language === 'hi'
+              ? 'दोनों अक्षरों को जोड़कर फिर से देखें!'
+              : language === 'as'
+              ? 'দুটা আখৰ একেলগ কৰি আকৌ চাওক!'
+              : language === 'bn'
+              ? 'দুটি অক্ষর একসাথে জুড়ে আবার দেখো!'
+              : 'Blend the two letters together and try again!'}
           </p>
         )}
       </div>
@@ -1231,7 +1273,7 @@ function SightWordsFlashActivity({
                 : 'bg-white text-slate-700 border-slate-200'
             }`}
           >
-            Flash Cards
+            {language === 'hi' ? 'फ़्लैश कार्ड' : language === 'as' ? 'ফ্লেছ কাৰ্ড' : language === 'bn' ? 'ফ্ল্যাশ কার্ড' : 'Flash Cards'}
           </button>
           <button
             type="button"
@@ -1247,7 +1289,7 @@ function SightWordsFlashActivity({
                 : 'bg-[#FFF9EC] text-amber-950 border-amber-200'
             }`}
           >
-            Spot the Word
+            {language === 'hi' ? 'शब्द पहचानें' : language === 'as' ? 'শব্দ চিনক' : language === 'bn' ? 'শব্দ খোঁজো' : 'Spot the Word'}
           </button>
         </div>
       }
@@ -1269,7 +1311,15 @@ function SightWordsFlashActivity({
               className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>Hear Word & Sentence</span>
+              <span>
+                {language === 'hi'
+                  ? 'शब्द और वाक्य सुनें'
+                  : language === 'as'
+                  ? 'শব্দ আৰু বাক্য শুনক'
+                  : language === 'bn'
+                  ? 'শব্দ ও বাক্য শোনো'
+                  : 'Hear Word & Sentence'}
+              </span>
             </button>
           </div>
 
@@ -1304,7 +1354,13 @@ function SightWordsFlashActivity({
               }}
               className="px-5 py-2.5 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm"
             >
-              Start Spot-the-Word Check →
+              {language === 'hi'
+                ? 'शब्द खोज अभ्यास शुरू करें →'
+                : language === 'as'
+                ? 'শব্দ চিনাক্ত অনুশীলন আৰম্ভ কৰক →'
+                : language === 'bn'
+                ? 'শব্দ খোঁজার অনুশীলন শুরু করো →'
+                : 'Start Spot-the-Word Check →'}
             </button>
           </div>
         </div>
@@ -1324,7 +1380,15 @@ function SightWordsFlashActivity({
               className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-amber-200 text-xs font-bold text-amber-900"
             >
               <Volume2 className="w-4 h-4 text-[#D94A2B]" aria-hidden="true" />
-              <span>Hear the Sight Word</span>
+              <span>
+                {language === 'hi'
+                  ? 'दृष्टि शब्द सुनें'
+                  : language === 'as'
+                  ? 'শব্দটো শুনক'
+                  : language === 'bn'
+                  ? 'শব্দটি শোনো'
+                  : 'Hear the Sight Word'}
+              </span>
             </button>
           </div>
 
@@ -1343,12 +1407,19 @@ function SightWordsFlashActivity({
 
           {feedback === 'correct' && (
             <p className="text-center font-display text-lg font-extrabold text-emerald-700">
-              ⭐ Brilliant! “{quizItem.sentence}”
+              ⭐ {language === 'hi' ? 'शाबाश!' : language === 'as' ? 'বঢ়িয়া!' : language === 'bn' ? 'দারুণ!' : 'Brilliant!'} “{quizItem.sentence}”
             </p>
           )}
           {feedback === 'wrong' && (
             <p className="text-center font-bold text-amber-800">
-              💛 Tap “Hear the Sight Word” and try another card!
+              💛{' '}
+              {language === 'hi'
+                ? '“शब्द सुनें” पर टैप करें और दूसरा कार्ड आज़माएँ!'
+                : language === 'as'
+                ? '“শব্দটো শুনক” টেপ কৰি আন এখন কাৰ্ড চেষ্টা কৰক!'
+                : language === 'bn'
+                ? '“শব্দটি শোনো” ট্যাপ করে অন্য কার্ডটি চেষ্টা করো!'
+                : 'Tap “Hear the Sight Word” and try another card!'}
             </p>
           )}
         </div>
@@ -1480,7 +1551,7 @@ function ColorMixingLabActivity({
               {lastRecipe ? (
                 <>
                   <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-700">
-                    {language === 'hi' ? 'नया रंग बना!' : language === 'as' ? 'নতুন ৰং তৈয়াৰ হ’ল!' : 'New Colour Created!'}
+                    {language === 'hi' ? 'नया रंग बना!' : language === 'as' ? 'নতুন ৰং তৈয়াৰ হ’ল!' : language === 'bn' ? 'নতুন রঙ তৈরি হয়েছে!' : 'New Colour Created!'}
                   </p>
                   <h2 className="font-display text-3xl font-extrabold text-slate-900">
                     {tText(lastRecipe.resultName, language)}
@@ -1494,11 +1565,15 @@ function ColorMixingLabActivity({
                         ? 'अब एक और रंग की बोतल चुनें!'
                         : language === 'as'
                         ? 'এতিয়া আন এটা ৰং বাছনি কৰক!'
+                        : language === 'bn'
+                        ? 'এখন আরও একটি রঙের বোতল বেছে নাও!'
                         : 'Now tap a 2nd paint bottle to mix!'
                       : language === 'hi'
                       ? 'कोई भी 2 रंग चुनकर मिलाएँ'
                       : language === 'as'
                       ? 'যিকোনো ২টা ৰং বাছনি কৰি মিহলাওক'
+                      : language === 'bn'
+                      ? 'যেকোনো ২টি রঙ বেছে মেশাও'
                       : 'Tap any 2 paint bottles to pour & mix'}
                   </p>
                 </>
@@ -1515,7 +1590,7 @@ function ColorMixingLabActivity({
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-amber-50 text-xs font-bold text-slate-800"
           >
             <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            <span>{language === 'hi' ? 'कटोरा साफ़ करें' : language === 'as' ? 'বাটি পৰিষ্কাৰ কৰক' : 'Clear Bowl'}</span>
+            <span>{language === 'hi' ? 'कटोरा साफ़ करें' : language === 'as' ? 'বাটি পৰিষ্কাৰ কৰক' : language === 'bn' ? 'বাটি পরিষ্কার করো' : 'Clear Bowl'}</span>
           </button>
         </div>
 
@@ -1526,6 +1601,8 @@ function ColorMixingLabActivity({
               ? `खोजे गए रंग (${discoveredKeys.length} / ${COLOR_MIX_RECIPES.length})`
               : language === 'as'
               ? `আৱিষ্কাৰ কৰা ৰং (${discoveredKeys.length} / ${COLOR_MIX_RECIPES.length})`
+              : language === 'bn'
+              ? `আবিষ্কৃত রঙ (${discoveredKeys.length} / ${COLOR_MIX_RECIPES.length})`
               : `Discovered Colour Recipes (${discoveredKeys.length} / ${COLOR_MIX_RECIPES.length})`}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -1652,7 +1729,7 @@ function RainbowXylophoneActivity({
                 : 'bg-[#FFF9EC] text-amber-950 border-amber-200 hover:bg-amber-100'
             }`}
           >
-            🎹 {language === 'hi' ? 'फ्री प्ले मोड' : language === 'as' ? 'মুক্ত বাদন' : 'Free Play Mode'}
+            🎹 {language === 'hi' ? 'फ्री प्ले मोड' : language === 'as' ? 'মুক্ত বাদন' : language === 'bn' ? 'মুক্ত বাজানো' : 'Free Play Mode'}
           </button>
         </div>
 

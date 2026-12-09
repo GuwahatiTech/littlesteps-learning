@@ -48,9 +48,9 @@ function DifficultyBar({
   labels?: Record<Difficulty, string>;
 }) {
   const defaultLabels: Record<Difficulty, string> = {
-    easy: language === 'hi' ? 'आसान' : language === 'as' ? 'সহজ' : 'Easy',
-    medium: language === 'hi' ? 'मध्यम' : language === 'as' ? 'মধ্যম' : 'Medium',
-    hard: language === 'hi' ? 'चुनौती' : language === 'as' ? 'কঠিন' : 'Challenge',
+    easy: language === 'hi' ? 'आसान' : language === 'as' ? 'সহজ' : language === 'bn' ? 'সহজ' : 'Easy',
+    medium: language === 'hi' ? 'मध्यम' : language === 'as' ? 'মধ্যম' : language === 'bn' ? 'মাঝারি' : 'Medium',
+    hard: language === 'hi' ? 'चुनौती' : language === 'as' ? 'কঠিন' : language === 'bn' ? 'কঠিন' : 'Challenge',
   };
   const activeLabels = labels ?? defaultLabels;
 
@@ -78,14 +78,14 @@ function DifficultyBar({
 // 1. UPGRADED ANIMAL MEMORY CARDS (Easy 8 / Medium 12 / Hard 16)
 // ============================================================================
 const ANIMAL_DECK = [
-  { key: 'owl', emoji: '🦉', name: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা' } },
-  { key: 'elephant', emoji: '🐘', name: { en: 'Elephant', hi: 'हाथी', as: 'হাতী' } },
-  { key: 'duck', emoji: '🦆', name: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' } },
-  { key: 'rabbit', emoji: '🐰', name: { en: 'Rabbit', hi: 'खरगोश', as: 'খৰগোচ' } },
-  { key: 'lion', emoji: '🦁', name: { en: 'Lion', hi: 'शेर', as: 'সিংহ' } },
-  { key: 'turtle', emoji: '🐢', name: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ' } },
-  { key: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা' } },
-  { key: 'panda', emoji: '🐼', name: { en: 'Panda', hi: 'पांडा', as: 'পাণ্ডা' } },
+  { key: 'owl', emoji: '🦉', name: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা', bn: 'পেঁচা' } },
+  { key: 'elephant', emoji: '🐘', name: { en: 'Elephant', hi: 'हाथी', as: 'হাতী', bn: 'হাতি' } },
+  { key: 'duck', emoji: '🦆', name: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' } },
+  { key: 'rabbit', emoji: '🐰', name: { en: 'Rabbit', hi: 'खरगोश', as: 'খৰগোচ', bn: 'খরগোশ' } },
+  { key: 'lion', emoji: '🦁', name: { en: 'Lion', hi: 'शेर', as: 'সিংহ', bn: 'সিংহ' } },
+  { key: 'turtle', emoji: '🐢', name: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ', bn: 'কচ্ছপ' } },
+  { key: 'butterfly', emoji: '🦋', name: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা', bn: 'প্রজাপতি' } },
+  { key: 'panda', emoji: '🐼', name: { en: 'Panda', hi: 'पांडा', as: 'পাণ্ডা', bn: 'পান্ডা' } },
 ];
 
 interface DeckCard {
@@ -207,20 +207,20 @@ export function UpgradedMemoryCardsGame({
           difficulty={difficulty}
           onChange={resetDeck}
           labels={{
-            easy: language === 'hi' ? '8 कार्ड' : language === 'as' ? '৮ কাৰ্ড' : '8 Cards',
-            medium: language === 'hi' ? '12 कार्ड' : language === 'as' ? '১২ কাৰ্ড' : '12 Cards',
-            hard: language === 'hi' ? '16 कार्ड' : language === 'as' ? '১৬ কাৰ্ড' : '16 Cards',
+            easy: language === 'hi' ? '8 कार्ड' : language === 'as' ? '৮ কাৰ্ড' : language === 'bn' ? '৮ কার্ড' : '8 Cards',
+            medium: language === 'hi' ? '12 कार्ड' : language === 'as' ? '১২ কাৰ্ড' : language === 'bn' ? '১২ কার্ড' : '12 Cards',
+            hard: language === 'hi' ? '16 कार्ड' : language === 'as' ? '১৬ কাৰ্ড' : language === 'bn' ? '১৬ কার্ড' : '16 Cards',
           }}
         />
       }
     >
       <div className="flex items-center justify-between text-sm font-bold text-slate-600 mb-4">
         <span>
-          {language === 'hi' ? 'जोड़े मिले' : language === 'as' ? 'যোৰা মিলিল' : 'Pairs Matched'}:{' '}
+          {language === 'hi' ? 'जोड़े मिले' : language === 'as' ? 'যোৰা মিলিল' : language === 'bn' ? 'জোড়া মিলেছে' : 'Pairs Matched'}:{' '}
           {matchedKeys.length} / {pairCount}
         </span>
         <span>
-          {language === 'hi' ? 'चालें' : language === 'as' ? 'খোজ' : 'Moves'}: {moves}
+          {language === 'hi' ? 'चालें' : language === 'as' ? 'খোজ' : language === 'bn' ? 'চাল' : 'Moves'}: {moves}
         </span>
       </div>
 
@@ -281,36 +281,36 @@ const PICTURE_THEMES: Record<
   }
 > = {
   fruits: {
-    label: { en: 'Fruits', hi: 'फल', as: 'ফল' },
+    label: { en: 'Fruits', hi: 'फल', as: 'ফল', bn: 'ফল' },
     items: [
-      { key: 'apple', emoji: '🍎', name: { en: 'Apple', hi: 'सेब', as: 'আপেল' } },
-      { key: 'mango', emoji: '🥭', name: { en: 'Mango', hi: 'आम', as: 'আম' } },
-      { key: 'banana', emoji: '🍌', name: { en: 'Banana', hi: 'केला', as: 'কল' } },
-      { key: 'grapes', emoji: '🍇', name: { en: 'Grapes', hi: 'अंगूर', as: 'আঙুৰ' } },
-      { key: 'melon', emoji: '🍉', name: { en: 'Watermelon', hi: 'तरबूज़', as: 'তৰমুজ' } },
-      { key: 'berry', emoji: '🍓', name: { en: 'Berry', hi: 'स्ट्रॉबेरी', as: 'ষ্ট্ৰবেৰী' } },
+      { key: 'apple', emoji: '🍎', name: { en: 'Apple', hi: 'सेब', as: 'আপেল', bn: 'আপেল' } },
+      { key: 'mango', emoji: '🥭', name: { en: 'Mango', hi: 'आम', as: 'আম', bn: 'আম' } },
+      { key: 'banana', emoji: '🍌', name: { en: 'Banana', hi: 'केला', as: 'কল', bn: 'কলা' } },
+      { key: 'grapes', emoji: '🍇', name: { en: 'Grapes', hi: 'अंगूर', as: 'আঙুৰ', bn: 'আঙুর' } },
+      { key: 'melon', emoji: '🍉', name: { en: 'Watermelon', hi: 'तरबूज़', as: 'তৰমুজ', bn: 'তরমুজ' } },
+      { key: 'berry', emoji: '🍓', name: { en: 'Berry', hi: 'स्ट्रॉबेरी', as: 'ষ্ট্ৰবেৰী', bn: 'স্ট্রবেরি' } },
     ],
   },
   vehicles: {
-    label: { en: 'Vehicles', hi: 'वाहन', as: 'বাহন' },
+    label: { en: 'Vehicles', hi: 'वाहन', as: 'বাহন', bn: 'যানবাহন' },
     items: [
-      { key: 'bus', emoji: '🚌', name: { en: 'Bus', hi: 'बस', as: 'বাছ' } },
-      { key: 'train', emoji: '🚂', name: { en: 'Train', hi: 'रेल', as: 'ৰেল' } },
-      { key: 'boat', emoji: '⛵', name: { en: 'Boat', hi: 'नाव', as: 'নাও' } },
-      { key: 'plane', emoji: '✈️', name: { en: 'Plane', hi: 'जहाज़', as: 'উৰাজাহাজ' } },
-      { key: 'bike', emoji: '🚲', name: { en: 'Bicycle', hi: 'साइकिल', as: 'চাইকেল' } },
-      { key: 'car', emoji: '🚗', name: { en: 'Car', hi: 'कार', as: 'গাড়ী' } },
+      { key: 'bus', emoji: '🚌', name: { en: 'Bus', hi: 'बस', as: 'বাছ', bn: 'বাস' } },
+      { key: 'train', emoji: '🚂', name: { en: 'Train', hi: 'रेल', as: 'ৰেল', bn: 'ট্রেন' } },
+      { key: 'boat', emoji: '⛵', name: { en: 'Boat', hi: 'नाव', as: 'নাও', bn: 'নৌকা' } },
+      { key: 'plane', emoji: '✈️', name: { en: 'Plane', hi: 'जहाज़', as: 'উৰাজাহাজ', bn: 'উড়োজাহাজ' } },
+      { key: 'bike', emoji: '🚲', name: { en: 'Bicycle', hi: 'साइकिल', as: 'চাইকেল', bn: 'সাইকেল' } },
+      { key: 'car', emoji: '🚗', name: { en: 'Car', hi: 'कार', as: 'গাড়ী', bn: 'গাড়ি' } },
     ],
   },
   nature: {
-    label: { en: 'Nature', hi: 'प्रकृति', as: 'প্ৰকৃতি' },
+    label: { en: 'Nature', hi: 'प्रकृति', as: 'প্ৰকৃতি', bn: 'প্রকৃতি' },
     items: [
-      { key: 'sun', emoji: '☀️', name: { en: 'Sun', hi: 'सूरज', as: 'বেলি' } },
-      { key: 'lotus', emoji: '🪷', name: { en: 'Lotus', hi: 'कमल', as: 'পদুম' } },
-      { key: 'tree', emoji: '🌳', name: { en: 'Tree', hi: 'पेड़', as: 'গছ' } },
-      { key: 'rainbow', emoji: '🌈', name: { en: 'Rainbow', hi: 'इंद्रधनुष', as: 'ৰামধেনু' } },
-      { key: 'star', emoji: '⭐', name: { en: 'Star', hi: 'तारा', as: 'তৰা' } },
-      { key: 'flower', emoji: '🌻', name: { en: 'Sunflower', hi: 'सूरजमुखी', as: 'সূৰ্যমুখী' } },
+      { key: 'sun', emoji: '☀️', name: { en: 'Sun', hi: 'सूरज', as: 'বেলি', bn: 'সূর্য' } },
+      { key: 'lotus', emoji: '🪷', name: { en: 'Lotus', hi: 'कमल', as: 'পদুম', bn: 'পদ্ম' } },
+      { key: 'tree', emoji: '🌳', name: { en: 'Tree', hi: 'पेड़', as: 'গছ', bn: 'গাছ' } },
+      { key: 'rainbow', emoji: '🌈', name: { en: 'Rainbow', hi: 'इंद्रधनुष', as: 'ৰামধেনু', bn: 'রামধনু' } },
+      { key: 'star', emoji: '⭐', name: { en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' } },
+      { key: 'flower', emoji: '🌻', name: { en: 'Sunflower', hi: 'सूरजमुखी', as: 'সূৰ্যমুখী', bn: 'সূর্যমুখী' } },
     ],
   },
 };
@@ -394,7 +394,7 @@ export function PictureMatchGame({
                 theme === th ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-sky-100'
               }`}
             >
-              {PICTURE_THEMES[th].label[language]}
+              {tText(PICTURE_THEMES[th].label, language)}
             </button>
           ))}
         </div>
@@ -439,10 +439,10 @@ export function PictureMatchGame({
 // 3. REMEMBER THE SEQUENCE (Animal Tiles)
 // ============================================================================
 const SEQ_ANIMALS = [
-  { id: 0, emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী' }, freq: 392 },
-  { id: 1, emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা' }, freq: 440 },
-  { id: 2, emoji: '🐰', label: { en: 'Bunny', hi: 'खरगोश', as: 'খৰগোচ' }, freq: 523 },
-  { id: 3, emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' }, freq: 587 },
+  { id: 0, emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী', bn: 'হাতি' }, freq: 392 },
+  { id: 1, emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা', bn: 'পেঁচা' }, freq: 440 },
+  { id: 2, emoji: '🐰', label: { en: 'Bunny', hi: 'खरगोश', as: 'খৰগোচ', bn: 'খরগোশ' }, freq: 523 },
+  { id: 3, emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' }, freq: 587 },
 ];
 
 function generateSequence(len: number): number[] {
@@ -569,9 +569,9 @@ export function SequenceRecallGame({
           difficulty={difficulty}
           onChange={resetAll}
           labels={{
-            easy: language === 'hi' ? '3 कदम' : language === 'as' ? '৩ খোজ' : '3 Steps',
-            medium: language === 'hi' ? '4 कदम' : language === 'as' ? '৪ খোজ' : '4 Steps',
-            hard: language === 'hi' ? '5 कदम' : language === 'as' ? '৫ খোজ' : '5 Steps',
+            easy: language === 'hi' ? '3 कदम' : language === 'as' ? '৩ খোজ' : language === 'bn' ? '৩ ধাপ' : '3 Steps',
+            medium: language === 'hi' ? '4 कदम' : language === 'as' ? '৪ খোজ' : language === 'bn' ? '৪ ধাপ' : '4 Steps',
+            hard: language === 'hi' ? '5 कदम' : language === 'as' ? '৫ খোজ' : language === 'bn' ? '৫ ধাপ' : '5 Steps',
           }}
         />
       }
@@ -590,6 +590,8 @@ export function SequenceRecallGame({
                   ? 'क्रम देखें'
                   : language === 'as'
                   ? 'ক্ৰমটো চাওক'
+                  : language === 'bn'
+                  ? 'ক্রমটি দেখো'
                   : 'Watch Sequence'}
               </span>
             </button>
@@ -600,6 +602,8 @@ export function SequenceRecallGame({
                 ? 'ध्यान से देखें...'
                 : language === 'as'
                 ? 'মনোযোগেৰে চাওক...'
+                : language === 'bn'
+                ? 'মন দিয়ে দেখো...'
                 : 'Watch closely...'}
             </p>
           )}
@@ -609,6 +613,8 @@ export function SequenceRecallGame({
                 ? `अब उसी क्रम में टैप करें (${userInput.length}/${sequence.length})`
                 : language === 'as'
                 ? `একেটা ক্ৰমত টিপক (${userInput.length}/${sequence.length})`
+                : language === 'bn'
+                ? `এখন একই ক্রমে ট্যাপ করো! (${userInput.length}/${sequence.length})`
                 : `Now tap in the same order! (${userInput.length}/${sequence.length})`}
             </p>
           )}
@@ -652,11 +658,15 @@ export function SequenceRecallGame({
                     ? 'वाह! बिल्कुल सही क्रम!'
                     : language === 'as'
                     ? 'বৰ ধুনীয়া! একদম সঠিক ক্ৰম!'
+                    : language === 'bn'
+                    ? 'দারুণ! একদম সঠিক ক্রম!'
                     : 'Awesome! Exact sequence!'
                   : language === 'hi'
                   ? 'अच्छा प्रयास! अगला क्रम खेलें।'
                   : language === 'as'
                   ? 'ভাল চেষ্টা! পৰৱৰ্তী ক্ৰম খেলক।'
+                  : language === 'bn'
+                  ? 'ভালো চেষ্টা! পরের রাউন্ডের জন্য তৈরি।'
                   : 'Good try! Ready for the next round.'}
               </span>
             </div>
@@ -678,10 +688,10 @@ export function SequenceRecallGame({
 // 4. COLOUR SEQUENCE MEMORY (Musical Glowing Pads)
 // ============================================================================
 const COLOUR_PADS = [
-  { id: 0, bg: 'bg-rose-400', lit: 'bg-rose-300 ring-4 ring-rose-500 scale-105', label: { en: 'Coral Red', hi: 'लाल', as: 'ৰঙা' }, freq: 329.6 },
-  { id: 1, bg: 'bg-sky-400', lit: 'bg-sky-300 ring-4 ring-sky-500 scale-105', label: { en: 'Sky Blue', hi: 'नीला', as: 'নীলা' }, freq: 440.0 },
-  { id: 2, bg: 'bg-amber-400', lit: 'bg-amber-200 ring-4 ring-amber-500 scale-105', label: { en: 'Sunny Yellow', hi: 'पीला', as: 'হালধীয়া' }, freq: 523.3 },
-  { id: 3, bg: 'bg-emerald-400', lit: 'bg-emerald-300 ring-4 ring-emerald-500 scale-105', label: { en: 'Mint Green', hi: 'हरा', as: 'সেউজীয়া' }, freq: 659.3 },
+  { id: 0, bg: 'bg-rose-400', lit: 'bg-rose-300 ring-4 ring-rose-500 scale-105', label: { en: 'Coral Red', hi: 'लाल', as: 'ৰঙা', bn: 'লাল' }, freq: 329.6 },
+  { id: 1, bg: 'bg-sky-400', lit: 'bg-sky-300 ring-4 ring-sky-500 scale-105', label: { en: 'Sky Blue', hi: 'नीला', as: 'নীলা', bn: 'নীল' }, freq: 440.0 },
+  { id: 2, bg: 'bg-amber-400', lit: 'bg-amber-200 ring-4 ring-amber-500 scale-105', label: { en: 'Sunny Yellow', hi: 'पीला', as: 'হালধীয়া', bn: 'হলুদ' }, freq: 523.3 },
+  { id: 3, bg: 'bg-emerald-400', lit: 'bg-emerald-300 ring-4 ring-emerald-500 scale-105', label: { en: 'Mint Green', hi: 'हरा', as: 'সেউজীয়া', bn: 'সবুজ' }, freq: 659.3 },
 ];
 
 export function ColourSequenceGame({
@@ -795,13 +805,15 @@ export function ColourSequenceGame({
                   ? `रंग चमक देखें (${pattern.length} रंग)`
                   : language === 'as'
                   ? `ৰঙৰ ক্ৰম চাওক (${pattern.length} ৰং)`
+                  : language === 'bn'
+                  ? `${pattern.length}টি রঙের ক্রম দেখো`
                   : `Play ${pattern.length} Colours`}
               </span>
             </button>
           )}
           {phase === 'playing' && (
             <p className="font-bold text-amber-800">
-              {language === 'hi' ? 'देखें और सुनें...' : language === 'as' ? 'চাওক আৰু শুনক...' : 'Watch & listen...'}
+              {language === 'hi' ? 'देखें और सुनें...' : language === 'as' ? 'চাওক আৰু শুনক...' : language === 'bn' ? 'দেখো আর শোনো...' : 'Watch & listen...'}
             </p>
           )}
           {phase === 'input' && (
@@ -810,6 +822,8 @@ export function ColourSequenceGame({
                 ? `अब रंग टैप करें (${input.length}/${pattern.length})`
                 : language === 'as'
                 ? `এতিয়া ৰংবোৰ টিপক (${input.length}/${pattern.length})`
+                : language === 'bn'
+                ? `এবার তোমার পালা! ${pattern.length}টি রঙে ট্যাপ করো (${input.length}/${pattern.length})`
                 : `Your turn! Tap ${pattern.length} colours (${input.length}/${pattern.length})`}
             </p>
           )}
@@ -844,11 +858,15 @@ export function ColourSequenceGame({
                   ? 'बिल्कुल सही!'
                   : language === 'as'
                   ? 'একদম সঠিক!'
+                  : language === 'bn'
+                  ? 'দারুণ সুর! একদম সঠিক!'
                   : 'Musical star! Correct!'
                 : language === 'hi'
                 ? 'कोई बात नहीं, आगे बढ़ें!'
                 : language === 'as'
                 ? 'চিন্তা নাই, আগবাঢ়ক!'
+                : language === 'bn'
+                ? 'ভালো চেষ্টা! পরের সুরে যাও।'
                 : 'Nice try! Move to the next tune.'}
             </span>
             <button
@@ -871,41 +889,41 @@ export function ColourSequenceGame({
 const TRAY_ROUNDS = [
   {
     items: [
-      { id: 'apple', emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল' } },
-      { id: 'book', emoji: '📖', label: { en: 'Book', hi: 'किताब', as: 'কিতাপ' } },
-      { id: 'duck', emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' } },
-      { id: 'ball', emoji: '⚽', label: { en: 'Ball', hi: 'गेंद', as: 'বল' } },
-      { id: 'flower', emoji: '🌻', label: { en: 'Flower', hi: 'फूल', as: 'ফুল' } },
+      { id: 'apple', emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল', bn: 'আপেল' } },
+      { id: 'book', emoji: '📖', label: { en: 'Book', hi: 'किताब', as: 'কিতাপ', bn: 'বই' } },
+      { id: 'duck', emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' } },
+      { id: 'ball', emoji: '⚽', label: { en: 'Ball', hi: 'गेंद', as: 'বল', bn: 'বল' } },
+      { id: 'flower', emoji: '🌻', label: { en: 'Flower', hi: 'फूल', as: 'ফুল', bn: 'ফুল' } },
     ],
     hiddenId: 'duck',
   },
   {
     items: [
-      { id: 'car', emoji: '🚗', label: { en: 'Car', hi: 'कार', as: 'গাড়ী' } },
-      { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি' } },
-      { id: 'mango', emoji: '🥭', label: { en: 'Mango', hi: 'आम', as: 'আম' } },
-      { id: 'bell', emoji: '🔔', label: { en: 'Bell', hi: 'घंटी', as: 'ঘণ্টা' } },
-      { id: 'star', emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা' } },
+      { id: 'car', emoji: '🚗', label: { en: 'Car', hi: 'कार', as: 'গাড়ী', bn: 'গাড়ি' } },
+      { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি', bn: 'ছাতা' } },
+      { id: 'mango', emoji: '🥭', label: { en: 'Mango', hi: 'आम', as: 'আম', bn: 'আম' } },
+      { id: 'bell', emoji: '🔔', label: { en: 'Bell', hi: 'घंटी', as: 'ঘণ্টা', bn: 'ঘণ্টা' } },
+      { id: 'star', emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' } },
     ],
     hiddenId: 'umbrella',
   },
   {
     items: [
-      { id: 'owl', emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা' } },
-      { id: 'crayon', emoji: '🖍️', label: { en: 'Crayon', hi: 'क्रेयॉन', as: 'ৰং পেঞ্চিল' } },
-      { id: 'kite', emoji: '🪁', label: { en: 'Kite', hi: 'पतंग', as: 'চিলা' } },
-      { id: 'cake', emoji: '🧁', label: { en: 'Cupcake', hi: 'कपकेक', as: 'কেক' } },
-      { id: 'boat', emoji: '⛵', label: { en: 'Boat', hi: 'नाव', as: 'নাও' } },
+      { id: 'owl', emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা', bn: 'পেঁচা' } },
+      { id: 'crayon', emoji: '🖍️', label: { en: 'Crayon', hi: 'क्रेयॉन', as: 'ৰং পেঞ্চিল', bn: 'রঙ পেন্সিল' } },
+      { id: 'kite', emoji: '🪁', label: { en: 'Kite', hi: 'पतंग', as: 'চিলা', bn: 'ঘুড়ি' } },
+      { id: 'cake', emoji: '🧁', label: { en: 'Cupcake', hi: 'कपकेक', as: 'কেক', bn: 'কাপকেক' } },
+      { id: 'boat', emoji: '⛵', label: { en: 'Boat', hi: 'नाव', as: 'নাও', bn: 'নৌকা' } },
     ],
     hiddenId: 'kite',
   },
   {
     items: [
-      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা' } },
-      { id: 'carrot', emoji: '🥕', label: { en: 'Carrot', hi: 'गाजर', as: 'গাজৰ' } },
-      { id: 'drum', emoji: '🥁', label: { en: 'Drum', hi: 'ढोल', as: 'ঢোল' } },
-      { id: 'moon', emoji: '🌙', label: { en: 'Moon', hi: 'चाँद', as: 'জোন' } },
-      { id: 'hat', emoji: '🧢', label: { en: 'Cap', hi: 'टोपी', as: 'টুপী' } },
+      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা', bn: 'প্রজাপতি' } },
+      { id: 'carrot', emoji: '🥕', label: { en: 'Carrot', hi: 'गाजर', as: 'গাজৰ', bn: 'গাজর' } },
+      { id: 'drum', emoji: '🥁', label: { en: 'Drum', hi: 'ढोल', as: 'ঢোল', bn: 'ঢোল' } },
+      { id: 'moon', emoji: '🌙', label: { en: 'Moon', hi: 'चाँद', as: 'জোন', bn: 'চাঁদ' } },
+      { id: 'hat', emoji: '🧢', label: { en: 'Cap', hi: 'टोपी', as: 'টুপী', bn: 'টুপি' } },
     ],
     hiddenId: 'drum',
   },
@@ -980,6 +998,8 @@ export function MissingObjectGame({
                 ? 'ट्रे पर रखी सभी 5 चीज़ों को ध्यान से याद करें!'
                 : language === 'as'
                 ? 'ট্ৰে’ত থকা ৫টা বস্তু মনত ৰাখক!'
+                : language === 'bn'
+                ? 'ট্রে-তে থাকা সব ৫টি জিনিস মন দিয়ে মনে রাখো!'
                 : 'Look carefully and remember all 5 objects on the tray!'}
             </p>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 p-5 rounded-3xl bg-[#FFF9EC] border-2 border-amber-200">
@@ -1113,11 +1133,11 @@ interface DiffHotspot {
 }
 
 const PARK_DIFFERENCES: DiffHotspot[] = [
-  { id: 'sun', cx: 52, cy: 48, r: 28, label: { en: 'Smiling Sun rays', hi: 'सूरज की किरणें', as: 'বেলিৰ কিৰণ' } },
-  { id: 'roof', cx: 195, cy: 96, r: 30, label: { en: 'Cottage roof colour', hi: 'छत का रंग', as: 'ঘৰৰ চালৰ ৰং' } },
-  { id: 'bird', cx: 292, cy: 58, r: 26, label: { en: 'Extra flying bird', hi: 'उड़ती चिड़िया', as: 'উৰি থকা চৰাই' } },
-  { id: 'flower', cx: 112, cy: 196, r: 26, label: { en: 'Pink flower on grass', hi: 'गुलाबी फूल', as: 'গুলপীয়া ফুল' } },
-  { id: 'pond-duck', cx: 282, cy: 190, r: 28, label: { en: 'Little yellow duck', hi: 'पीली बत्तख', as: 'হালধীয়া হাঁহ' } },
+  { id: 'sun', cx: 52, cy: 48, r: 28, label: { en: 'Smiling Sun rays', hi: 'सूरज की किरणें', as: 'বেলিৰ কিৰণ', bn: 'হাসিখুশি সূর্যের রশ্মি' } },
+  { id: 'roof', cx: 195, cy: 96, r: 30, label: { en: 'Cottage roof colour', hi: 'छत का रंग', as: 'ঘৰৰ চালৰ ৰং', bn: 'ঘরের চালের রঙ' } },
+  { id: 'bird', cx: 292, cy: 58, r: 26, label: { en: 'Extra flying bird', hi: 'उड़ती चिड़िया', as: 'উৰি থকা চৰাই', bn: 'উড়ন্ত পাখি' } },
+  { id: 'flower', cx: 112, cy: 196, r: 26, label: { en: 'Pink flower on grass', hi: 'गुलाबी फूल', as: 'গুলপীয়া ফুল', bn: 'ঘাসের ওপর গোলাপি ফুল' } },
+  { id: 'pond-duck', cx: 282, cy: 190, r: 28, label: { en: 'Little yellow duck', hi: 'पीली बत्तख', as: 'হালধীয়া হাঁহ', bn: 'ছোট্ট হলুদ হাঁস' } },
 ];
 
 export function SpotTheDifferenceGame({
@@ -1239,7 +1259,7 @@ export function SpotTheDifferenceGame({
               className="cursor-pointer"
               role="button"
               tabIndex={0}
-              aria-label={spot.label[language]}
+              aria-label={tText(spot.label, language)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') handleFind(spot);
               }}
@@ -1276,7 +1296,13 @@ export function SpotTheDifferenceGame({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
           <p className="text-sm font-bold text-slate-700 mb-2 text-center">
-            {language === 'hi' ? 'चित्र A (मूल)' : language === 'as' ? 'ছবি A (মূল)' : 'Picture A (Original)'}
+            {language === 'hi'
+              ? 'चित्र A (मूल)'
+              : language === 'as'
+              ? 'ছবি A (মূল)'
+              : language === 'bn'
+              ? 'ছবি A (আসল)'
+              : 'Picture A (Original)'}
           </p>
           {renderParkSvg('A')}
         </div>
@@ -1286,6 +1312,8 @@ export function SpotTheDifferenceGame({
               ? 'चित्र B — 5 अंतरों पर टैप करें!'
               : language === 'as'
               ? 'ছবি B — ৫টা পাৰ্থক্যত টিপক!'
+              : language === 'bn'
+              ? 'ছবি B — এখানে ৫টি পার্থক্যে ট্যাপ করো!'
               : 'Picture B — Tap all 5 differences here!'}
           </p>
           {renderParkSvg('B')}
@@ -1309,7 +1337,7 @@ export function SpotTheDifferenceGame({
               ) : (
                 <span>#{idx + 1}</span>
               )}
-              <span>{isFound ? spot.label[language] : '???'}</span>
+              <span>{isFound ? tText(spot.label, language) : '???'}</span>
             </span>
           );
         })}
@@ -1382,6 +1410,8 @@ export function OddOneOutGame({
             ? 'इन 4 चित्रों में से कौन-सा अलग है?'
             : language === 'as'
             ? 'এই ৪খন ছবিৰ মাজত কোনখন বেলেগ?'
+            : language === 'bn'
+            ? 'এই ৪টির মধ্যে কোনটি অন্যগুলোর থেকে আলাদা?'
             : 'Which one does NOT belong with the other three?'}
         </p>
 
@@ -1406,7 +1436,7 @@ export function OddOneOutGame({
                 <span className="text-5xl" aria-hidden="true">
                   {c.emoji}
                 </span>
-                <span className="mt-2 font-bold text-slate-800 text-base">{c.label[language]}</span>
+                <span className="mt-2 font-bold text-slate-800 text-base">{tText(c.label, language)}</span>
               </button>
             );
           })}
@@ -1420,7 +1450,7 @@ export function OddOneOutGame({
               ) : (
                 <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
               )}
-              <span>{item.reason[language]}</span>
+              <span>{tText(item.reason, language)}</span>
             </div>
             <button
               type="button"
@@ -1441,48 +1471,48 @@ export function OddOneOutGame({
 // ============================================================================
 const SHADOW_ROUNDS = [
   {
-    target: { id: 'elephant', emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী' } },
+    target: { id: 'elephant', emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী', bn: 'হাতি' } },
     options: [
-      { id: 'elephant', emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী' } },
-      { id: 'duck', emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ' } },
-      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা' } },
-      { id: 'tree', emoji: '🌳', label: { en: 'Tree', hi: 'पेड़', as: 'গছ' } },
+      { id: 'elephant', emoji: '🐘', label: { en: 'Elephant', hi: 'हाथी', as: 'হাতী', bn: 'হাতি' } },
+      { id: 'duck', emoji: '🦆', label: { en: 'Duck', hi: 'बत्तख', as: 'হাঁহ', bn: 'হাঁস' } },
+      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা', bn: 'প্রজাপতি' } },
+      { id: 'tree', emoji: '🌳', label: { en: 'Tree', hi: 'पेड़', as: 'গছ', bn: 'গাছ' } },
     ],
   },
   {
-    target: { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি' } },
+    target: { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি', bn: 'ছাতা' } },
     options: [
-      { id: 'car', emoji: '🚗', label: { en: 'Car', hi: 'कार', as: 'গাড়ী' } },
-      { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি' } },
-      { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট' } },
-      { id: 'apple', emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল' } },
+      { id: 'car', emoji: '🚗', label: { en: 'Car', hi: 'कार', as: 'গাড়ী', bn: 'গাড়ি' } },
+      { id: 'umbrella', emoji: '☂️', label: { en: 'Umbrella', hi: 'छाता', as: 'ছাতি', bn: 'ছাতা' } },
+      { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট', bn: 'রকেট' } },
+      { id: 'apple', emoji: '🍎', label: { en: 'Apple', hi: 'सेब', as: 'আপেল', bn: 'আপেল' } },
     ],
   },
   {
-    target: { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা' } },
+    target: { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা', bn: 'প্রজাপতি' } },
     options: [
-      { id: 'turtle', emoji: '🐢', label: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ' } },
-      { id: 'owl', emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা' } },
-      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা' } },
-      { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও' } },
+      { id: 'turtle', emoji: '🐢', label: { en: 'Turtle', hi: 'कछुआ', as: 'কাছ', bn: 'কচ্ছপ' } },
+      { id: 'owl', emoji: '🦉', label: { en: 'Owl', hi: 'उल्लू', as: 'ফেঁচা', bn: 'পেঁচা' } },
+      { id: 'butterfly', emoji: '🦋', label: { en: 'Butterfly', hi: 'तितली', as: 'পখিলা', bn: 'প্রজাপতি' } },
+      { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও', bn: 'নৌকা' } },
     ],
   },
   {
-    target: { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট' } },
+    target: { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট', bn: 'রকেট' } },
     options: [
-      { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট' } },
-      { id: 'bus', emoji: '🚌', label: { en: 'Bus', hi: 'बस', as: 'বাছ' } },
-      { id: 'star', emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা' } },
-      { id: 'carrot', emoji: '🥕', label: { en: 'Carrot', hi: 'गाजर', as: 'গাজৰ' } },
+      { id: 'rocket', emoji: '🚀', label: { en: 'Rocket', hi: 'रॉकेट', as: 'ৰকেট', bn: 'রকেট' } },
+      { id: 'bus', emoji: '🚌', label: { en: 'Bus', hi: 'बस', as: 'বাছ', bn: 'বাস' } },
+      { id: 'star', emoji: '⭐', label: { en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' } },
+      { id: 'carrot', emoji: '🥕', label: { en: 'Carrot', hi: 'गाजर', as: 'গাজৰ', bn: 'গাজর' } },
     ],
   },
   {
-    target: { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও' } },
+    target: { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও', bn: 'নৌকা' } },
     options: [
-      { id: 'bicycle', emoji: '🚲', label: { en: 'Bicycle', hi: 'साइकिल', as: 'চাইকেল' } },
-      { id: 'house', emoji: '🏠', label: { en: 'House', hi: 'घर', as: 'ঘৰ' } },
-      { id: 'flower', emoji: '🌻', label: { en: 'Sunflower', hi: 'सूरजमुखी', as: 'সূৰ্যমুখী' } },
-      { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও' } },
+      { id: 'bicycle', emoji: '🚲', label: { en: 'Bicycle', hi: 'साइकिल', as: 'চাইকেল', bn: 'সাইকেল' } },
+      { id: 'house', emoji: '🏠', label: { en: 'House', hi: 'घर', as: 'ঘৰ', bn: 'বাড়ি' } },
+      { id: 'flower', emoji: '🌻', label: { en: 'Sunflower', hi: 'सूरजमुखी', as: 'সূৰ্যমুখী', bn: 'সূর্যমুখী' } },
+      { id: 'boat', emoji: '⛵', label: { en: 'Sailboat', hi: 'नाव', as: 'নাও', bn: 'নৌকা' } },
     ],
   },
 ];
@@ -1701,6 +1731,8 @@ export function PatternTrainGame({
             ? 'अगले डिब्बे में क्या आएगा?'
             : language === 'as'
             ? 'পৰৱৰ্তী ডবাত কি আহিব?'
+            : language === 'bn'
+            ? 'প্যাটার্ন ট্রেনের পরের বগিতে কী আসবে?'
             : 'What comes next in the pattern train?'}
         </p>
 
@@ -1812,7 +1844,7 @@ export function VisualRecallGame({
     >
       <div className="max-w-2xl mx-auto text-center">
         <h2 className="font-display text-xl font-extrabold text-slate-900 mb-4">
-          {scene.title[language]}
+          {tText(scene.title, language)}
         </h2>
 
         {phase === 'study' ? (
@@ -1830,7 +1862,7 @@ export function VisualRecallGame({
                       </span>
                     ))}
                   </div>
-                  <p className="mt-2 text-sm font-bold text-slate-800">{it.label[language]}</p>
+                  <p className="mt-2 text-sm font-bold text-slate-800">{tText(it.label, language)}</p>
                 </div>
               ))}
             </div>
@@ -1845,6 +1877,8 @@ export function VisualRecallGame({
                   ? 'मैं तैयार हूँ — सवाल पूछें!'
                   : language === 'as'
                   ? 'মই সাজু — প্ৰশ্ন সোধক!'
+                  : language === 'bn'
+                  ? 'আমি তৈরি — প্রশ্ন করো!'
                   : "I'm Ready — Ask Me!"}
               </span>
             </button>

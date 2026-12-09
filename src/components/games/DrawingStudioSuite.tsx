@@ -321,6 +321,8 @@ export function UpgradedDrawingStudioGame({
           ? `मेरा चित्र #${gallery.length + 1}`
           : language === 'as'
           ? `মোৰ ছবি #${gallery.length + 1}`
+          : language === 'bn'
+          ? `আমার ছবি #${gallery.length + 1}`
           : `My Artwork #${gallery.length + 1}`,
       dataUrl,
       createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -334,6 +336,8 @@ export function UpgradedDrawingStudioGame({
         ? 'चित्र आपकी गैलरी में सहेजा गया!'
         : language === 'as'
         ? 'ছবিখন আপোনাৰ গেলেৰীত সংৰক্ষিত হ’ল!'
+        : language === 'bn'
+        ? 'ছবিটি তোমার স্থানীয় গ্যালারিতে সংরক্ষিত হয়েছে!'
         : 'Saved to your local Drawing Gallery!'
     );
     if (!recordedArtStar) {
@@ -350,14 +354,16 @@ export function UpgradedDrawingStudioGame({
   };
 
   const labels = {
-    pencil: language === 'hi' ? 'पेंसिल' : language === 'as' ? 'পেঞ্চিল' : 'Pencil',
-    crayon: language === 'hi' ? 'क्रेयॉन' : language === 'as' ? 'ক্ৰেয়ন' : 'Crayon',
-    brush: language === 'hi' ? 'ब्रश' : language === 'as' ? 'ব্ৰাছ' : 'Brush',
-    eraser: language === 'hi' ? 'रबर' : language === 'as' ? 'ৰবৰ' : 'Eraser',
-    saveGallery: language === 'hi' ? 'गैलरी में सहेजें' : language === 'as' ? 'গেলেৰীত সঞ্চয়' : 'Save to Gallery',
-    download: language === 'hi' ? 'PNG डाउनलोड' : language === 'as' ? 'PNG ডাউনলোড' : 'Download PNG',
-    clear: language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচি পেলাওক' : 'Clear',
-    myGallery: language === 'hi' ? 'मेरी सहेजी हुई चित्रकला' : language === 'as' ? 'মোৰ সঞ্চিত চিত্ৰসমূহ' : 'My Local Drawing Gallery',
+    pencil: language === 'hi' ? 'पेंसिल' : language === 'as' ? 'পেঞ্চিল' : language === 'bn' ? 'পেন্সিল' : 'Pencil',
+    crayon: language === 'hi' ? 'क्रेयॉन' : language === 'as' ? 'ক্ৰেয়ন' : language === 'bn' ? 'ক্রেয়ন' : 'Crayon',
+    brush: language === 'hi' ? 'ब्रश' : language === 'as' ? 'ব্ৰাছ' : language === 'bn' ? 'ব্রাশ' : 'Brush',
+    eraser: language === 'hi' ? 'रबर' : language === 'as' ? 'ৰবৰ' : language === 'bn' ? 'রবার' : 'Eraser',
+    saveGallery: language === 'hi' ? 'गैलरी में सहेजें' : language === 'as' ? 'গেলেৰীত সঞ্চয়' : language === 'bn' ? 'গ্যালারিতে সংরক্ষণ' : 'Save to Gallery',
+    download: language === 'hi' ? 'PNG डाउनलोड' : language === 'as' ? 'PNG ডাউনলোড' : language === 'bn' ? 'PNG ডাউনলোড' : 'Download PNG',
+    clear: language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচি পেলাওক' : language === 'bn' ? 'পরিষ্কার করো' : 'Clear',
+    myGallery: language === 'hi' ? 'मेरी सहेजी हुई चित्रकला' : language === 'as' ? 'মোৰ সঞ্চিত চিত্ৰসমূহ' : language === 'bn' ? 'আমার সংরক্ষিত ছবির গ্যালারি' : 'My Local Drawing Gallery',
+    undo: language === 'hi' ? 'पूर्ववत' : language === 'as' ? 'আগৰ অৱস্থা' : language === 'bn' ? 'পিছনে যাও' : 'Undo',
+    redo: language === 'hi' ? 'पुनः करें' : language === 'as' ? 'পুনৰ কৰক' : language === 'bn' ? 'আবার করো' : 'Redo',
   };
 
   return (
@@ -382,7 +388,7 @@ export function UpgradedDrawingStudioGame({
             className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-amber-50 disabled:opacity-40"
           >
             <Undo2 className="w-4 h-4" />
-            <span className="hidden sm:inline">Undo</span>
+            <span className="hidden sm:inline">{labels.undo}</span>
           </button>
           <button
             type="button"
@@ -392,7 +398,7 @@ export function UpgradedDrawingStudioGame({
             className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-amber-50 disabled:opacity-40"
           >
             <Redo2 className="w-4 h-4" />
-            <span className="hidden sm:inline">Redo</span>
+            <span className="hidden sm:inline">{labels.redo}</span>
           </button>
           <button
             type="button"
@@ -709,7 +715,7 @@ export function ColouringBookGame({
             className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-amber-50 disabled:opacity-40"
           >
             <Undo2 className="w-4 h-4" />
-            <span>Undo</span>
+            <span>{language === 'hi' ? 'पूर्ववत' : language === 'as' ? 'আগৰ অৱস্থা' : language === 'bn' ? 'পিছনে যাও' : 'Undo'}</span>
           </button>
           <button
             type="button"
@@ -717,7 +723,7 @@ export function ColouringBookGame({
             className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-amber-50"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Reset</span>
+            <span>{language === 'hi' ? 'रीसेट' : language === 'as' ? 'পুনৰ আৰম্ভ' : language === 'bn' ? 'রিসেট' : 'Reset'}</span>
           </button>
           <button
             type="button"
@@ -1233,7 +1239,10 @@ export function TracingStudioGame({
               { id: 'as', label: 'অসমীয়া স্বৰবৰ্ণ' },
               { id: 'bn', label: 'বাংলা স্বরবর্ণ' },
               { id: 'numbers', label: '1–20' },
-              { id: 'shapes', label: 'Shapes' },
+              {
+                id: 'shapes',
+                label: language === 'hi' ? 'आकार' : language === 'as' ? 'আকৃতি' : language === 'bn' ? 'আকার' : 'Shapes',
+              },
             ] as const
           ).map((tab) => (
             <button
@@ -1284,7 +1293,7 @@ export function TracingStudioGame({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold"
             >
               <Volume2 className="w-4 h-4" />
-              <span>Listen</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Listen'}</span>
             </button>
           </div>
           <div className="flex items-center gap-2">
@@ -1306,7 +1315,7 @@ export function TracingStudioGame({
               className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Clear</span>
+              <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : language === 'bn' ? 'মুছে ফেলো' : 'Clear'}</span>
             </button>
           </div>
         </div>
@@ -1348,14 +1357,14 @@ export function TracingStudioGame({
             onClick={() => setItemIndex((prev) => (prev - 1 + items.length) % items.length)}
             className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-slate-800"
           >
-            ← Prev
+            {language === 'hi' ? '← पिछला' : language === 'as' ? '← আগৰ' : language === 'bn' ? '← আগের' : '← Prev'}
           </button>
           <button
             type="button"
             onClick={() => setItemIndex((prev) => (prev + 1) % items.length)}
             className="px-5 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-sm font-bold"
           >
-            Next →
+            {language === 'hi' ? 'अगला →' : language === 'as' ? 'পৰৱৰ্তী →' : language === 'bn' ? 'পরের →' : 'Next →'}
           </button>
         </div>
       </div>

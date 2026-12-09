@@ -91,6 +91,8 @@ export function MultiLevelWorksheetBody({
               ? 'पहाड़ा अभ्यास (खाली स्थान भरें)'
               : language === 'as'
               ? 'নেওতা অনুশীলন (খালী ঠাই পূৰণ কৰক)'
+              : language === 'bn'
+              ? 'নামতা অনুশীলন (শূন্যস্থান পূরণ করো)'
               : 'Quick Multiplication Tables (Fill the blanks)'}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-base font-bold text-slate-800">
@@ -107,10 +109,10 @@ export function MultiLevelWorksheetBody({
 
   if (id === 'fractions-money-sheet') {
     const fractions = [
-      { label: '1/2', parts: 2, prompt: { en: 'Shade 1 of 2 parts', hi: '2 में से 1 भाग रंगें', as: '২ ভাগৰ ১ ভাগ ৰং দিয়ক' } },
-      { label: '1/4', parts: 4, prompt: { en: 'Shade 1 of 4 parts', hi: '4 में से 1 भाग रंगें', as: '৪ ভাগৰ ১ ভাগ ৰং দিয়ক' } },
-      { label: '3/4', parts: 4, prompt: { en: 'Shade 3 of 4 parts', hi: '4 में से 3 भाग रंगें', as: '৪ ভাগৰ ৩ ভাগ ৰং দিয়ক' } },
-      { label: '2/3', parts: 3, prompt: { en: 'Shade 2 of 3 parts', hi: '3 में से 2 भाग रंगें', as: '৩ ভাগৰ ২ ভাগ ৰং দিয়ক' } },
+      { label: '1/2', parts: 2, prompt: { en: 'Shade 1 of 2 parts', hi: '2 में से 1 भाग रंगें', as: '২ ভাগৰ ১ ভাগ ৰং দিয়ক', bn: '২ ভাগের ১ ভাগ রঙ করো' } },
+      { label: '1/4', parts: 4, prompt: { en: 'Shade 1 of 4 parts', hi: '4 में से 1 भाग रंगें', as: '৪ ভাগৰ ১ ভাগ ৰং দিয়ক', bn: '৪ ভাগের ১ ভাগ রঙ করো' } },
+      { label: '3/4', parts: 4, prompt: { en: 'Shade 3 of 4 parts', hi: '4 में से 3 भाग रंगें', as: '৪ ভাগৰ ৩ ভাগ ৰং দিয়ক', bn: '৪ ভাগের ৩ ভাগ রঙ করো' } },
+      { label: '2/3', parts: 3, prompt: { en: 'Shade 2 of 3 parts', hi: '3 में से 2 भाग रंगें', as: '৩ ভাগৰ ২ ভাগ ৰং দিয়ক', bn: '৩ ভাগের ২ ভাগ রঙ করো' } },
     ];
 
     const coinSums =
@@ -128,6 +130,8 @@ export function MultiLevelWorksheetBody({
               ? 'भाग 1: भिन्न के अनुसार खाने में रंग भरें'
               : language === 'as'
               ? 'অংশ ১: ভগ্নাংশ অনুসৰি খণ্ডবোৰত ৰং দিয়ক'
+              : language === 'bn'
+              ? 'অংশ ১: ভগ্নাংশ অনুযায়ী ঘরে রঙ ভরো'
               : 'Part 1: Shade the Fraction Bars'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -156,6 +160,8 @@ export function MultiLevelWorksheetBody({
               ? 'भाग 2: रुपये और सिक्के गिनें (₹)'
               : language === 'as'
               ? 'অংশ ২: টকা আৰু মুদ্ৰা গণনা কৰক (₹)'
+              : language === 'bn'
+              ? 'অংশ ২: টাকা ও পয়সা গোনো (₹)'
               : 'Part 2: Count Indian Rupees (₹)'}
           </p>
           <div className="space-y-3">
@@ -179,6 +185,8 @@ export function MultiLevelWorksheetBody({
         ? 'मीरा सुबह बगीचे में गई। उसने एक चमकदार पीली तितली को लाल फूल पर बैठे देखा। वह धीरे-धीरे पास गई और मुस्कुराकर उसे देखती रही।'
         : language === 'as'
         ? 'মীৰা পুৱা বাগিচালৈ গ’ল। তাই এটা উজ্জ্বল হালধীয়া পখিলা ৰঙা ফুলত বহি থকা দেখিলে। তাই লাহে লাহে ওচৰ চাপি হাঁহি হাঁহি পখিলাটোলৈ চাই থাকিল।'
+        : language === 'bn'
+        ? 'মীরা সকালে বাগানে গেল। সে একটি উজ্জ্বল হলুদ প্রজাপতিকে লাল জবা ফুলের ওপর বসে থাকতে দেখল। মীরা মিষ্টি হেসে খাতায় প্রজাপতিটির সুন্দর ছবি আঁকল।'
         : 'Mira walked into the sunny garden in the morning. She saw a bright yellow butterfly resting on a red hibiscus flower. Mira smiled softly and drew a neat picture of it in her notebook.';
 
     const questions =
@@ -194,6 +202,12 @@ export function MultiLevelWorksheetBody({
             '২. পখিলাটো কি ৰঙৰ ফুলত বহি আছিল? ___________________',
             '৩. পাঠৰ পৰা ২টা বিশেষ্য আৰু ২টা ক্ৰিয়া লিখা: ____________',
           ]
+        : language === 'bn'
+        ? [
+            '১. মীরা সকালে কোথায় গিয়েছিল? ___________________________',
+            '২. প্রজাপতিটির রঙ কী ছিল? _______________________________',
+            '৩. গল্প থেকে ২টি বিশেষ্য (Noun) ও ২টি ক্রিয়া (Verb) লেখো: ______',
+          ]
         : [
             '1. Where did Mira walk in the morning? ___________________________',
             '2. What colour was the butterfly? ________________________________',
@@ -206,7 +220,7 @@ export function MultiLevelWorksheetBody({
       <div className="space-y-6">
         <div className="rounded-xl border-2 border-slate-300 bg-amber-50/40 p-4">
           <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
-            {language === 'hi' ? 'कहानी पढ़ें' : language === 'as' ? 'গল্পটো পঢ়ক' : 'Short Story Passage'}
+            {language === 'hi' ? 'कहानी पढ़ें' : language === 'as' ? 'গল্পটো পঢ়ক' : language === 'bn' ? 'ছোট্ট গল্প পড়ো' : 'Short Story Passage'}
           </p>
           <p className="text-base leading-relaxed text-slate-900 font-medium">{passage}</p>
         </div>
@@ -225,6 +239,8 @@ export function MultiLevelWorksheetBody({
               ? 'व्याकरण छाँटें: संज्ञा (Noun) · क्रिया (Verb) · विशेषण (Adjective)'
               : language === 'as'
               ? 'ব্যাকৰণ বাছনি: বিশেষ্য (Noun) · ক্ৰিয়া (Verb) · বিশেষণ (Adjective)'
+              : language === 'bn'
+              ? 'ব্যাকরণ বাছাই: বিশেষ্য (Noun) · ক্রিয়া (Verb) · বিশেষণ (Adjective)'
               : 'Grammar Sort: Place each word into the right box'}
           </p>
           <div className="flex flex-wrap gap-2 mb-4">
@@ -323,6 +339,8 @@ export function MultiLevelWorksheetBody({
               ? 'भाग 1: तीर कोडिंग ग्रिड (🦉 से 🏡 तक पहुँचें, 🪨 चट्टानों से बचें)'
               : language === 'as'
               ? 'অংশ ১: কাঁড় কোডিং গ্ৰিড (🦉-ৰ পৰা 🏡-লৈ বাট লিখক, 🪨 শিল এৰি চলক)'
+              : language === 'bn'
+              ? 'অংশ ১: তীর চিহ্ন কোডিং গ্রিড (🦉 থেকে 🏡-এ যাও, 🪨 পাথর এড়িয়ে চলো)'
               : 'Part 1: Arrow Coding Grid (Guide 🦉 to 🏡, avoid 🪨 rocks)'}
           </p>
           <p className="text-xs text-slate-600 mb-4">
@@ -356,6 +374,8 @@ export function MultiLevelWorksheetBody({
               ? 'भाग 2: तर्क पहेलियाँ'
               : language === 'as'
               ? 'অংশ ২: যুক্তি সাঁথৰ'
+              : language === 'bn'
+              ? 'অংশ ২: যুক্তির ধাঁধা'
               : 'Part 2: Mini Logic Riddles'}
           </p>
           <p className="text-sm text-slate-800">
@@ -381,6 +401,8 @@ export function MultiLevelWorksheetBody({
             ? 'भाग 1: जल चक्र (Water Cycle) के 4 चरण लिखें'
             : language === 'as'
             ? 'অংশ ১: জলচক্ৰৰ (Water Cycle) ৪টা স্তৰ পূৰণ কৰক'
+            : language === 'bn'
+            ? 'অংশ ১: জলচক্রের (Water Cycle) ৪টি ধাপ লেখো'
             : 'Part 1: Label the 4 Stages of the Water Cycle'}
         </p>
         <p className="text-xs font-semibold text-slate-600 mb-4">
@@ -408,6 +430,8 @@ export function MultiLevelWorksheetBody({
             ? 'भाग 2: खाद्य श्रृंखला (Food Chain) पूरा करें'
             : language === 'as'
             ? 'অংশ ২: খাদ্য-শৃংখল (Food Chain) সম্পূৰ্ণ কৰক'
+            : language === 'bn'
+            ? 'অংশ ২: খাদ্যশৃঙ্খল (Food Chain) সম্পূর্ণ করো'
             : 'Part 2: Complete the Nature Food Chains'}
         </p>
         <p className="text-sm font-semibold text-slate-800">

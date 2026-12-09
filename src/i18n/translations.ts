@@ -476,7 +476,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'Use a crayon to draw a neat line from each shape on the left to its name on the right.',
       },
       'vocabulary-practice': {
-        title: 'Multilingual Word Practice',
+        title: 'Four-Language Word Practice',
         description: 'Match everyday objects with words in English, Hindi, Assamese, and Bengali.',
         ageRange: 'Ages 5–8',
         subject: 'Language',
@@ -995,7 +995,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'बाईं ओर की आकृति से दाईं ओर के सही नाम तक रेखा खींचें।',
       },
       'vocabulary-practice': {
-        title: 'बहुभाषी शब्द अभ्यास',
+        title: 'चार-भाषी शब्द अभ्यास',
         description: 'अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में रोज़मर्रा के शब्दों का अभ्यास।',
         ageRange: 'आयु 5–8',
         subject: 'भाषा',
@@ -1504,7 +1504,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'বাঁওফালৰ আকৃতিৰ পৰা সোঁফালৰ সঠিক নামলৈ ৰেখা টানক।',
       },
       'vocabulary-practice': {
-        title: 'বহুভাষিক শব্দ অনুশীলন',
+        title: 'চাৰি-ভাষিক শব্দ অনুশীলন',
         description: 'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত দৈনন্দিন শব্দৰ অনুশীলন।',
         ageRange: 'বয়স ৫–৮',
         subject: 'ভাষা',
@@ -2013,7 +2013,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'বাম দিকের প্রতিটি আকৃতি থেকে ডান দিকের সঠিক নাম পর্যন্ত সুন্দর দাগ টানো।',
       },
       'vocabulary-practice': {
-        title: 'বহুভাষিক শব্দ অনুশীলন',
+        title: 'চার-ভাষিক শব্দ অনুশীলন',
         description: 'ইংরেজি, হিন্দি, অসমীয়া ও বাংলায় প্রতিদিনের পরিচিত শব্দ চেনো ও লেখো।',
         ageRange: 'বয়স ৫–৮',
         subject: 'ভাষা',

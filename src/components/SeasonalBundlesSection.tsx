@@ -70,6 +70,8 @@ export function SeasonalBundlePreview({
               ? 'सभी वर्कशीट और बंडल देखें'
               : language === 'as'
               ? 'সকলো পাত আৰু বাণ্ডিল চাওক'
+              : language === 'bn'
+              ? 'সব ওয়ার্কশিট ও বান্ডিল দেখো'
               : 'Back to Worksheets & Bundles'}
           </span>
         </button>
@@ -86,6 +88,8 @@ export function SeasonalBundlePreview({
                 ? 'ऑफ़लाइन पैक डाउनलोड (.html)'
                 : language === 'as'
                 ? 'অফলাইন পেক ডাউনলোড (.html)'
+                : language === 'bn'
+                ? 'অফলাইন প্যাক ডাউনলোড (.html)'
                 : 'Download Offline Pack (.html)'}
             </span>
           </button>
@@ -101,6 +105,8 @@ export function SeasonalBundlePreview({
                 ? 'A4 बंडल प्रिंट करें'
                 : language === 'as'
                 ? 'A4 বাণ্ডিল প্ৰিন্ট কৰক'
+                : language === 'bn'
+                ? 'A4 বান্ডিল প্রিন্ট করো'
                 : 'Print A4 Bundle'}
             </span>
           </button>
@@ -138,10 +144,12 @@ export function SeasonalBundlePreview({
         <div>
           <h2 className="font-display text-lg font-extrabold text-slate-900 mb-3">
             {language === 'hi'
-              ? 'भाग 1: त्रिभाषी शब्द कार्ड (पढ़ें और लिखें)'
+              ? 'भाग 1: चार भाषाओं के शब्द कार्ड (पढ़ें और लिखें)'
               : language === 'as'
-              ? 'অংশ ১: ত্ৰিভাষিক শব্দ কাৰ্ড (পঢ়ক আৰু লিখক)'
-              : 'Part 1: Trilingual Picture Word Cards (Read & Copy)'}
+              ? 'অংশ ১: চাৰি ভাষাৰ শব্দ কাৰ্ড (পঢ়ক আৰু লিখক)'
+              : language === 'bn'
+              ? 'অংশ ১: চার ভাষার ছবির শব্দ কার্ড (পড়ো ও লেখো)'
+              : 'Part 1: Picture Word Cards (Read & Copy)'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {bundle.words.map((card) => (
@@ -157,6 +165,7 @@ export function SeasonalBundlePreview({
                     <p className="font-extrabold text-slate-900">{card.en}</p>
                     <p className="font-semibold text-slate-700">{card.hi}</p>
                     <p className="font-semibold text-slate-700">{card.as}</p>
+                    {card.bn && <p className="font-semibold text-slate-700">{card.bn}</p>}
                   </div>
                 </div>
                 <div className="border-b border-dashed border-slate-400 h-5 bg-white/60 rounded-sm" />
@@ -172,6 +181,8 @@ export function SeasonalBundlePreview({
               ? 'भाग 2: पेपर गतिविधियाँ और पहेलियाँ'
               : language === 'as'
               ? 'অংশ ২: কাগজৰ কাৰ্যকলাপ আৰু সাঁথৰ'
+              : language === 'bn'
+              ? 'অংশ ২: প্রিন্ট করার কাগজের অ্যাক্টিভিটি'
               : 'Part 2: Printable Paper Challenges'}
           </h2>
           <div className="space-y-4">
@@ -273,6 +284,8 @@ export function SeasonalBundlesSection({
                 ? 'निःशुल्क डाउनलोड और प्रिंट बंडल'
                 : language === 'as'
                 ? 'বিনামূলীয়া ডাউনলোড আৰু প্ৰিন্ট বাণ্ডিল'
+                : language === 'bn'
+                ? 'বিনামূল্যে ডাউনলোড ও প্রিন্ট প্যাক'
                 : 'Free Downloadable & Printable Packs'}
             </span>
           </p>
@@ -281,14 +294,18 @@ export function SeasonalBundlesSection({
               ? 'मौसमी थीम गतिविधि बंडल'
               : language === 'as'
               ? 'ঋতুভিত্তিক থিম কাৰ্যকলাপ বাণ্ডিল'
+              : language === 'bn'
+              ? 'ঋতুভিত্তিক থিম অ্যাক্টিভিটি বান্ডিল'
               : 'Themed Seasonal Activity Bundles'}
           </h2>
           <p className="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
             {language === 'hi'
-              ? 'त्योहारों और छुट्टियों के लिए 4 तैयार ऑफ़लाइन पैक — त्रिभाषी शब्द कार्ड, पेपर पहेलियाँ और पारिवारिक क्राफ्ट सहित।'
+              ? 'त्योहारों और छुट्टियों के लिए 4 तैयार ऑफ़लाइन पैक — शब्द कार्ड, पेपर पहेलियाँ और पारिवारिक क्राफ्ट सहित।'
               : language === 'as'
-              ? 'উৎসৱ আৰু বন্ধৰ বাবে ৪টা সাজু অফলাইন পেক — ত্ৰিভাষিক শব্দ কাৰ্ড, কাগজৰ সাঁথৰ আৰু ঘৰুৱা ক্ৰাফ্ট সহ।'
-              : 'Four ready-to-print holiday and seasonal packs with trilingual word cards, paper challenges, offline crafts, and instant .html downloads.'}
+              ? 'উৎসৱ আৰু বন্ধৰ বাবে ৪টা সাজু অফলাইন পেক — শব্দ কাৰ্ড, কাগজৰ সাঁথৰ আৰু ঘৰুৱা ক্ৰাফ্ট সহ।'
+              : language === 'bn'
+              ? 'উৎসব ও ছুটির জন্য ৪টি প্রস্তুত অফলাইন প্যাক — শব্দ কার্ড, কাগজের ধাঁধা, পারিবারিক ক্রাফট এবং তাৎক্ষণিক .html ডাউনলোডসহ।'
+              : 'Four ready-to-print holiday and seasonal packs with word cards, paper challenges, offline crafts, and instant .html downloads.'}
           </p>
         </div>
       </div>
@@ -321,13 +338,17 @@ export function SeasonalBundlesSection({
 
               <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold text-slate-700">
                 <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200">
-                  {bundle.words.length} Word Cards (EN·HI·AS)
+                  {language === 'bn'
+                    ? `${bundle.words.length}টি শব্দ কার্ড (EN·HI·AS·BN)`
+                    : `${bundle.words.length} Word Cards (EN·HI·AS·BN)`}
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200">
-                  {bundle.miniChallenges.length} Paper Challenges
+                  {language === 'bn'
+                    ? `${bundle.miniChallenges.length}টি কাগজের চ্যালেঞ্জ`
+                    : `${bundle.miniChallenges.length} Paper Challenges`}
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200">
-                  1 Family Craft
+                  {language === 'bn' ? '১টি পারিবারিক ক্রাফট' : '1 Family Craft'}
                 </span>
               </div>
             </div>
@@ -344,6 +365,8 @@ export function SeasonalBundlesSection({
                     ? 'खोलें और प्रिंट करें'
                     : language === 'as'
                     ? 'খোলক আৰু প্ৰিন্ট কৰক'
+                    : language === 'bn'
+                    ? 'খোলো ও প্রিন্ট করো'
                     : 'Open & Print Pack'}
                 </span>
               </button>

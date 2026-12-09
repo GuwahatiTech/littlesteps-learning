@@ -254,29 +254,43 @@ function PrintableWorksheetBody({
       { emoji: '⭐', en: 'Star', hi: 'तारा', as: 'তৰা', bn: 'তারা' },
     ];
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {vocab.map((v) => (
-          <div
-            key={v.en}
-            className="border border-slate-300 rounded-xl p-4 bg-white space-y-3"
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-4xl" aria-hidden="true">
-                {v.emoji}
-              </span>
-              <div>
-                <p className="font-display text-xl font-extrabold text-slate-900">{v[language]}</p>
-                <p className="text-xs text-slate-500">
-                  {v.en} · {v.hi} · {v.as} · {v.bn}
-                </p>
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-950">
+          <span>
+            {language === 'hi'
+              ? 'चार भाषाएँ शामिल हैं:'
+              : language === 'as'
+              ? 'চাৰিটা ভাষা অন্তৰ্ভুক্ত:'
+              : language === 'bn'
+              ? 'চারটি ভাষা অন্তর্ভুক্ত:'
+              : 'All 4 Languages Included:'}
+          </span>
+          <span>EN: English · HI: हिन्दी · AS: অসমীয়া · BN: বাংলা</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {vocab.map((v) => (
+            <div
+              key={v.en}
+              className="border border-slate-300 rounded-xl p-4 bg-white space-y-3"
+            >
+              <div className="flex items-start gap-3">
+                <span className="text-4xl shrink-0" aria-hidden="true">
+                  {v.emoji}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-xl font-extrabold text-slate-900">{v[language]}</p>
+                  <p className="mt-1 text-xs font-semibold text-slate-600 leading-relaxed">
+                    EN: {v.en} · HI: {v.hi} · AS: {v.as} · BN: {v.bn}
+                  </p>
+                </div>
+              </div>
+              <div className="pt-2 space-y-3">
+                <div className="border-b-2 border-dashed border-slate-300 h-6" />
+                <div className="border-b-2 border-dashed border-slate-300 h-6" />
               </div>
             </div>
-            <div className="pt-2 space-y-3">
-              <div className="border-b-2 border-dashed border-slate-300 h-6" />
-              <div className="border-b-2 border-dashed border-slate-300 h-6" />
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     );
   }
@@ -367,6 +381,8 @@ export function WorksheetsLibrary({
                   ? 'ऑफ़लाइन डाउनलोड (.html)'
                   : language === 'as'
                   ? 'অফলাইন ডাউনলোড (.html)'
+                  : language === 'bn'
+                  ? 'অফলাইন ডাউনলোড (.html)'
                   : 'Download (.html)'}
               </span>
             </button>
@@ -386,7 +402,13 @@ export function WorksheetsLibrary({
         <div className="no-print mb-5 rounded-2xl bg-[#FFF9EC] border border-amber-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Worksheet level switcher">
             <span className="text-xs font-extrabold text-amber-900 mr-1">
-              {language === 'hi' ? 'प्रिंट स्तर:' : language === 'as' ? 'প্ৰিন্ট স্তৰ:' : 'Print Level:'}
+              {language === 'hi'
+                ? 'प्रिंट स्तर:'
+                : language === 'as'
+                ? 'প্ৰিন্ট স্তৰ:'
+                : language === 'bn'
+                ? 'প্রিন্ট স্তর:'
+                : 'Print Level:'}
             </span>
             {(['starter', 'builder', 'challenge'] as WorksheetLevel[]).map((lvl) => (
               <button

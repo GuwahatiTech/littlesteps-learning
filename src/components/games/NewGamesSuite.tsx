@@ -122,7 +122,7 @@ function SortingBucketGame({
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 text-xs font-bold text-slate-700"
             >
               <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Hear Word'}</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Hear Word'}</span>
             </button>
             {feedback === 'try' && (
               <p className="mt-3 text-sm font-bold text-amber-800">
@@ -130,12 +130,20 @@ function SortingBucketGame({
                   ? 'अच्छा प्रयास! दूसरी टोकरी आज़माएँ 💛'
                   : language === 'as'
                   ? 'ভাল চেষ্টা! আনটো পাচিত চেষ্টা কৰক 💛'
+                  : language === 'bn'
+                  ? 'ভালো চেষ্টা! অন্য ঝুড়িটি চেষ্টা করো 💛'
                   : 'Nice try! Let’s test another basket 💛'}
               </p>
             )}
             {feedback === 'correct' && (
               <p className="mt-3 text-sm font-bold text-emerald-700">
-                {language === 'hi' ? 'शाबाश! सही टोकरी! ⭐' : language === 'as' ? 'বঢ়িয়া! শুদ্ধ পাচি! ⭐' : 'Awesome! Right basket! ⭐'}
+                {language === 'hi'
+                  ? 'शाबाश! सही टोकरी! ⭐'
+                  : language === 'as'
+                  ? 'বঢ়িয়া! শুদ্ধ পাচি! ⭐'
+                  : language === 'bn'
+                  ? 'দারুণ! সঠিক ঝুড়ি! ⭐'
+                  : 'Awesome! Right basket! ⭐'}
               </p>
             )}
           </div>
@@ -165,7 +173,13 @@ function SortingBucketGame({
                   <div className="mt-3 min-h-[36px] rounded-2xl bg-white/80 px-3 py-1.5 flex flex-wrap items-center justify-center gap-1.5 text-xl">
                     {collected.length === 0 ? (
                       <span className="text-xs font-semibold text-slate-400">
-                        {language === 'hi' ? 'यहाँ टैप करें' : language === 'as' ? 'ইয়াত টেপ কৰক' : 'Tap to drop here'}
+                        {language === 'hi'
+                          ? 'यहाँ टैप करें'
+                          : language === 'as'
+                          ? 'ইয়াত টেপ কৰক'
+                          : language === 'bn'
+                          ? 'এখানে ট্যাপ করো'
+                          : 'Tap to drop here'}
                       </span>
                     ) : (
                       collected.map((e, i) => <span key={i}>{e}</span>)
@@ -282,7 +296,15 @@ function WordScrambleGame({
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 text-xs font-bold text-slate-700"
             >
               <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Hear English Word</span>
+              <span>
+                {language === 'hi'
+                  ? 'अंग्रेज़ी शब्द सुनें'
+                  : language === 'as'
+                  ? 'ইংৰাজী শব্দ শুনক'
+                  : language === 'bn'
+                  ? 'ইংরেজি শব্দ শোনো'
+                  : 'Hear English Word'}
+              </span>
             </button>
           </div>
 
@@ -340,11 +362,25 @@ function WordScrambleGame({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'পুনৰ চেষ্টা' : 'Clear Letters'}</span>
+              <span>
+                {language === 'hi'
+                  ? 'साफ़ करें'
+                  : language === 'as'
+                  ? 'পুনৰ চেষ্টা'
+                  : language === 'bn'
+                  ? 'আবার সাজাও'
+                  : 'Clear Letters'}
+              </span>
             </button>
             {status === 'wrong' && (
               <span className="text-sm font-bold text-amber-800">
-                Try tapping the letters in a different order!
+                {language === 'hi'
+                  ? 'अक्षरों को दूसरे क्रम में टैप करके देखें!'
+                  : language === 'as'
+                  ? 'আখৰবোৰ বেলেগ ক্ৰমত টেপ কৰি চাওক!'
+                  : language === 'bn'
+                  ? 'অক্ষরগুলো অন্য ক্রমে ট্যাপ করে দেখো!'
+                  : 'Try tapping the letters in a different order!'}
               </span>
             )}
           </div>
@@ -413,7 +449,15 @@ function NumberBondsGame({
       }
     } else {
       playGentleTone(260, 120);
-      setMessage(`${first.value} + ${second.value} = ${first.value + second.value} — try making ${target}!`);
+      setMessage(
+        language === 'hi'
+          ? `${first.value} + ${second.value} = ${first.value + second.value} — ${target} बनाने की कोशिश करें!`
+          : language === 'as'
+          ? `${first.value} + ${second.value} = ${first.value + second.value} — ${target} বনাবলৈ চেষ্টা কৰক!`
+          : language === 'bn'
+          ? `${first.value} + ${second.value} = ${first.value + second.value} — ${target} বানানোর চেষ্টা করো!`
+          : `${first.value} + ${second.value} = ${first.value + second.value} — try making ${target}!`
+      );
       setSelectedId(null);
     }
   };
@@ -435,7 +479,15 @@ function NumberBondsGame({
       <div className="max-w-2xl mx-auto space-y-5">
         <div className="rounded-2xl bg-[#FFF9EC] border border-amber-200 px-4 py-3 text-center">
           <p className="font-display text-lg font-extrabold text-amber-950">
-            🎯 Target Sum: {target} {message ? `· ${message}` : ''}
+            🎯{' '}
+            {language === 'hi'
+              ? 'लक्ष्य जोड़:'
+              : language === 'as'
+              ? 'লক্ষ্য যোগফল:'
+              : language === 'bn'
+              ? 'লক্ষ্য যোগফল:'
+              : 'Target Sum:'}{' '}
+            {target} {message ? `· ${message}` : ''}
           </p>
         </div>
 
@@ -540,7 +592,13 @@ function PairMatchBoardGame({
       <div className="max-w-3xl mx-auto space-y-4">
         {oops && (
           <p className="text-center text-sm font-bold text-amber-800">
-            Not a match yet — try another card on the right! 💛
+            {language === 'hi'
+              ? 'अभी जोड़ी नहीं बनी — दाईं ओर का दूसरा कार्ड आज़माएँ! 💛'
+              : language === 'as'
+              ? 'এতিয়াও যোৰা মিলা নাই — সোঁফালৰ আন এখন কাৰ্ড চাওক! 💛'
+              : language === 'bn'
+              ? 'এখনো জোড়া মেলেনি — ডান পাশের অন্য কার্ডটি চেষ্টা করো! 💛'
+              : 'Not a match yet — try another card on the right! 💛'}
           </p>
         )}
         <div className="grid grid-cols-2 gap-4 sm:gap-6">
@@ -662,8 +720,27 @@ function NumberLineHopperGame({ language, bestScore, onBack, onFinish }: Omit<Ne
             </p>
           </div>
           <p className="text-sm font-semibold text-slate-600">
-            Start on stone <strong>{round.start}</strong> and hop <strong>{round.hops}</strong> stones{' '}
-            {round.op === '+' ? 'forward →' : 'backward ←'}!
+            {language === 'hi' ? (
+              <>
+                पत्थर <strong>{round.start}</strong> से शुरू करें और <strong>{round.hops}</strong> कदम{' '}
+                {round.op === '+' ? 'आगे →' : 'पीछे ←'} कूदें!
+              </>
+            ) : language === 'as' ? (
+              <>
+                শিল <strong>{round.start}</strong> ৰ পৰা আৰম্ভ কৰি <strong>{round.hops}</strong> খোজ{' '}
+                {round.op === '+' ? 'আগলৈ →' : 'পিছলৈ ←'} জঁপিয়াওক!
+              </>
+            ) : language === 'bn' ? (
+              <>
+                পাথর <strong>{round.start}</strong> থেকে শুরু করে <strong>{round.hops}</strong> ধাপ{' '}
+                {round.op === '+' ? 'সামনে →' : 'পিছনে ←'} লাফ দাও!
+              </>
+            ) : (
+              <>
+                Start on stone <strong>{round.start}</strong> and hop <strong>{round.hops}</strong> stones{' '}
+                {round.op === '+' ? 'forward →' : 'backward ←'}!
+              </>
+            )}
           </p>
 
           <div className="grid grid-cols-7 sm:grid-cols-11 gap-2 max-w-4xl mx-auto">
@@ -761,11 +838,27 @@ function PlaceValueBlocksGame({ language, bestScore, onBack, onFinish }: Omit<Ne
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#E0F2FE] border-2 border-sky-200 p-5">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">Target Number</p>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">
+              {language === 'hi'
+                ? 'लक्ष्य संख्या'
+                : language === 'as'
+                ? 'লক্ষ্য সংখ্যা'
+                : language === 'bn'
+                ? 'লক্ষ্য সংখ্যা'
+                : 'Target Number'}
+            </p>
             <p className="font-display text-4xl font-extrabold text-slate-900 tabular-nums">{target}</p>
           </div>
           <div className="text-right">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600">Your Blocks</p>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+              {language === 'hi'
+                ? 'आपके ब्लॉक'
+                : language === 'as'
+                ? 'আপোনাৰ ব্লক'
+                : language === 'bn'
+                ? 'তোমার ব্লক'
+                : 'Your Blocks'}
+            </p>
             <p className="font-display text-3xl font-extrabold text-sky-900 tabular-nums">
               {tens}0 + {ones} = {currentTotal}
             </p>
@@ -776,7 +869,15 @@ function PlaceValueBlocksGame({ language, bestScore, onBack, onFinish }: Omit<Ne
           {/* Tens Column */}
           <div className="rounded-3xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between mb-3">
-              <span className="font-display font-extrabold text-slate-900">Tens Rods (10s): {tens}</span>
+              <span className="font-display font-extrabold text-slate-900">
+                {language === 'hi'
+                  ? `दहाई छड़ें (10): ${tens}`
+                  : language === 'as'
+                  ? `দহক দণ্ড (10): ${tens}`
+                  : language === 'bn'
+                  ? `দশকের দণ্ড (10): ${tens}`
+                  : `Tens Rods (10s): ${tens}`}
+              </span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -813,7 +914,15 @@ function PlaceValueBlocksGame({ language, bestScore, onBack, onFinish }: Omit<Ne
           {/* Ones Column */}
           <div className="rounded-3xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between mb-3">
-              <span className="font-display font-extrabold text-slate-900">Ones Cubes (1s): {ones}</span>
+              <span className="font-display font-extrabold text-slate-900">
+                {language === 'hi'
+                  ? `इकाई घन (1): ${ones}`
+                  : language === 'as'
+                  ? `একক ঘনক (1): ${ones}`
+                  : language === 'bn'
+                  ? `এককের ঘনক (1): ${ones}`
+                  : `Ones Cubes (1s): ${ones}`}
+              </span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -854,15 +963,35 @@ function PlaceValueBlocksGame({ language, bestScore, onBack, onFinish }: Omit<Ne
             onClick={handleCheck}
             className="px-8 py-3.5 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-extrabold text-base shadow-sm"
           >
-            Check My Blocks ✓
+            {language === 'hi'
+              ? 'मेरे ब्लॉक जाँचें ✓'
+              : language === 'as'
+              ? 'মোৰ ব্লক পৰীক্ষা কৰক ✓'
+              : language === 'bn'
+              ? 'আমার ব্লক যাচাই করো ✓'
+              : 'Check My Blocks ✓'}
           </button>
           {feedback === 'hint' && (
             <p className="text-sm font-bold text-amber-800">
-              Your blocks show {currentTotal}. Try {Math.floor(target / 10)} Tens and {target % 10} Ones!
+              {language === 'hi'
+                ? `आपके ब्लॉक ${currentTotal} दिखाते हैं। ${Math.floor(target / 10)} दहाई और ${target % 10} इकाई आज़माएँ!`
+                : language === 'as'
+                ? `আপোনাৰ ব্লকে ${currentTotal} দেখুৱাইছে। ${Math.floor(target / 10)} দহক আৰু ${target % 10} একক চেষ্টা কৰক!`
+                : language === 'bn'
+                ? `তোমার ব্লকে ${currentTotal} হয়েছে। ${Math.floor(target / 10)}টি দশক ও ${target % 10}টি একক চেষ্টা করো!`
+                : `Your blocks show ${currentTotal}. Try ${Math.floor(target / 10)} Tens and ${target % 10} Ones!`}
             </p>
           )}
           {feedback === 'ok' && (
-            <p className="text-sm font-bold text-emerald-700">Perfect! {target} built cleanly! ⭐</p>
+            <p className="text-sm font-bold text-emerald-700">
+              {language === 'hi'
+                ? `बिलकुल सही! ${target} शानदार तरीके से बना! ⭐`
+                : language === 'as'
+                ? `অতি সুন্দৰ! ${target} শুদ্ধকৈ বনোৱা হ’ল! ⭐`
+                : language === 'bn'
+                ? `দারুণ! ${target} একদম ঠিকভাবে তৈরি হয়েছে! ⭐`
+                : `Perfect! ${target} built cleanly! ⭐`}
+            </p>
           )}
         </div>
       </div>
@@ -948,7 +1077,19 @@ function BalanceScaleMathGame({ language, bestScore, onBack, onFinish }: Omit<Ne
             <div className="w-0 h-0 border-l-[20px] border-r-[20px] border-b-[28px] border-l-transparent border-r-transparent border-b-amber-500 mx-auto" />
             <p className="mt-3 text-sm font-bold text-slate-600">
               {balanced
-                ? `⚖️ Balanced! ${round.leftKnown} + ${round.answer} = ${round.rightTotal}!`
+                ? language === 'hi'
+                  ? `⚖️ संतुलित! ${round.leftKnown} + ${round.answer} = ${round.rightTotal}!`
+                  : language === 'as'
+                  ? `⚖️ ভাৰসাম্য মিলিল! ${round.leftKnown} + ${round.answer} = ${round.rightTotal}!`
+                  : language === 'bn'
+                  ? `⚖️ সমান হয়েছে! ${round.leftKnown} + ${round.answer} = ${round.rightTotal}!`
+                  : `⚖️ Balanced! ${round.leftKnown} + ${round.answer} = ${round.rightTotal}!`
+                : language === 'hi'
+                ? 'तराजू बराबर करने के लिए छूटा वज़न चुनें!'
+                : language === 'as'
+                ? 'তুলাচনী সমান কৰিবলৈ বাকী থকা ওজন বাছক!'
+                : language === 'bn'
+                ? 'দাঁড়িপাল্লা সমান করতে বাকি সংখ্যাটি বেছে নাও!'
                 : 'Pick the missing weight to level the scale!'}
             </p>
           </div>
@@ -1185,7 +1326,14 @@ function EmojiCodeBreakerGame({ language, bestScore, onBack, onFinish }: Omit<Ne
           {/* Code Sequence to Crack */}
           <div className="rounded-3xl bg-white border-2 border-pink-200 p-6">
             <p className="text-xs font-extrabold uppercase tracking-wider text-pink-800 mb-3">
-              🔐 Crack This Secret Code
+              🔐{' '}
+              {language === 'hi'
+                ? 'इस गुप्त कोड को सुलझाएँ'
+                : language === 'as'
+                ? 'এই গোপন কোডটো ভাঙক'
+                : language === 'bn'
+                ? 'এই গোপন কোডটি ভাঙো'
+                : 'Crack This Secret Code'}
             </p>
             <div className="flex items-center justify-center gap-5 text-5xl">
               {round.sequence.map((e, i) => (
@@ -1289,11 +1437,23 @@ function RhymeCatcherGame({ language, bestScore, onBack, onFinish }: Omit<NewGam
           <div className="rounded-3xl bg-[#FFE4E6] border-2 border-rose-200 p-5">
             <span className="text-4xl block mb-1">{round.emoji}</span>
             <p className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Rhymes with “{round.target}” ({popped.length}/{requiredRhymes})
+              {language === 'hi'
+                ? `“${round.target}” की तुकबंदी (${popped.length}/${requiredRhymes})`
+                : language === 'as'
+                ? `“${round.target}” ৰ ছন্দমিল (${popped.length}/${requiredRhymes})`
+                : language === 'bn'
+                ? `“${round.target}”-এর ছন্দমিল (${popped.length}/${requiredRhymes})`
+                : `Rhymes with “${round.target}” (${popped.length}/${requiredRhymes})`}
             </p>
             {wrongWord && (
               <p className="mt-1.5 text-xs font-bold text-rose-800">
-                “{wrongWord}” sounds different from “{round.target}” — keep popping matching rhymes!
+                {language === 'hi'
+                  ? `“${wrongWord}” की आवाज़ “${round.target}” से अलग है — तुकबंदी वाले गुब्बारे फोड़ते रहें!`
+                  : language === 'as'
+                  ? `“${wrongWord}” ৰ উচ্চাৰণ “${round.target}” তকৈ বেলেগ — ছন্দমিল বেলুন ফুটাই থাকক!`
+                  : language === 'bn'
+                  ? `“${wrongWord}”-এর উচ্চারণ “${round.target}” থেকে আলাদা — মিল থাকা বেলুন ফাটাও!`
+                  : `“${wrongWord}” sounds different from “${round.target}” — keep popping matching rhymes!`}
               </p>
             )}
           </div>
@@ -1343,7 +1503,14 @@ function CalendarQuestGame({ language, bestScore, onBack, onFinish }: Omit<NewGa
   const [completed, setCompleted] = useState(false);
 
   const round = CALENDAR_ROUNDS[step];
-  const weekRibbon = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const weekRibbon =
+    language === 'hi'
+      ? ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि']
+      : language === 'as'
+      ? ['সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি', 'দেও']
+      : language === 'bn'
+      ? ['সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি', 'রবি']
+      : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   const handleRestart = () => {
     setStep(0);

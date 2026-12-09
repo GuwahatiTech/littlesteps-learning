@@ -7,6 +7,9 @@ import {
   getNextPlayableGame,
 } from '../data/activitiesCatalog.ts';
 import { WORKSHEETS_CATALOG } from '../data/worksheetsCatalog.ts';
+import { SEASONAL_BUNDLES } from '../data/seasonalBundles.ts';
+import { WEEKLY_LEARNING_PLANS } from '../data/weeklyPlans.ts';
+import { TRANSLATIONS } from '../i18n/translations.ts';
 import {
   ANIMAL_RESCUE_ROUNDS,
   BATCH3_GAMES_CATALOG,
@@ -234,4 +237,55 @@ test('Final LittleSteps Library totals: 107 playable games, 80 interactive activ
   assert.equal(nextAfterAnimal?.id, 'b3-space-rocket-numbers');
   const nextAfterLastBatch3 = getNextPlayableGame('b3-rainbow-logic-master', allGames);
   assert.equal(nextAfterLastBatch3?.id, allGames[0].id);
+});
+
+test('Four-Language Word Practice worksheet accurately advertises EN · HI · AS · BN across all four languages', () => {
+  const sheet = WORKSHEETS_CATALOG.find((w) => w.id === 'vocabulary-practice');
+  assert.ok(sheet, 'vocabulary-practice worksheet must exist');
+  assert.ok(sheet.title.en.includes('Four-Language Word Practice'));
+  assert.ok(sheet.title.en.includes('EN · HI · AS · BN'));
+  assert.ok(sheet.title.hi.includes('चार-भाषी') && sheet.title.hi.includes('EN · HI · AS · BN'));
+  assert.ok(sheet.title.as.includes('চাৰি-ভাষিক') && sheet.title.as.includes('EN · HI · AS · BN'));
+  assert.ok((sheet.title.bn ?? '').includes('চার-ভাষিক') && (sheet.title.bn ?? '').includes('EN · HI · AS · BN'));
+  assert.ok(sheet.description.en.includes('Bengali'));
+  assert.ok(TRANSLATIONS.en.worksheets['vocabulary-practice'].title.includes('Four-Language Word Practice'));
+  assert.ok(TRANSLATIONS.bn.worksheets['vocabulary-practice'].title.includes('চার-ভাষিক'));
+});
+
+test('Complete Bengali (bn) localization across all 187 games/activities, 32 worksheets, 4 seasonal bundles, and 3 weekly plans', () => {
+  for (const item of ACTIVITIES_CATALOG) {
+    assert.ok((item.title.bn ?? '').trim().length > 0, `Missing bn title for activity ${item.id}`);
+    assert.ok((item.shortDesc.bn ?? '').trim().length > 0, `Missing bn shortDesc for activity ${item.id}`);
+    assert.ok((item.instruction.bn ?? '').trim().length > 0, `Missing bn instruction for activity ${item.id}`);
+    assert.ok((item.categoryLabel.bn ?? '').trim().length > 0, `Missing bn categoryLabel for activity ${item.id}`);
+    assert.ok((item.ageRange.bn ?? '').trim().length > 0, `Missing bn ageRange for activity ${item.id}`);
+  }
+
+  for (const ws of WORKSHEETS_CATALOG) {
+    assert.ok((ws.title.bn ?? '').trim().length > 0, `Missing bn title for worksheet ${ws.id}`);
+    assert.ok((ws.description.bn ?? '').trim().length > 0, `Missing bn description for worksheet ${ws.id}`);
+    assert.ok((ws.subject.bn ?? '').trim().length > 0, `Missing bn subject for worksheet ${ws.id}`);
+    assert.ok((ws.ageRange.bn ?? '').trim().length > 0, `Missing bn ageRange for worksheet ${ws.id}`);
+    assert.ok((ws.sheetInstruction.bn ?? '').trim().length > 0, `Missing bn sheetInstruction for worksheet ${ws.id}`);
+  }
+
+  for (const bundle of SEASONAL_BUNDLES) {
+    assert.ok((bundle.title.bn ?? '').trim().length > 0, `Missing bn title for bundle ${bundle.id}`);
+    assert.ok((bundle.subtitle.bn ?? '').trim().length > 0, `Missing bn subtitle for bundle ${bundle.id}`);
+    assert.ok((bundle.offlineCraft.bn ?? '').trim().length > 0, `Missing bn offlineCraft for bundle ${bundle.id}`);
+    for (const w of bundle.words) {
+      assert.ok((w.bn ?? '').trim().length > 0, `Missing bn word for ${w.en} in bundle ${bundle.id}`);
+    }
+  }
+
+  for (const plan of WEEKLY_LEARNING_PLANS) {
+    assert.ok((plan.title.bn ?? '').trim().length > 0, `Missing bn title for weekly plan ${plan.age}`);
+    assert.ok((plan.goalSummary.bn ?? '').trim().length > 0, `Missing bn goalSummary for weekly plan ${plan.age}`);
+    for (const day of plan.days) {
+      assert.ok((day.theme.bn ?? '').trim().length > 0, `Missing bn theme for ${plan.age}/${day.dayId}`);
+      assert.ok((day.gameLabel.bn ?? '').trim().length > 0, `Missing bn gameLabel for ${plan.age}/${day.dayId}`);
+      assert.ok((day.worksheetLabel.bn ?? '').trim().length > 0, `Missing bn worksheetLabel for ${plan.age}/${day.dayId}`);
+      assert.ok((day.offlineActivity.bn ?? '').trim().length > 0, `Missing bn offlineActivity for ${plan.age}/${day.dayId}`);
+    }
+  }
 });

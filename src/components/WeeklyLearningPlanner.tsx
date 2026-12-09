@@ -91,17 +91,23 @@ export function WeeklyLearningPlanner({
         ? '4–5 वर्ष'
         : language === 'as'
         ? '৪–৫ বছৰ'
+        : language === 'bn'
+        ? '৪–৫ বছর'
         : 'Ages 4–5'
       : age === '6-7'
       ? language === 'hi'
         ? '6–7 वर्ष'
         : language === 'as'
         ? '৬–৭ বছৰ'
+        : language === 'bn'
+        ? '৬–৭ বছর'
         : 'Ages 6–7'
       : language === 'hi'
       ? '8 वर्ष'
       : language === 'as'
       ? '৮ বছৰ'
+      : language === 'bn'
+      ? '৮ বছর'
       : 'Age 8';
 
   return (
@@ -116,6 +122,8 @@ export function WeeklyLearningPlanner({
                 ? '7-दिवसीय साप्ताहिक गृह-अध्ययन योजना'
                 : language === 'as'
                 ? '৭-দিনীয়া ঘৰুৱা শিক্ষণ পৰিকল্পনা'
+                : language === 'bn'
+                ? '৭-দিনের গোছানো ঘরোয়া শেখার পরিকল্পনা'
                 : 'Structured 7-Day Home Learning Plan'}
             </span>
           </p>
@@ -140,6 +148,8 @@ export function WeeklyLearningPlanner({
                 ? 'शेड्यूल डाउनलोड (.html)'
                 : language === 'as'
                 ? 'সূচী ডাউনলোড (.html)'
+                : language === 'bn'
+                ? 'রুটিন ডাউনলোড (.html)'
                 : 'Download Schedule (.html)'}
             </span>
           </button>
@@ -154,6 +164,8 @@ export function WeeklyLearningPlanner({
                 ? 'फ्रिज शेड्यूल प्रिंट'
                 : language === 'as'
                 ? 'সূচী প্ৰিন্ট কৰক'
+                : language === 'bn'
+                ? 'রুটিন প্রিন্ট করো'
                 : 'Print Plan'}
             </span>
           </button>
@@ -192,6 +204,8 @@ export function WeeklyLearningPlanner({
                   ? 'साप्ताहिक प्रगति'
                   : language === 'as'
                   ? 'সাপ্তাহিক অগ্ৰগতি'
+                  : language === 'bn'
+                  ? 'সাপ্তাহিক অগ্রগতি'
                   : 'Weekly Progress'}
               </span>
               <span className="tabular-nums text-emerald-700">{doneCount} / 7</span>
@@ -211,7 +225,7 @@ export function WeeklyLearningPlanner({
               title="Reset week checklist"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{language === 'hi' ? 'रीसेट' : language === 'as' ? 'ৰিছেট' : 'Reset'}</span>
+              <span>{language === 'hi' ? 'रीसेट' : language === 'as' ? 'ৰিছেট' : language === 'bn' ? 'রিসেট' : 'Reset'}</span>
             </button>
           )}
         </div>
@@ -275,11 +289,15 @@ export function WeeklyLearningPlanner({
                           ? 'पूर्ण'
                           : language === 'as'
                           ? 'সম্পূৰ্ণ'
+                          : language === 'bn'
+                          ? 'সম্পন্ন'
                           : 'Done'
                         : language === 'hi'
                         ? 'टिक करें'
                         : language === 'as'
                         ? 'টিক দিয়ক'
+                        : language === 'bn'
+                        ? 'টিক দাও'
                         : 'Mark'}
                     </span>
                   </button>

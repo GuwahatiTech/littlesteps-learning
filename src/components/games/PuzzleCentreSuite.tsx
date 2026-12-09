@@ -257,11 +257,15 @@ export function JigsawPuzzleGame({
                 ? 'चित्र छिपाएँ'
                 : language === 'as'
                 ? 'ছবি লুকুৱাওক'
+                : language === 'bn'
+                ? 'ছবি লুকাও'
                 : 'Hide Preview'
               : language === 'hi'
               ? 'पूरा चित्र देखें'
               : language === 'as'
               ? 'সম্পূৰ্ণ ছবি চাওক'
+              : language === 'bn'
+              ? 'পুরো ছবি দেখো'
               : 'Peek Picture'}
           </span>
         </button>
@@ -313,10 +317,13 @@ export function JigsawPuzzleGame({
                 ? 'दो टुकड़ों को बदलें'
                 : language === 'as'
                 ? 'দুটা টুকুৰা সলনি কৰিবলৈ টিপক'
+                : language === 'bn'
+                ? 'অদলবদল করতে দুটি টুকরোতে ট্যাপ করো'
                 : 'Tap any two tiles to swap them'}
             </span>
             <span>
-              {correctCount}/{config.pieceCount} · {moves} {language === 'hi' ? 'चालें' : language === 'as' ? 'খোজ' : 'swaps'}
+              {correctCount}/{config.pieceCount} · {moves}{' '}
+              {language === 'hi' ? 'चालें' : language === 'as' ? 'খোজ' : language === 'bn' ? 'বদল' : 'swaps'}
             </span>
           </div>
 
@@ -364,7 +371,7 @@ export function JigsawPuzzleGame({
         {showPreview && (
           <div className="w-44 sm:w-52 shrink-0 text-center">
             <p className="text-xs font-bold text-slate-600 mb-2">
-              {language === 'hi' ? 'मार्गदर्शक चित्र' : language === 'as' ? 'সহায়ক ছবি' : 'Guide Picture'}
+              {language === 'hi' ? 'मार्गदर्शक चित्र' : language === 'as' ? 'সহায়ক ছবি' : language === 'bn' ? 'সহায়ক ছবি' : 'Guide Picture'}
             </p>
             <svg
               viewBox="0 0 400 400"
@@ -475,7 +482,7 @@ export function PictureOrderingGame({
                   </>
                 ) : (
                   <span className="text-xs text-slate-400 font-semibold">
-                    {language === 'hi' ? 'चुनें' : language === 'as' ? 'বাছক' : 'Tap step'}
+                    {language === 'hi' ? 'चुनें' : language === 'as' ? 'বাছক' : language === 'bn' ? 'বেছে নাও' : 'Tap step'}
                   </span>
                 )}
               </div>
@@ -518,7 +525,15 @@ export function PictureOrderingGame({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'फिर से क्रम चुनें' : language === 'as' ? 'আকৌ বাছক' : 'Clear Order'}</span>
+              <span>
+                {language === 'hi'
+                  ? 'फिर से क्रम चुनें'
+                  : language === 'as'
+                  ? 'আকৌ বাছক'
+                  : language === 'bn'
+                  ? 'আবার সাজাও'
+                  : 'Clear Order'}
+              </span>
             </button>
           )}
 
@@ -536,6 +551,8 @@ export function PictureOrderingGame({
                   ? 'सही क्रम: 1 → 2 → 3 → 4'
                   : language === 'as'
                   ? 'সঠিক ক্ৰম: ১ → ২ → ৩ → ৪'
+                  : language === 'bn'
+                  ? 'সঠিক ক্রম: ১ → ২ → ৩ → ৪'
                   : 'Good try! Every story has a beginning, middle, and end.'}
               </span>
               <button
@@ -648,7 +665,7 @@ export function PathMazeGame({
       <div className="flex flex-col md:flex-row items-center justify-center gap-8">
         <div>
           <p className="text-center font-bold text-slate-800 mb-3">
-            {spec.title[language]} · {steps} {language === 'hi' ? 'कदम' : language === 'as' ? 'খোজ' : 'steps'}
+            {spec.title[language]} · {steps} {language === 'hi' ? 'कदम' : language === 'as' ? 'খোজ' : language === 'bn' ? 'ধাপ' : 'steps'}
           </p>
           <div
             className="grid gap-1 p-2.5 rounded-2xl bg-emerald-100 border-2 border-emerald-300"
@@ -699,7 +716,7 @@ export function PathMazeGame({
         {/* Big Touch Arrow Pad */}
         <div className="flex flex-col items-center gap-2">
           <p className="text-xs font-bold text-slate-500 mb-1">
-            {language === 'hi' ? 'तीर दबाकर चलें' : language === 'as' ? 'কাঁড় টিপি আগবাঢ়ক' : 'Tap Arrows to Move'}
+            {language === 'hi' ? 'तीर दबाकर चलें' : language === 'as' ? 'কাঁড় টিপি আগবাঢ়ক' : language === 'bn' ? 'তীর টিপে এগিয়ে চলো' : 'Tap Arrows to Move'}
           </p>
           <button
             type="button"
@@ -876,6 +893,8 @@ export function ShapeArrangementGame({
               ? '1. नीचे से आकार चुनें · 2. चित्र में उसकी सही जगह पर टैप करें!'
               : language === 'as'
               ? '১. তলৰ পৰা আকৃতি বাছক · ২. ছবিত সঠিক ঠাইত টিপক!'
+              : language === 'bn'
+              ? '১. নিচ থেকে একটি আকার বেছে নাও · ২. ছবিতে তার সঠিক জায়গায় ট্যাপ করো!'
               : '1. Pick a shape piece below · 2. Tap its matching dashed spot on the board!'}
           </p>
           {blueprint.slots.map((slot) => {
@@ -977,6 +996,8 @@ export function MiniSudokuGame({
           ? 'हर पंक्ति और कॉलम में चारों चित्र एक-एक बार होने चाहिए!'
           : language === 'as'
           ? 'প্ৰতিটো শাৰী আৰু স্তম্ভত চাৰিওটা ছবি এবাৰকৈ থাকিব লাগে!'
+          : language === 'bn'
+          ? 'প্রতিটি সারি ও স্তম্ভে চারটি ছবিই একবার করে থাকতে হবে!'
           : 'Check each row & column — each one needs all 4 different pictures!'
       );
     }
@@ -1011,10 +1032,14 @@ export function MiniSudokuGame({
                   ? 'आसान'
                   : language === 'as'
                   ? 'সহজ'
+                  : language === 'bn'
+                  ? 'সহজ'
                   : 'Easy'
                 : language === 'hi'
                 ? 'मध्यम'
                 : language === 'as'
+                ? 'মধ্যম'
+                : language === 'bn'
                 ? 'মধ্যম'
                 : 'Medium'}
             </button>
@@ -1029,6 +1054,8 @@ export function MiniSudokuGame({
             ? 'पहले चित्र चुनें, फिर खाली बॉक्स में रखें:'
             : language === 'as'
             ? 'প্ৰথমে ছবি বাছক, তাৰ পাছত খালী বাকচত বহুৱাওক:'
+            : language === 'bn'
+            ? 'প্রথমে নিচ থেকে ছবি বাছো, তারপর খালি ঘরে বসাও:'
             : 'Pick a picture below, then tap an empty box:'}
         </p>
         <div className="grid grid-cols-4 gap-2 mb-5">
@@ -1084,7 +1111,7 @@ export function MiniSudokuGame({
           onClick={checkBoard}
           className="mt-5 px-6 py-3 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm"
         >
-          {language === 'hi' ? 'मेरा उत्तर जाँचें' : language === 'as' ? 'উত্তৰ পৰীক্ষা কৰক' : 'Check My Sudoku'}
+          {language === 'hi' ? 'मेरा उत्तर जाँचें' : language === 'as' ? 'উত্তৰ পৰীক্ষা কৰক' : language === 'bn' ? 'আমার সুডোকু যাচাই করো' : 'Check My Sudoku'}
         </button>
 
         {statusMsg && (

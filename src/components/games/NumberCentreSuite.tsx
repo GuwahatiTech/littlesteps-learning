@@ -54,9 +54,9 @@ function DifficultyTabs({
   labels?: Record<Difficulty, string>;
 }) {
   const defaults: Record<Difficulty, string> = {
-    easy: language === 'hi' ? 'आसान (1–10)' : language === 'as' ? 'সহজ (১–১০)' : 'Easy (1–10)',
-    medium: language === 'hi' ? 'मध्यम (1–50)' : language === 'as' ? 'মধ্যম (১–৫০)' : 'Medium (1–50)',
-    hard: language === 'hi' ? 'बड़ा (1–100)' : language === 'as' ? 'কঠিন (১–১০০)' : 'Hard (1–100)',
+    easy: language === 'hi' ? 'आसान (1–10)' : language === 'as' ? 'সহজ (১–১০)' : language === 'bn' ? 'সহজ (১–১০)' : 'Easy (1–10)',
+    medium: language === 'hi' ? 'मध्यम (1–50)' : language === 'as' ? 'মধ্যম (১–৫০)' : language === 'bn' ? 'মধ্যম (১–৫০)' : 'Medium (1–50)',
+    hard: language === 'hi' ? 'बड़ा (1–100)' : language === 'as' ? 'কঠিন (১–১০০)' : language === 'bn' ? 'কঠিন (১–১০০)' : 'Hard (1–100)',
   };
   const active = labels ?? defaults;
 
@@ -171,7 +171,7 @@ export function CountingExplorerGame({
               mode === 'explore' ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-amber-100'
             }`}
           >
-            {language === 'hi' ? 'गिनती चार्ट' : language === 'as' ? 'গণনা তালিকা' : 'Explore Chart'}
+            {language === 'hi' ? 'गिनती चार्ट' : language === 'as' ? 'গণনা তালিকা' : language === 'bn' ? 'গণনা চার্ট' : 'Explore Chart'}
           </button>
           <button
             type="button"
@@ -186,7 +186,7 @@ export function CountingExplorerGame({
               mode === 'quiz' ? 'bg-[#D94A2B] text-white' : 'text-slate-700 hover:bg-amber-100'
             }`}
           >
-            {language === 'hi' ? 'क्विज़ खेलें' : language === 'as' ? 'কুইজ খেলক' : 'Count Quiz'}
+            {language === 'hi' ? 'क्विज़ खेलें' : language === 'as' ? 'কুইজ খেলক' : language === 'bn' ? 'গণনা কুইজ' : 'Count Quiz'}
           </button>
         </div>
       }
@@ -238,7 +238,7 @@ export function CountingExplorerGame({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-sm hover:bg-amber-100"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Hear Number'}</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Hear Number'}</span>
             </button>
           </div>
 
@@ -280,11 +280,15 @@ export function CountingExplorerGame({
                   ? `${q.target - 1} के ठीक बाद कौन-सी संख्या आती है?`
                   : language === 'as'
                   ? `${q.target - 1}-ৰ ঠিক পাছত কোনটো সংখ্যা আহে?`
+                  : language === 'bn'
+                  ? `${q.target - 1}-এর ঠিক পরে কোন সংখ্যা আসে?`
                   : `Which number comes right after ${q.target - 1}?`
                 : language === 'hi'
                 ? `संख्या पहचानें: "${getNumberWord(q.target, language)}"`
                 : language === 'as'
                 ? `সংখ্যাটো বাছক: "${getNumberWord(q.target, language)}"`
+                : language === 'bn'
+                ? `সংখ্যাটি বেছে নাও: "${getNumberWord(q.target, language)}"`
                 : `Tap the number: "${getNumberWord(q.target, language)}"`}
             </p>
             <button
@@ -293,7 +297,7 @@ export function CountingExplorerGame({
               className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-amber-900"
             >
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Listen'}</span>
+              <span>{language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Listen'}</span>
             </button>
           </div>
 
@@ -427,6 +431,8 @@ export function ReverseCountingGame({
             ? 'उल्टी गिनती पूरी करें!'
             : language === 'as'
             ? 'উল্টা গণনা সম্পূৰ্ণ কৰক!'
+            : language === 'bn'
+            ? 'রকেট ওড়াতে উল্টো গণনা সম্পূর্ণ করো!'
             : 'Count backwards to launch the rocket!'}
         </p>
 
@@ -697,11 +703,15 @@ export function NumberOrderingGame({
                 ? 'छोटे से बड़े क्रम में लगाएँ (Ascending)'
                 : language === 'as'
                 ? 'সৰুৰ পৰা ডাঙৰলৈ সজাওক (Ascending)'
+                : language === 'bn'
+                ? 'ছোট থেকে বড় ক্রমে সাজাও (Ascending)'
                 : 'Smallest → Biggest (Ascending)'
               : language === 'hi'
               ? 'बड़े से छोटे क्रम में लगाएँ (Descending)'
               : language === 'as'
               ? 'ডাঙৰৰ পৰা সৰুলৈ সজাওক (Descending)'
+              : language === 'bn'
+              ? 'বড় থেকে ছোট ক্রমে সাজাও (Descending)'
               : 'Biggest → Smallest (Descending)'}
           </span>
         </div>
@@ -747,7 +757,7 @@ export function NumberOrderingGame({
             className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : 'Clear'}</span>
+            <span>{language === 'hi' ? 'साफ़ करें' : language === 'as' ? 'মচক' : language === 'bn' ? 'মুছে ফেলো' : 'Clear'}</span>
           </button>
         )}
 
@@ -848,17 +858,23 @@ export function BeforeAfterGame({
               ? `${r.anchor} से ठीक पहले क्या आता है?`
               : language === 'as'
               ? `${r.anchor}-ৰ ঠিক আগত কি আহে?`
+              : language === 'bn'
+              ? `${r.anchor}-এর ঠিক আগে কোন সংখ্যা আসে?`
               : `What comes BEFORE ${r.anchor}?`
             : r.kind === 'after'
             ? language === 'hi'
               ? `${r.anchor} के ठीक बाद क्या आता है?`
               : language === 'as'
               ? `${r.anchor}-ৰ ঠিক পাছত কি আহে?`
+              : language === 'bn'
+              ? `${r.anchor}-এর ঠিক পরে কোন সংখ্যা আসে?`
               : `What comes AFTER ${r.anchor}?`
             : language === 'hi'
             ? `${r.anchor} और ${r.secondAnchor} के बीच क्या आता है?`
             : language === 'as'
             ? `${r.anchor} আৰু ${r.secondAnchor}-ৰ মাজত কি আহে?`
+            : language === 'bn'
+            ? `${r.anchor} আর ${r.secondAnchor}-এর মাঝে কোন সংখ্যা আসে?`
             : `What comes BETWEEN ${r.anchor} and ${r.secondAnchor}?`}
         </p>
 
@@ -1014,6 +1030,8 @@ export function CompareNumbersGame({
             ? 'भूखा मगरमच्छ हमेशा बड़ी संख्या की ओर मुँह खोलता है!'
             : language === 'as'
             ? 'ভোকাতুৰ ঘঁৰিয়ালটোৱে সদায় ডাঙৰ সংখ্যাটোৰ ফালে মুখ মেলে!'
+            : language === 'bn'
+            ? 'ক্ষুধার্ত কুমির সবসময় বড় সংখ্যার দিকে মুখ খোলে!'
             : 'The friendly gator always opens its mouth toward the BIGGER number!'}
         </p>
 
@@ -1187,6 +1205,8 @@ export function SkipCountingGame({
             ? `मेंढक हर बार +${jumpStep} कूदता है!`
             : language === 'as'
             ? `ভেকুলীটোৱে প্ৰতিবাৰ +${jumpStep} জাঁপ মাৰে!`
+            : language === 'bn'
+            ? `ব্যাঙটি প্রতিবার +${jumpStep} করে লাফ দেয়!`
             : `Friendly frog hops by +${jumpStep} on every lily pad!`}
         </p>
 
@@ -1380,10 +1400,14 @@ export function ClockAndGroupsGame({
                   ? 'आसान (पूरा घंटा)'
                   : language === 'as'
                   ? 'সহজ (সম্পূৰ্ণ ঘণ্টা)'
+                  : language === 'bn'
+                  ? 'সহজ (পূর্ণ ঘণ্টা)'
                   : 'O’Clock & Small Groups'
                 : language === 'hi'
                 ? 'मध्यम (आधा घंटा)'
                 : language === 'as'
+                ? 'মধ্যম (আধা ঘণ্টা)'
+                : language === 'bn'
                 ? 'মধ্যম (আধা ঘণ্টা)'
                 : 'Half-Past & Groups'}
             </button>
@@ -1401,6 +1425,8 @@ export function ClockAndGroupsGame({
                   ? 'घड़ी में कितना समय हुआ है?'
                   : language === 'as'
                   ? 'ঘড়ীটোত কিমান বাজিছে?'
+                  : language === 'bn'
+                  ? 'ঘড়িতে কয়টা বাজে?'
                   : 'What time does the clock show?'}
               </p>
             </>
@@ -1428,6 +1454,8 @@ export function ClockAndGroupsGame({
                   ? `${q.groups} समूहों में हर बार ${q.perGroup} — कुल कितने हुए?`
                   : language === 'as'
                   ? `${q.groups}টা গোটত প্ৰত্যেকতে ${q.perGroup}টা — মুঠ কিমান হ’ল?`
+                  : language === 'bn'
+                  ? `${q.groups}টি দলে প্রতিটিতে ${q.perGroup}টি করে — মোট কত হলো?`
                   : `${q.groups} equal groups of ${q.perGroup} — how many in total?`}
               </p>
             </>

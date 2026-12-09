@@ -120,51 +120,65 @@ function AdaptiveGameRunner({
 
   const uiText = {
     hintBtn:
-      language === 'hi' ? 'संकेत देखें' : language === 'as' ? 'ইংগিত চাওক' : 'Show Clue',
+      language === 'hi' ? 'संकेत देखें' : language === 'as' ? 'ইংগিত চাওক' : language === 'bn' ? 'ইঙ্গিত দেখো' : 'Show Clue',
     nextBtn:
       step + 1 >= TOTAL_ADAPTIVE_QUESTIONS
         ? language === 'hi'
           ? 'परिणाम देखें'
           : language === 'as'
           ? 'ফলাফল চাওক'
+          : language === 'bn'
+          ? 'ফলাফল দেখো'
           : 'See Results'
         : language === 'hi'
         ? 'अगला सवाल'
         : language === 'as'
         ? 'পৰৱৰ্তী প্ৰশ্ন'
+        : language === 'bn'
+        ? 'পরবর্তী প্রশ্ন'
         : 'Next Question',
     levelUp:
       language === 'hi'
         ? `शानदार! स्तर बढ़कर ${tierLabel} हो गया!`
         : language === 'as'
         ? `বঢ়িয়া! স্তৰ উন্নীত হৈ ${tierLabel} হ’ল!`
+        : language === 'bn'
+        ? `দারুণ! স্তর বেড়ে ${tierLabel} হয়েছে!`
         : `Level Up! Now exploring ${tierLabel}!`,
     levelDown:
       language === 'hi'
         ? `कोई बात नहीं — चलिए ${tierLabel} में अभ्यास करें!`
         : language === 'as'
         ? `চিন্তা নাই — আহক ${tierLabel} ত অনুশীলন কৰোঁ!`
+        : language === 'bn'
+        ? `কোনো চিন্তা নেই — চলো ${tierLabel}-এ অনুশীলন করি!`
         : `Gentle step back to ${tierLabel} with helpful clues!`,
     correctTitle:
       language === 'hi'
         ? 'बहुत बढ़िया! सही उत्तर!'
         : language === 'as'
         ? 'অতি সুন্দৰ! শুদ্ধ উত্তৰ!'
+        : language === 'bn'
+        ? 'খুব সুন্দর! একদম সঠিক উত্তর!'
         : 'Great thinking! Spot on!',
     tryAgainTitle:
       language === 'hi'
         ? 'अच्छा प्रयास! सही उत्तर देखें:'
         : language === 'as'
         ? 'ভাল চেষ্টা! শুদ্ধ উত্তৰটো চাওক:'
+        : language === 'bn'
+        ? 'ভালো চেষ্টা! সঠিক উত্তরটি দেখে নাও:'
         : 'Good effort! Here is why:',
     highestReached:
       language === 'hi'
         ? 'उच्चतम स्तर पहुँचा'
         : language === 'as'
         ? 'সৰ্বোচ্চ স্তৰ'
+        : language === 'bn'
+        ? 'সর্বোচ্চ স্তর'
         : 'Highest Tier Reached',
     readAloud:
-      language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : 'Read Aloud',
+      language === 'hi' ? 'सुनें' : language === 'as' ? 'শুনক' : language === 'bn' ? 'শোনো' : 'Read Aloud',
   };
 
   const tierStyle = TIER_STYLES[adaptiveState.tier];

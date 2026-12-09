@@ -208,12 +208,12 @@ test('Little Robot Step Coder simulator works and every Easy/Medium/Hard grid ha
   }
 });
 
-test('Catalog reaches 97 playable games (177 total), supports 4-language search, and Next Game cycles cleanly through Batch 2', () => {
+test('Catalog reaches 107 playable games (187 total), supports 4-language search, and Next Game cycles cleanly through Batch 2', () => {
   const allGames = filterActivities({ contentKind: 'game' });
   const allActivities = filterActivities({ contentKind: 'activity' });
-  assert.equal(allGames.length, 97);
+  assert.equal(allGames.length, 107);
   assert.equal(allActivities.length, 80);
-  assert.equal(ACTIVITIES_CATALOG.length, 177);
+  assert.equal(ACTIVITIES_CATALOG.length, 187);
 
   // Searchable in English, Hindi, Assamese, and Bengali
   assert.ok(filterActivities({ searchQuery: 'Magic Mirror Art Painter' }).some((g) => g.id === 'b2-symmetry-sketch-studio'));

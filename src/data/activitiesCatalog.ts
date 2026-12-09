@@ -9,6 +9,7 @@ import {
 import { NEW_GAMES_CATALOG } from './newGamesBank';
 import { BATCH1_GAMES_CATALOG } from './batch1GamesBank';
 import { BATCH2_GAMES_CATALOG } from './batch2GamesBank';
+import { BATCH3_GAMES_CATALOG } from './batch3GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from './newActivitiesBank';
 import { FUN_ACTIVITIES_50_CATALOG } from './funActivities50Bank';
 
@@ -1467,10 +1468,11 @@ export const ACTIVITIES_CATALOG: ActivityCatalogItem[] = [
     categoryLabel: { en: 'Adaptive 6–8 · Science', hi: 'एडेप्टिव 6–8 · विज्ञान', as: 'এডাপ্টিভ ৬–৮ · বিজ্ঞান' },
     ageRange: AGE_6_8,
   },
-  // ================= 20 NEW PLAYABLE GAMES, BATCH 1 (10 GAMES), 30 ACTIVITIES & 50 FUN ACTIVITIES =================
+  // ================= 20 NEW PLAYABLE GAMES, BATCHES 1–3 (30 GAMES), 30 ACTIVITIES & 50 FUN ACTIVITIES =================
   ...NEW_GAMES_CATALOG,
   ...BATCH1_GAMES_CATALOG,
   ...BATCH2_GAMES_CATALOG,
+  ...BATCH3_GAMES_CATALOG,
   ...NEW_ACTIVITIES_CATALOG,
   ...FUN_ACTIVITIES_50_CATALOG,
 ];

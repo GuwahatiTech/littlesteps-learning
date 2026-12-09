@@ -159,7 +159,7 @@ test('Firefly Memory Grid, Pattern Quilt Matrix, Food Chain Builder, and Pixel A
 
 test('getNextPlayableGame advances seamlessly through playable games and wraps cleanly', () => {
   const allGames = filterActivities({ contentKind: 'game' });
-  assert.equal(allGames.length, 97);
+  assert.equal(allGames.length, 107);
 
   const nextFromFirst = getNextPlayableGame(allGames[0].id, allGames);
   assert.equal(nextFromFirst?.id, allGames[1].id);
@@ -170,5 +170,5 @@ test('getNextPlayableGame advances seamlessly through playable games and wraps c
   // Batch 1 games are searchable in Bengali
   const bnSearch = filterActivities({ searchQuery: 'বাংলা শব্দ গঠন' });
   assert.ok(bnSearch.some((g) => g.id === 'b1-bengali-shobdo-gothon'));
-  assert.equal(ACTIVITIES_CATALOG.length, 177);
+  assert.equal(ACTIVITIES_CATALOG.length, 187);
 });

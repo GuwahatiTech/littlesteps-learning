@@ -257,6 +257,18 @@ export type Batch2GameId =
   | 'b2-scale-logic-weights'
   | 'b2-india-world-wonders';
 
+export type Batch3GameId =
+  | 'b3-animal-rescue-mission'
+  | 'b3-space-rocket-numbers'
+  | 'b3-treasure-island-maths'
+  | 'b3-jungle-spelling-adventure'
+  | 'b3-musical-memory-challenge'
+  | 'b3-fruit-sorting-challenge'
+  | 'b3-little-chef-measurement'
+  | 'b3-traffic-rules-adventure'
+  | 'b3-world-map-explorer'
+  | 'b3-rainbow-logic-master';
+
 export type GameDifficulty = 'easy' | 'medium' | 'hard';
 
 export type GameId =
@@ -265,6 +277,7 @@ export type GameId =
   | NewGameId
   | Batch1GameId
   | Batch2GameId
+  | Batch3GameId
   | NewActivityId
   | FunActivity50Id;
 

@@ -101,12 +101,14 @@ import {
 import { NewGameRouter } from './games/NewGamesSuite';
 import { Batch1GameRouter } from './games/Batch1GamesSuite';
 import { Batch2GameRouter } from './games/Batch2GamesSuite';
+import { Batch3GameRouter } from './games/Batch3GamesSuite';
 import { NewActivityRouter } from './games/NewActivitiesSuite';
 import { FunActivity50Router } from './games/FunActivities50Suite';
 import { GameNavigationProvider } from './games/GameArena';
 import { NEW_GAMES_CATALOG } from '../data/newGamesBank';
 import { isBatch1GameId } from '../data/batch1GamesBank';
 import { isBatch2GameId } from '../data/batch2GamesBank';
+import { isBatch3GameId } from '../data/batch3GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from '../data/newActivitiesBank';
 import { isFunActivity50Id } from '../data/funActivities50Bank';
 
@@ -204,6 +206,10 @@ export function GamesHub({
 
     if (isBatch2GameId(activeGame)) {
       return wrapStage(<Batch2GameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
+    }
+
+    if (isBatch3GameId(activeGame)) {
+      return wrapStage(<Batch3GameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
     }
 
     if (isNewActivityId(activeGame)) {
@@ -537,14 +543,22 @@ export function GamesHub({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-amber-800 mb-2">
-            {t.hero.kicker} · {ACTIVITIES_CATALOG.length}{' '}
+            {t.hero.kicker} · {totalGamesCount}{' '}
             {language === 'hi'
-              ? 'इंटरैक्टिव गतिविधियाँ'
+              ? 'खेल'
               : language === 'as'
-              ? 'ইন্টাৰেক্টিভ কাৰ্যকলাপ'
+              ? 'খেল'
               : language === 'bn'
-              ? 'ইন্টারেক্টিভ খেলা ও অ্যাক্টিভিটি'
-              : 'Interactive Activities'}
+              ? 'খেলা'
+              : 'Games'}{' '}
+            · {totalActivitiesCount}{' '}
+            {language === 'hi'
+              ? 'गतिविधियाँ'
+              : language === 'as'
+              ? 'কাৰ্যকলাপ'
+              : language === 'bn'
+              ? 'অ্যাক্টিভিটি'
+              : 'Activities'}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
             {t.sections.popularGamesTitle}

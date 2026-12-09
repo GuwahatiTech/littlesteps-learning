@@ -99,6 +99,14 @@ export function HomePage({
   onNewsletterSubscribe,
 }: HomePageProps) {
   const t = TRANSLATIONS[language];
+  const playableGamesCount = useMemo(
+    () => ACTIVITIES_CATALOG.filter((a) => (a.contentKind ?? 'game') === 'game').length,
+    []
+  );
+  const interactiveActivitiesCount = useMemo(
+    () => ACTIVITIES_CATALOG.filter((a) => a.contentKind === 'activity').length,
+    []
+  );
 
   // Daily Learning Challenge interactive state
   const todayKey = useMemo(() => new Date().toISOString().slice(0, 10), []);
@@ -192,14 +200,22 @@ export function HomePage({
                 ·
               </span>
               <span>
-                {ACTIVITIES_CATALOG.length}{' '}
+                {playableGamesCount}{' '}
                 {language === 'hi'
-                  ? 'खेल व गतिविधियाँ'
+                  ? 'खेल'
                   : language === 'as'
-                  ? 'খেল আৰু কাৰ্যকলাপ'
+                  ? 'খেল'
                   : language === 'bn'
-                  ? 'খেলা ও অ্যাক্টিভিটি'
-                  : 'Games & Activities'}{' '}
+                  ? 'খেলা'
+                  : 'Games'}{' '}
+                · {interactiveActivitiesCount}{' '}
+                {language === 'hi'
+                  ? 'गतिविधियाँ'
+                  : language === 'as'
+                  ? 'কাৰ্যকলাপ'
+                  : language === 'bn'
+                  ? 'অ্যাক্টিভিটি'
+                  : 'Activities'}{' '}
                 · {WORKSHEETS_CATALOG.length}{' '}
                 {language === 'hi'
                   ? 'वर्कशीट'

@@ -6,12 +6,15 @@ import {
   CheckCircle2,
   Clock,
   FileDown,
+  Mail,
+  Phone,
   Printer,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { GameId, Language, LocalizedText, ScoreMap, tText, ViewId, WorksheetId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
+import { CONTACT_LABELS, OFFICIAL_CONTACT } from '../data/contactInfo';
 import { ACTIVITIES_CATALOG } from '../data/activitiesCatalog';
 import { WORKSHEETS_CATALOG } from '../data/worksheetsCatalog';
 import { MamaBearIllustration } from './StorybookIllustrations';
@@ -644,6 +647,44 @@ export function ParentZone({
                     : `Play ${playableGamesCount} Games & ${interactiveActivitiesCount} Activities`}
                 </button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Parent & Guardian Assistance Contact */}
+        <section
+          aria-label={tText(CONTACT_LABELS.parentHelpHeading, language)}
+          className="bg-[#F3FBF7] rounded-3xl border border-emerald-200/80 p-6 sm:p-8"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                {tText(CONTACT_LABELS.parentHelpHeading, language)}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {tText(CONTACT_LABELS.parentHelpDescription, language)}
+              </p>
+              <p className="flex items-start gap-2 text-xs text-emerald-900 font-medium pt-1">
+                <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" aria-hidden="true" />
+                <span>{tText(CONTACT_LABELS.adultPrivacyNote, language)}</span>
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <a
+                href={OFFICIAL_CONTACT.emailHref}
+                className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-amber-200 hover:border-[#D94A2B] text-sm font-bold text-slate-900 hover:text-[#D94A2B] transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-[#D94A2B]" aria-hidden="true" />
+                <span>{OFFICIAL_CONTACT.email}</span>
+              </a>
+              <a
+                href={OFFICIAL_CONTACT.phoneHref}
+                className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-emerald-200 hover:border-emerald-600 text-sm font-bold text-slate-900 hover:text-emerald-800 transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span>{OFFICIAL_CONTACT.phoneDisplay}</span>
+              </a>
             </div>
           </div>
         </section>

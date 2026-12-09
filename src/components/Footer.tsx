@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { Language, ViewId } from '../types/learning';
+import { Mail, Phone, ShieldCheck } from 'lucide-react';
+import { Language, tText, ViewId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
+import { CONTACT_LABELS, OFFICIAL_CONTACT } from '../data/contactInfo';
 import { BrandLogoMark } from './StorybookIllustrations';
 
 interface FooterProps {
@@ -184,6 +185,26 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 </button>
               </li>
             </ul>
+
+            <div className="mt-6 pt-5 border-t border-amber-200/70 space-y-2.5">
+              <h4 className="font-display text-xs font-extrabold uppercase tracking-wide text-amber-900">
+                {tText(CONTACT_LABELS.footerHeading, language)}
+              </h4>
+              <a
+                href={OFFICIAL_CONTACT.emailHref}
+                className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-[#D94A2B]" aria-hidden="true" />
+                <span>{OFFICIAL_CONTACT.email}</span>
+              </a>
+              <a
+                href={OFFICIAL_CONTACT.phoneHref}
+                className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span>{OFFICIAL_CONTACT.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
 
           {/* Languages Column */}

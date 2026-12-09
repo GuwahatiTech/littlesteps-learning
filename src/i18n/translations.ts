@@ -357,7 +357,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       },
       'alphabet-recognition': {
         title: 'Alphabet Recognition',
-        shortDesc: 'Spot letters in English, Hindi, or Assamese with picture clues.',
+        shortDesc: 'Spot letters in English, Hindi, Assamese, or Bengali with picture clues.',
         instruction: 'Find the matching letter for the picture and word shown.',
         ageRange: 'Ages 4–7',
         categoryLabel: 'Languages',
@@ -477,7 +477,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       },
       'vocabulary-practice': {
         title: 'Multilingual Word Practice',
-        description: 'Match everyday objects with words in English, Hindi, and Assamese.',
+        description: 'Match everyday objects with words in English, Hindi, Assamese, and Bengali.',
         ageRange: 'Ages 5–8',
         subject: 'Language',
         sheetInstruction: 'Read each picture word aloud and trace or copy the word on the line.',
@@ -532,7 +532,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           'No banner ads, no behavioural tracking, and no request for your child’s name, photo, or location.',
       },
       {
-        title: 'English, Hindi & Assamese Together',
+        title: 'English, Hindi, Assamese & Bengali Together',
         description:
           'Switch languages with one tap so children build comfort in both school and home languages.',
       },
@@ -569,7 +569,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           label: 'Ages 5–6',
           focusTitle: 'Early Letters, Words & Simple Sums',
           skills: [
-            'Matching letters to familiar picture sounds across English, Hindi, or Assamese.',
+            'Matching letters to familiar picture sounds across English, Hindi, Assamese, or Bengali.',
             'Combining two small groups of objects to understand gentle addition.',
             'Building concentration through 6-pair animal memory matching games.',
           ],
@@ -598,8 +598,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           detail: 'Spot rectangles on doors, circles on plates, and triangles on folded napkins.',
         },
         {
-          title: 'Three-Language Story Pointing',
-          detail: 'Point to pictures in any storybook and name the object in English, Hindi, and Assamese.',
+          title: 'Multilingual Story Pointing',
+          detail: 'Point to pictures in any storybook and name the object in English, Hindi, Assamese, and Bengali.',
         },
         {
           title: 'Colour Sorting Tray',
@@ -630,7 +630,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       freePlanBadge: 'Available Now',
       freePlanItems: [
         'All starter interactive games across 8 subjects',
-        'Selected printable worksheets in English, Hindi & Assamese',
+        'Selected printable worksheets in English, Hindi, Assamese & Bengali',
         'Daily 3-question learning challenge',
         'Parent guidance and child-safe ad-free experience',
       ],
@@ -657,7 +657,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
     footer: {
       summary:
-        'A joyful, ad-free learning space for children aged 4 to 8 in English, Hindi, and Assamese.',
+        'A joyful, ad-free learning space for children aged 4 to 8 in English, Hindi, Assamese, and Bengali.',
       exploreHeading: 'Explore',
       infoHeading: 'Information',
       languagesHeading: 'Languages',
@@ -671,15 +671,15 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     infoPages: {
       aboutTitle: 'About LittleSteps Learning',
       aboutLead:
-        'LittleSteps Learning was created to make early childhood practice calm, colourful, and welcoming across English, Hindi, and Assamese.',
+        'LittleSteps Learning was created to make early childhood practice calm, colourful, and welcoming across English, Hindi, Assamese, and Bengali.',
       aboutSections: [
         {
           heading: 'Our Purpose',
           body: 'Young learners aged 4 to 8 thrive when curiosity feels like play. We combine interactive starter games with printable pencil-and-paper worksheets so families can balance screen time with tactile learning.',
         },
         {
-          heading: 'Three Languages, One Friendly Space',
-          body: 'Children growing up in multilingual homes benefit greatly when early concepts appear in familiar languages. Switching between English, Hindi, and Assamese helps children connect numbers, letters, colours, and everyday vocabulary naturally.',
+          heading: 'Four Languages, One Friendly Space',
+          body: 'Children growing up in multilingual homes benefit greatly when early concepts appear in familiar languages. Switching between English, Hindi, Assamese, and Bengali helps children connect numbers, letters, colours, and everyday vocabulary naturally.',
         },
         {
           heading: 'Built With Respect for Families',
@@ -876,7 +876,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       },
       'alphabet-recognition': {
         title: 'अक्षर पहचान',
-        shortDesc: 'चित्र के संकेत से हिन्दी, अंग्रेज़ी या असमिया अक्षर पहचानें।',
+        shortDesc: 'चित्र के संकेत से हिन्दी, अंग्रेज़ी, असमिया या बांग्ला अक्षर पहचानें।',
         instruction: 'दिखाए गए चित्र और शब्द के लिए सही अक्षर चुनें।',
         ageRange: 'आयु 4–7',
         categoryLabel: 'भाषा',
@@ -995,8 +995,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'बाईं ओर की आकृति से दाईं ओर के सही नाम तक रेखा खींचें।',
       },
       'vocabulary-practice': {
-        title: 'त्रिभाषी शब्द अभ्यास',
-        description: 'अंग्रेज़ी, हिन्दी और असमिया में रोज़मर्रा के शब्दों का अभ्यास।',
+        title: 'बहुभाषी शब्द अभ्यास',
+        description: 'अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में रोज़मर्रा के शब्दों का अभ्यास।',
         ageRange: 'आयु 5–8',
         subject: 'भाषा',
         sheetInstruction: 'प्रत्येक चित्र का नाम बोलकर पढ़ें और रेखा पर लिखें।',
@@ -1050,7 +1050,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         description: 'न कोई विज्ञापन, न कोई ट्रैकिंग — और न ही बच्चे का नाम, फ़ोटो या स्थान माँगा जाता है।',
       },
       {
-        title: 'अंग्रेज़ी, हिन्दी और असमिया एक साथ',
+        title: 'अंग्रेज़ी, हिन्दी, असमिया और बांग्ला एक साथ',
         description: 'एक टैप में भाषा बदलें ताकि बच्चे घर और स्कूल दोनों भाषाओं में सहज बनें।',
       },
       {
@@ -1084,7 +1084,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           label: 'आयु 5–6 वर्ष',
           focusTitle: 'अक्षर, शब्द और सरल जोड़',
           skills: [
-            'हिन्दी, अंग्रेज़ी या असमिया अक्षरों को परिचित चित्रों से जोड़ना।',
+            'हिन्दी, अंग्रेज़ी, असमिया या बांग्ला अक्षरों को परिचित चित्रों से जोड़ना।',
             'दो छोटे समूहों को मिलाकर सरल जोड़ समझना।',
             'मेमोरी कार्ड खेल से ध्यान और स्मरण शक्ति बढ़ाना।',
           ],
@@ -1113,8 +1113,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           detail: 'दरवाज़े में आयत, थाली में गोला और तिकोने रुमाल में त्रिभुज खोजें।',
         },
         {
-          title: 'तीन भाषाओं में कहानी',
-          detail: 'किसी भी चित्र पुस्तक की वस्तुओं के नाम अंग्रेज़ी, हिन्दी और असमिया में बोलें।',
+          title: 'चार भाषाओं में कहानी',
+          detail: 'किसी भी चित्र पुस्तक की वस्तुओं के नाम अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में बोलें।',
         },
         {
           title: 'रंग छँटाई खेल',
@@ -1145,7 +1145,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       freePlanBadge: 'अभी उपलब्ध',
       freePlanItems: [
         'सभी 8 विषयों के शुरुआती इंटरैक्टिव खेल',
-        'अंग्रेज़ी, हिन्दी और असमिया में चुनिंदा प्रिंट वर्कशीट',
+        'अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में चुनिंदा प्रिंट वर्कशीट',
         'दैनिक 3 सवालों की सीखने की चुनौती',
         'पेरेंट ज़ोन और विज्ञापन-मुक्त सुरक्षित अनुभव',
       ],
@@ -1171,7 +1171,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       resetButton: 'दूसरा ईमेल उपयोग करें',
     },
     footer: {
-      summary: '4 से 8 वर्ष के बच्चों के लिए अंग्रेज़ी, हिन्दी और असमिया में सुरक्षित और रंगीन सीखने का स्थान।',
+      summary: '4 से 8 वर्ष के बच्चों के लिए अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में सुरक्षित और रंगीन सीखने का स्थान।',
       exploreHeading: 'एक्सप्लोर करें',
       infoHeading: 'जानकारी',
       languagesHeading: 'भाषाएँ',
@@ -1185,15 +1185,15 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     infoPages: {
       aboutTitle: 'लिटिलस्टेप्स लर्निंग के बारे में',
       aboutLead:
-        'हमारा उद्देश्य 4 से 8 वर्ष के बच्चों के लिए अंग्रेज़ी, हिन्दी और असमिया में शांत, रंगीन और आनंददायक प्रारंभिक शिक्षा उपलब्ध कराना है।',
+        'हमारा उद्देश्य 4 से 8 वर्ष के बच्चों के लिए अंग्रेज़ी, हिन्दी, असमिया और बांग्ला में शांत, रंगीन और आनंददायक प्रारंभिक शिक्षा उपलब्ध कराना है।',
       aboutSections: [
         {
           heading: 'हमारा उद्देश्य',
           body: 'जब सीखना खेल जैसा लगता है, तब बच्चे खुशी-खुशी नई चीज़ें अपनाते हैं। हम डिजिटल खेलों को प्रिंट करने योग्य वर्कशीट के साथ जोड़ते हैं।',
         },
         {
-          heading: 'तीन भाषाओं का संगम',
-          body: 'अंग्रेज़ी, हिन्दी और असमिया के बीच सहज बदलाव से बच्चे घर की भाषा और स्कूल की भाषा दोनों में आत्मविश्वास पाते हैं।',
+          heading: 'चार भाषाओं का संगम',
+          body: 'अंग्रेज़ी, हिन्दी, असमिया और बांग्ला के बीच सहज बदलाव से बच्चे घर की भाषा और स्कूल की भाषा दोनों में आत्मविश्वास पाते हैं।',
         },
         {
           heading: 'परिवारों का भरोसा',
@@ -1385,7 +1385,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       },
       'alphabet-recognition': {
         title: 'বৰ্ণমালা চিনাক্তকৰণ',
-        shortDesc: 'ছবিৰ সহায়ত অসমীয়া, হিন্দী বা ইংৰাজী আখৰ চিনি পাওক।',
+        shortDesc: 'ছবিৰ সহায়ত অসমীয়া, হিন্দী, ইংৰাজী বা বাংলা আখৰ চিনি পাওক।',
         instruction: 'দেখুওৱা ছবি আৰু শব্দটোৰ বাবে সঠিক আখৰটো বাছনি কৰক।',
         ageRange: 'বয়স ৪–৭',
         categoryLabel: 'ভাষা',
@@ -1504,8 +1504,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         sheetInstruction: 'বাঁওফালৰ আকৃতিৰ পৰা সোঁফালৰ সঠিক নামলৈ ৰেখা টানক।',
       },
       'vocabulary-practice': {
-        title: 'ত্ৰিভাষিক শব্দ অনুশীলন',
-        description: 'ইংৰাজী, হিন্দী আৰু অসমীয়াত দৈনন্দিন শব্দৰ অনুশীলন।',
+        title: 'বহুভাষিক শব্দ অনুশীলন',
+        description: 'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত দৈনন্দিন শব্দৰ অনুশীলন।',
         ageRange: 'বয়স ৫–৮',
         subject: 'ভাষা',
         sheetInstruction: 'প্ৰতিখন ছবিৰ নাম ডাঙৰকৈ পঢ়ক আৰু ৰেখাত লিখক।',
@@ -1559,7 +1559,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         description: 'কোনো বিজ্ঞাপন বা ট্ৰেকিং নাই, আৰু শিশুৰ নাম, ফটো বা অৱস্থান বিচৰা নহয়।',
       },
       {
-        title: 'ইংৰাজী, হিন্দী আৰু অসমীয়া একেলগে',
+        title: 'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলা একেলগে',
         description: 'এটা ক্লিকতে ভাষা সলনি কৰি ঘৰুৱা আৰু বিদ্যালয় উভয় ভাষাত দক্ষতা বঢ়াওক।',
       },
       {
@@ -1593,7 +1593,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           label: 'বয়স ৫–৬ বছৰ',
           focusTitle: 'আখৰ, শব্দ আৰু সহজ যোগ',
           skills: [
-            'অসমীয়া, হিন্দী বা ইংৰাজী আখৰবোৰ ছবিৰ সৈতে মিলাই চিনি পোৱা।',
+            'অসমীয়া, হিন্দী, ইংৰাজী বা বাংলা আখৰবোৰ ছবিৰ সৈতে মিলাই চিনি পোৱা।',
             'দুটা সৰু গোট একেলগ কৰি সহজ যোগ বুজি পোৱা।',
             'মেম’ৰী কাৰ্ড খেলেৰে স্মৃতিশক্তি আৰু মনঃসংযোগ বঢ়োৱা।',
           ],
@@ -1622,8 +1622,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
           detail: 'দুৱাৰত আয়ত, থালত গোল আৰু জাপি থোৱা ৰুমালত ত্ৰিভুজ চিনাক্ত কৰক।',
         },
         {
-          title: 'তিনি ভাষাত ছবিৰ নাম',
-          detail: 'যিকোনো ছবিৰ কিতাপৰ বস্তুবোৰ ইংৰাজী, হিন্দী আৰু অসমীয়াত কৈ চাব।',
+          title: 'চাৰি ভাষাত ছবিৰ নাম',
+          detail: 'যিকোনো ছবিৰ কিতাপৰ বস্তুবোৰ ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত কৈ চাব।',
         },
         {
           title: 'ৰং অনুসৰি পুতলা সজোৱা',
@@ -1654,7 +1654,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       freePlanBadge: 'এতিয়াই উপলব্ধ',
       freePlanItems: [
         '৮ টা বিষয়ৰ সকলো আৰম্ভণি শিক্ষামূলক খেল',
-        'ইংৰাজী, হিন্দী আৰু অসমীয়াত নিৰ্বাচিত প্ৰিণ্ট ৱৰ্কশ্বীট',
+        'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত নিৰ্বাচিত প্ৰিণ্ট ৱৰ্কশ্বীট',
         'দৈনিক ৩ প্ৰশ্নৰ শিকাৰ প্ৰত্যাহ্বান',
         'অভিভাৱক মণ্ডল আৰু বিজ্ঞাপনমুক্ত নিৰাপদ অভিজ্ঞতা',
       ],
@@ -1680,7 +1680,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       resetButton: 'আন ইমেইল ব্যৱহাৰ কৰক',
     },
     footer: {
-      summary: '৪ৰ পৰা ৮ বছৰীয়া শিশুৰ বাবে ইংৰাজী, হিন্দী আৰু অসমীয়াত আনন্দদায়ক আৰু নিৰাপদ শিকাৰ মঞ্চ।',
+      summary: '৪ৰ পৰা ৮ বছৰীয়া শিশুৰ বাবে ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত আনন্দদায়ক আৰু নিৰাপদ শিকাৰ মঞ্চ।',
       exploreHeading: 'অন্বেষণ কৰক',
       infoHeading: 'তথ্য',
       languagesHeading: 'ভাষাসমূহ',
@@ -1694,15 +1694,15 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     infoPages: {
       aboutTitle: 'লিটিলষ্টেপছ লাৰ্নিঙৰ বিষয়ে',
       aboutLead:
-        'ইংৰাজী, হিন্দী আৰু অসমীয়া ভাষাত ৪–৮ বছৰীয়া শিশুসকলৰ বাবে কোমল, ৰঙীন আৰু আনন্দদায়ক প্ৰাথমিক শিক্ষাৰ বাবে লিটিলষ্টেপছ লাৰ্নিং নিৰ্মাণ কৰা হৈছে।',
+        'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলা ভাষাত ৪–৮ বছৰীয়া শিশুসকলৰ বাবে কোমল, ৰঙীন আৰু আনন্দদায়ক প্ৰাথমিক শিক্ষাৰ বাবে লিটিলষ্টেপছ লাৰ্নিং নিৰ্মাণ কৰা হৈছে।',
       aboutSections: [
         {
           heading: 'আমাৰ লক্ষ্য',
           body: 'খেলৰ জৰিয়তে শিকিলে শিশুৰ কৌতূহল বাঢ়ে। আমি সহজ ডিজিটেল খেল আৰু প্ৰিণ্ট কৰিব পৰা ৱৰ্কশ্বীট একেলগে আগবঢ়াওঁ।',
         },
         {
-          heading: 'তিনিটা ভাষাৰ মেলবন্ধন',
-          body: 'ইংৰাজী, হিন্দী আৰু অসমীয়াত একেলগে অনুশীলন কৰিলে শিশুৱে নিজৰ মাতৃভাষা আৰু বিদ্যালয়ৰ ভাষা দুয়োটাতে দক্ষতা লাভ কৰে।',
+          heading: 'চাৰিটা ভাষাৰ মেলবন্ধন',
+          body: 'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলাত একেলগে অনুশীলন কৰিলে শিশুৱে নিজৰ মাতৃভাষা আৰু বিদ্যালয়ৰ ভাষা দুয়োটাতে দক্ষতা লাভ কৰে।',
         },
         {
           heading: 'পৰিয়ালৰ বিশ্বাসযোগ্য',

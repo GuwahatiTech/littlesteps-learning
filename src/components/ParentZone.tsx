@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { BookOpen, CheckCircle2, Clock, Printer, ShieldCheck, Sparkles } from 'lucide-react';
 import { GameId, Language, WorksheetId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
+import { ACTIVITIES_CATALOG } from '../data/activitiesCatalog';
+import { WORKSHEETS_CATALOG } from '../data/worksheetsCatalog';
 import { MamaBearIllustration } from './StorybookIllustrations';
 import { WeeklyLearningPlanner } from './WeeklyLearningPlanner';
 
@@ -22,6 +24,13 @@ export function ParentZone({
 }: ParentZoneProps) {
   const t = TRANSLATIONS[language];
   const [selectedAge, setSelectedAge] = useState<'4-5' | '5-6' | '6-8'>('4-5');
+  const playableGamesCount = ACTIVITIES_CATALOG.filter(
+    (item) => (item.contentKind ?? 'game') === 'game'
+  ).length;
+  const interactiveActivitiesCount = ACTIVITIES_CATALOG.filter(
+    (item) => (item.contentKind ?? 'game') === 'activity'
+  ).length;
+  const worksheetsCount = WORKSHEETS_CATALOG.length;
 
   const activeAgeTab =
     t.parentZone.ageTabs.find((tab) => tab.id === selectedAge) ?? t.parentZone.ageTabs[0];
@@ -237,6 +246,8 @@ export function ParentZone({
                       ? 'अब सभी के लिए निःशुल्क उपलब्ध'
                       : language === 'as'
                       ? 'এতিয়া সকলোৰে বাবে বিনামূলীয়াকৈ উপলব্ধ'
+                      : language === 'bn'
+                      ? 'এখন প্রতিটি পরিবারের জন্য সম্পূর্ণ বিনামূল্যে'
                       : 'Now Live & Free For Every Family'}
                   </span>
                 </p>
@@ -245,6 +256,8 @@ export function ParentZone({
                     ? 'विस्तारित होम लर्निंग पैक'
                     : language === 'as'
                     ? 'সম্পূৰ্ণ ঘৰুৱা শিক্ষণ পেকেজ'
+                    : language === 'bn'
+                    ? 'বিস্তৃত হোম লার্নিং প্যাক'
                     : 'Expanded Home Learning Suite'}
                 </h3>
                 <ul className="mt-5 space-y-3">
@@ -263,10 +276,12 @@ export function ParentZone({
                   className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
                 >
                   {language === 'hi'
-                    ? 'वर्कशीट और बंडल खोलें'
+                    ? `${worksheetsCount} वर्कशीट और बंडल खोलें`
                     : language === 'as'
-                    ? 'পাত আৰু বাণ্ডিল খোলক'
-                    : 'Open 30 Worksheets & Bundles'}
+                    ? `${worksheetsCount} খন ৱৰ্কশ্বীট আৰু বাণ্ডিল খোলক`
+                    : language === 'bn'
+                    ? `${worksheetsCount}টি ওয়ার্কশিট ও বান্ডেল খুলুন`
+                    : `Open ${worksheetsCount} Worksheets & Bundles`}
                 </button>
                 <button
                   type="button"
@@ -274,10 +289,12 @@ export function ParentZone({
                   className="px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-xs font-bold transition-colors"
                 >
                   {language === 'hi'
-                    ? '106 खेल और गतिविधियाँ खोलें'
+                    ? `${playableGamesCount} खेल और ${interactiveActivitiesCount} गतिविधियाँ खोलें`
                     : language === 'as'
-                    ? '১০৬টা খেল আৰু কাৰ্যকলাপ খোলক'
-                    : 'Play 106 Games & Activities'}
+                    ? `${playableGamesCount}টা খেল আৰু ${interactiveActivitiesCount}টা কাৰ্যকলাপ খোলক`
+                    : language === 'bn'
+                    ? `${playableGamesCount}টি খেলা ও ${interactiveActivitiesCount}টি অ্যাক্টিভিটি খুলুন`
+                    : `Play ${playableGamesCount} Games & ${interactiveActivitiesCount} Activities`}
                 </button>
               </div>
             </div>

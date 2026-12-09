@@ -8,6 +8,7 @@ import {
 } from '../types/learning';
 import { NEW_GAMES_CATALOG } from './newGamesBank';
 import { BATCH1_GAMES_CATALOG } from './batch1GamesBank';
+import { BATCH2_GAMES_CATALOG } from './batch2GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from './newActivitiesBank';
 import { FUN_ACTIVITIES_50_CATALOG } from './funActivities50Bank';
 
@@ -1469,6 +1470,7 @@ export const ACTIVITIES_CATALOG: ActivityCatalogItem[] = [
   // ================= 20 NEW PLAYABLE GAMES, BATCH 1 (10 GAMES), 30 ACTIVITIES & 50 FUN ACTIVITIES =================
   ...NEW_GAMES_CATALOG,
   ...BATCH1_GAMES_CATALOG,
+  ...BATCH2_GAMES_CATALOG,
   ...NEW_ACTIVITIES_CATALOG,
   ...FUN_ACTIVITIES_50_CATALOG,
 ];

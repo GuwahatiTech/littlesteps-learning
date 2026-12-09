@@ -100,11 +100,13 @@ import {
 } from './games/AdaptiveGamesSuite';
 import { NewGameRouter } from './games/NewGamesSuite';
 import { Batch1GameRouter } from './games/Batch1GamesSuite';
+import { Batch2GameRouter } from './games/Batch2GamesSuite';
 import { NewActivityRouter } from './games/NewActivitiesSuite';
 import { FunActivity50Router } from './games/FunActivities50Suite';
 import { GameNavigationProvider } from './games/GameArena';
 import { NEW_GAMES_CATALOG } from '../data/newGamesBank';
 import { isBatch1GameId } from '../data/batch1GamesBank';
+import { isBatch2GameId } from '../data/batch2GamesBank';
 import { NEW_ACTIVITIES_CATALOG } from '../data/newActivitiesBank';
 import { isFunActivity50Id } from '../data/funActivities50Bank';
 
@@ -198,6 +200,10 @@ export function GamesHub({
 
     if (isBatch1GameId(activeGame)) {
       return wrapStage(<Batch1GameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
+    }
+
+    if (isBatch2GameId(activeGame)) {
+      return wrapStage(<Batch2GameRouter key={activeGame} gameId={activeGame} {...commonProps} />);
     }
 
     if (isNewActivityId(activeGame)) {

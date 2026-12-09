@@ -245,6 +245,18 @@ export type Batch1GameId =
   | 'b1-food-chain-builder'
   | 'b1-pixel-mosaic-studio';
 
+export type Batch2GameId =
+  | 'b2-symmetry-sketch-studio'
+  | 'b2-sticker-scene-matcher'
+  | 'b2-bengali-kar-jadu'
+  | 'b2-hindi-matra-mantra'
+  | 'b2-assamese-swaracihna-khel'
+  | 'b2-colour-alchemy-mixer'
+  | 'b2-shape-riddle-builder'
+  | 'b2-river-bridge-coder'
+  | 'b2-scale-logic-weights'
+  | 'b2-india-world-wonders';
+
 export type GameDifficulty = 'easy' | 'medium' | 'hard';
 
 export type GameId =
@@ -252,6 +264,7 @@ export type GameId =
   | ExpandedGameId
   | NewGameId
   | Batch1GameId
+  | Batch2GameId
   | NewActivityId
   | FunActivity50Id;
 

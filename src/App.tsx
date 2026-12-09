@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CategoryId,
+  GameDifficulty,
   GameId,
   Language,
   ScoreMap,
@@ -21,6 +22,17 @@ import {
   upsertCloudGameProgress,
   type UserAccountProfile,
 } from './utils/accountSync';
+import {
+  loadStudioProgress,
+  recordBlackboardSession,
+  recordFineMotorCompletion,
+  recordHandwritingPractice,
+  recordRhymePlayed,
+  setStudioAgeGroup,
+  StudioAgeGroup,
+  StudioProgress,
+} from './utils/studioProgress';
+import { HandwritingScriptTab } from './data/handwritingData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
@@ -29,6 +41,10 @@ import { WorksheetsLibrary } from './components/WorksheetsLibrary';
 import { ParentZone } from './components/ParentZone';
 import { InfoPages } from './components/InfoPages';
 import { AccountModal } from './components/AccountModal';
+import { LittleHandsStudio } from './components/studios/LittleHandsStudio';
+import { HandwritingStudio } from './components/studios/HandwritingStudio';
+import { RhymesCornerStudio } from './components/studios/RhymesCornerStudio';
+import { MyBlackboardStudio } from './components/studios/MyBlackboardStudio';
 
 const STORAGE_KEYS = {
   lang: 'littlesteps_lang',
@@ -87,6 +103,10 @@ function parseHashView(): ViewId {
     'games',
     'worksheets',
     'parents',
+    'little-hands',
+    'handwriting',
+    'rhymes',
+    'blackboard',
     'about',
     'contact',
     'privacy',
@@ -114,6 +134,7 @@ export default function App() {
   const [activeGame, setActiveGame] = useState<GameId | null>(null);
   const [activeWorksheet, setActiveWorksheet] = useState<WorksheetId | null>(null);
   const [scores, setScores] = useState<ScoreMap>(readInitialScores);
+  const [studioProgress, setStudioProgress] = useState<StudioProgress>(loadStudioProgress);
   const [dailyCompletedDate, setDailyCompletedDate] = useState<string>(readInitialDailyDate);
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(readInitialNewsletter);
 
@@ -343,6 +364,32 @@ export default function App() {
     }
   };
 
+  const handleStudioAgeChange = useCallback((age: StudioAgeGroup) => {
+    setStudioProgress((prev) => setStudioAgeGroup(prev, age));
+  }, []);
+
+  const handleFineMotorComplete = useCallback(
+    (activityId: string, difficulty: GameDifficulty, stars = 3) => {
+      setStudioProgress((prev) => recordFineMotorCompletion(prev, activityId, difficulty, stars));
+    },
+    []
+  );
+
+  const handleHandwritingPractice = useCallback(
+    (script: HandwritingScriptTab, item: string, stars = 2) => {
+      setStudioProgress((prev) => recordHandwritingPractice(prev, script, item, stars));
+    },
+    []
+  );
+
+  const handleRhymePlayed = useCallback((rhymeId: string) => {
+    setStudioProgress((prev) => recordRhymePlayed(prev, rhymeId));
+  }, []);
+
+  const handleBlackboardSession = useCallback(() => {
+    setStudioProgress((prev) => recordBlackboardSession(prev));
+  }, []);
+
   const handleOpenAccount = useCallback((tab: 'login' | 'signup' = 'login') => {
     setAccountModalTab(tab);
     setAccountModalOpen(true);
@@ -431,6 +478,7 @@ export default function App() {
             onOpenWorksheetsLibrary={() => navigate('worksheets')}
             onOpenGamesHub={handleStartLearning}
             onOpenParentZone={() => navigate('parents')}
+            onNavigate={navigate}
             onDailyComplete={handleDailyComplete}
             onNewsletterSubscribe={handleNewsletterSubscribe}
           />
@@ -458,13 +506,53 @@ export default function App() {
           />
         )}
 
+        {currentView === 'little-hands' && (
+          <LittleHandsStudio
+            language={language}
+            progress={studioProgress}
+            onChangeAgeGroup={handleStudioAgeChange}
+            onCompleteActivity={handleFineMotorComplete}
+          />
+        )}
+
+        {currentView === 'handwriting' && (
+          <HandwritingStudio
+            language={language}
+            progress={studioProgress}
+            onChangeAgeGroup={handleStudioAgeChange}
+            onRecordPractice={handleHandwritingPractice}
+          />
+        )}
+
+        {currentView === 'rhymes' && (
+          <RhymesCornerStudio
+            language={language}
+            progress={studioProgress}
+            onChangeAgeGroup={handleStudioAgeChange}
+            onRecordRhyme={handleRhymePlayed}
+          />
+        )}
+
+        {currentView === 'blackboard' && (
+          <MyBlackboardStudio
+            language={language}
+            progress={studioProgress}
+            onChangeAgeGroup={handleStudioAgeChange}
+            onRecordBlackboard={handleBlackboardSession}
+          />
+        )}
+
         {currentView === 'parents' && (
           <ParentZone
             language={language}
+            studioProgress={studioProgress}
+            scores={scores}
             onOpenWorksheets={() => navigate('worksheets')}
             onOpenGames={handleStartLearning}
             onLaunchGame={handleLaunchGame}
             onOpenWorksheet={handleOpenWorksheet}
+            onNavigate={navigate}
+            onChangeStudioAge={handleStudioAgeChange}
           />
         )}
 

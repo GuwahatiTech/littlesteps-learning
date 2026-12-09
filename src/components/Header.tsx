@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Globe, Menu, User, X } from 'lucide-react';
-import { Language, ViewId } from '../types/learning';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Globe, Menu, User, X } from 'lucide-react';
+import { Language, LocalizedText, tText, ViewId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface HeaderProps {
@@ -52,6 +52,85 @@ const AUTH_LABELS: Record<
   },
 };
 
+const STUDIO_MENU_LABEL: LocalizedText = {
+  en: 'Studios',
+  hi: 'स्टूडियो',
+  as: 'ষ্টুডিঅ’',
+  bn: 'স্টুডিও',
+};
+
+const STUDIO_NAV_ITEMS: {
+  id: 'little-hands' | 'handwriting' | 'rhymes' | 'blackboard';
+  emoji: string;
+  label: LocalizedText;
+  shortDesc: LocalizedText;
+}[] = [
+  {
+    id: 'little-hands',
+    emoji: '✋',
+    label: {
+      en: 'Little Hands Studio',
+      hi: 'नन्हे हाथ स्टूडियो',
+      as: 'কণমানি হাতৰ ষ্টুডিঅ’',
+      bn: 'ছোট্ট হাতের স্টুডিও',
+    },
+    shortDesc: {
+      en: '10 fine motor & pencil control skills',
+      hi: '10 फाइन मोटर और पेंसिल अभ्यास',
+      as: '১০টা সূক্ষ্ম হাতৰ দক্ষতা',
+      bn: '১০টি ফাইন মোটর ও পেন্সিল দক্ষতা',
+    },
+  },
+  {
+    id: 'handwriting',
+    emoji: '✍️',
+    label: {
+      en: 'Handwriting Studio',
+      hi: 'हैंडराइटिंग स्टूडियो',
+      as: 'হস্তাক্ষৰ ষ্টুডিঅ’',
+      bn: 'হাতের লেখার স্টুডিও',
+    },
+    shortDesc: {
+      en: 'EN, HI, AS & BN stroke tracing',
+      hi: 'चार भाषाओं में अक्षर ट्रेसिंग',
+      as: 'চাৰি ভাষাত আখৰ লিখা অনুশীলন',
+      bn: 'চার ভাষায় অক্ষর ও মাত্রা লেখা',
+    },
+  },
+  {
+    id: 'rhymes',
+    emoji: '🎵',
+    label: {
+      en: 'Rhymes & Poems Corner',
+      hi: 'कविता और गीत कोना',
+      as: 'কবিতা আৰু গীতৰ কোণ',
+      bn: 'ছড়া ও কবিতার কোণ',
+    },
+    shortDesc: {
+      en: '31 interactive sing-along rhymes',
+      hi: '31 इंटरैक्टिव कविताएँ और गीत',
+      as: '৩১টা মধুৰ শিশু কবিতা',
+      bn: '৩১টি মজার ছড়া ও কবিতা',
+    },
+  },
+  {
+    id: 'blackboard',
+    emoji: '🧑‍🏫',
+    label: {
+      en: 'My Blackboard',
+      hi: 'मेरा ब्लैकबोर्ड',
+      as: 'মোৰ ব্লেকবৰ্ড',
+      bn: 'আমার ব্ল্যাকবোর্ড',
+    },
+    shortDesc: {
+      en: 'Chalk slate, guides & PNG save',
+      hi: 'चॉक स्लेट, गाइड और चित्र सहेजें',
+      as: 'চক স্লেট, গাইড আৰু ছবি সংৰক্ষণ',
+      bn: 'চক স্লেট, গাইড ও ছবি সেভ',
+    },
+  },
+];
+
 export function Header({
   currentView,
   language,
@@ -64,12 +143,41 @@ export function Header({
   onOpenAccount,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [studiosOpen, setStudiosOpen] = useState(false);
+  const studiosRef = useRef<HTMLDivElement | null>(null);
   const t = TRANSLATIONS[language];
   const authLabel = AUTH_LABELS[language];
 
-  const navItems: { id: ViewId; label: string }[] = [
+  const isStudioActive =
+    currentView === 'little-hands' ||
+    currentView === 'handwriting' ||
+    currentView === 'rhymes' ||
+    currentView === 'blackboard';
+
+  useEffect(() => {
+    if (!studiosOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (studiosRef.current && !studiosRef.current.contains(e.target as Node)) {
+        setStudiosOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStudiosOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [studiosOpen]);
+
+  const navItemsBeforeStudios: { id: ViewId; label: string }[] = [
     { id: 'home', label: t.nav.home },
     { id: 'games', label: t.nav.games },
+  ];
+
+  const navItemsAfterStudios: { id: ViewId; label: string }[] = [
     { id: 'worksheets', label: t.nav.worksheets },
     { id: 'parents', label: t.nav.parents },
     { id: 'about', label: t.nav.about },
@@ -78,6 +186,7 @@ export function Header({
   const handleNavClick = (view: ViewId) => {
     onNavigate(view);
     setMobileOpen(false);
+    setStudiosOpen(false);
   };
 
   const firstName = userName?.trim().split(/\s+/)[0] || authLabel.account;
@@ -103,9 +212,86 @@ export function Header({
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-5 lg:gap-6 text-[15px] font-semibold text-slate-700"
+          className="hidden md:flex items-center gap-4 lg:gap-5 text-[15px] font-semibold text-slate-700"
         >
-          {navItems.map((item) => {
+          {navItemsBeforeStudios.map((item) => {
+            const isActive = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] ${
+                  isActive
+                    ? 'border-[#D94A2B] text-slate-950'
+                    : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-amber-300'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+
+          {/* Early Learning Studios Dropdown */}
+          <div className="relative" ref={studiosRef}>
+            <button
+              type="button"
+              onClick={() => setStudiosOpen((prev) => !prev)}
+              aria-expanded={studiosOpen}
+              aria-haspopup="menu"
+              className={`py-1.5 border-b-2 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D94A2B] ${
+                isStudioActive
+                  ? 'border-[#D94A2B] text-slate-950'
+                  : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-amber-300'
+              }`}
+            >
+              <span>{tText(STUDIO_MENU_LABEL, language)}</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${studiosOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {studiosOpen && (
+              <div
+                role="menu"
+                aria-label="Early Learning Studios"
+                className="absolute left-0 top-full mt-2 w-72 rounded-2xl bg-white border border-amber-200 shadow-lg p-2 space-y-1 z-50"
+              >
+                {STUDIO_NAV_ITEMS.map((studio) => {
+                  const active = currentView === studio.id;
+                  return (
+                    <button
+                      key={studio.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNavClick(studio.id)}
+                      className={`w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors ${
+                        active
+                          ? 'bg-amber-100/90 text-slate-950'
+                          : 'hover:bg-amber-50 text-slate-800'
+                      }`}
+                    >
+                      <span className="text-xl leading-none mt-0.5 shrink-0" aria-hidden="true">
+                        {studio.emoji}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-extrabold text-slate-900">
+                          {tText(studio.label, language)}
+                        </span>
+                        <span className="block text-xs text-slate-500">
+                          {tText(studio.shortDesc, language)}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {navItemsAfterStudios.map((item) => {
             const isActive = currentView === item.id;
             return (
               <button
@@ -210,7 +396,7 @@ export function Header({
       {mobileOpen && (
         <div className="md:hidden border-t border-amber-200/80 bg-[#FFFDF8] px-4 pt-3 pb-5 space-y-4 shadow-lg">
           <nav aria-label="Mobile Primary" className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {[...navItemsBeforeStudios, ...navItemsAfterStudios].map((item) => {
               const isActive = currentView === item.id;
               return (
                 <button
@@ -227,6 +413,34 @@ export function Header({
                 </button>
               );
             })}
+
+            <div className="pt-2 mt-1 border-t border-amber-100">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-amber-800 px-3 mb-1.5">
+                {tText(STUDIO_MENU_LABEL, language)}
+              </p>
+              <div className="grid grid-cols-1 gap-1">
+                {STUDIO_NAV_ITEMS.map((studio) => {
+                  const active = currentView === studio.id;
+                  return (
+                    <button
+                      key={studio.id}
+                      type="button"
+                      onClick={() => handleNavClick(studio.id)}
+                      className={`w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                        active
+                          ? 'bg-amber-100 text-slate-950'
+                          : 'text-slate-700 hover:bg-amber-50'
+                      }`}
+                    >
+                      <span className="text-lg" aria-hidden="true">
+                        {studio.emoji}
+                      </span>
+                      <span>{tText(studio.label, language)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </nav>
 
           <div className="pt-2 border-t border-amber-100">

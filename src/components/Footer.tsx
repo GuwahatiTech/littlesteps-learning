@@ -78,6 +78,66 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                   {t.nav.parents}
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('little-hands')}
+                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'नन्हे हाथ स्टूडियो'
+                    : language === 'as'
+                    ? 'কণমানি হাতৰ ষ্টুডিঅ’'
+                    : language === 'bn'
+                    ? 'ছোট্ট হাতের স্টুডিও'
+                    : 'Little Hands Studio'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('handwriting')}
+                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'हैंडराइटिंग स्टूडियो'
+                    : language === 'as'
+                    ? 'হস্তাক্ষৰ ষ্টুডিঅ’'
+                    : language === 'bn'
+                    ? 'হাতের লেখার স্টুডিও'
+                    : 'Handwriting Studio'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('rhymes')}
+                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'कविता और गीत कोना'
+                    : language === 'as'
+                    ? 'কবিতা আৰু গীতৰ কোণ'
+                    : language === 'bn'
+                    ? 'ছড়া ও কবিতার কোণ'
+                    : 'Rhymes & Poems Corner'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('blackboard')}
+                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'मेरा ब्लैकबोर्ड'
+                    : language === 'as'
+                    ? 'মোৰ ব্লেকবৰ্ড'
+                    : language === 'bn'
+                    ? 'আমার ব্ল্যাকবোর্ড'
+                    : 'My Blackboard'}
+                </button>
+              </li>
             </ul>
           </div>
 

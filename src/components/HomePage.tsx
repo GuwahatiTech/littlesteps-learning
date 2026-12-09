@@ -11,8 +11,10 @@ import {
   CategoryId,
   GameId,
   Language,
+  LocalizedText,
   ScoreMap,
   tText,
+  ViewId,
   WorksheetId,
 } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -43,9 +45,107 @@ interface HomePageProps {
   onOpenWorksheetsLibrary: () => void;
   onOpenGamesHub: () => void;
   onOpenParentZone: () => void;
+  onNavigate?: (view: ViewId) => void;
   onDailyComplete: () => void;
   onNewsletterSubscribe: (email: string | null) => void;
 }
+
+const EARLY_LEARNING_STUDIOS: {
+  id: 'little-hands' | 'handwriting' | 'rhymes' | 'blackboard';
+  emoji: string;
+  bgClass: string;
+  borderClass: string;
+  badgeClass: string;
+  ageTag: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
+  cta: LocalizedText;
+}[] = [
+  {
+    id: 'little-hands',
+    emoji: '✋',
+    bgClass: 'bg-[#FFF0F5]',
+    borderClass: 'border-rose-200/80',
+    badgeClass: 'bg-rose-100 text-rose-900',
+    ageTag: { en: '10 Fine Motor Skills · Ages 4–8', hi: '10 फाइन मोटर कौशल · आयु 4–8', as: '১০টা সূক্ষ্ম হাতৰ দক্ষতা · বয়স ৪–৮', bn: '১০টি ফাইন মোটর দক্ষতা · বয়স ৪–৮' },
+    title: {
+      en: 'Little Hands Studio',
+      hi: 'नन्हे हाथ स्टूडियो',
+      as: 'কণমানি হাতৰ ষ্টুডিঅ’',
+      bn: 'ছোট্ট হাতের স্টুডিও',
+    },
+    description: {
+      en: 'Bead threading, pencil control, virtual scissor practice, play dough shapes, pinboards & hand-eye games.',
+      hi: 'मोती पिरोना, पेंसिल कंट्रोल, वर्चुअल कैंची, प्ले डो आकृतियाँ और पिनबोर्ड अभ्यास।',
+      as: 'মণি গাঁথা, পেঞ্চিল নিয়ন্ত্ৰণ, কেঁচী অনুশীলন, প্লে-ড’ আকৃতি আৰু পিনবৰ্ড খেল।',
+      bn: 'পুঁতি গাঁথা, পেন্সিল নিয়ন্ত্রণ, ভার্চুয়াল কাঁচি, প্লে-ডো আকৃতি ও পিনবোর্ড খেলা।',
+    },
+    cta: { en: 'Open Little Hands', hi: 'नन्हे हाथ खोलें', as: 'কণমানি হাত খোলক', bn: 'ছোট্ট হাত খোলো' },
+  },
+  {
+    id: 'handwriting',
+    emoji: '✍️',
+    bgClass: 'bg-[#EAF6FF]',
+    borderClass: 'border-sky-200/80',
+    badgeClass: 'bg-sky-100 text-sky-900',
+    ageTag: { en: '4 Scripts · Trace, Copy & Free', hi: '4 लिपियाँ · ट्रेस, कॉपी और स्वतंत्र', as: '৪টা লিপি · ট্ৰেচ, কপি আৰু মুক্ত', bn: '৪টি লিপি · ট্রেস, কপি ও মুক্ত' },
+    title: {
+      en: 'Handwriting Studio',
+      hi: 'हैंडराइटिंग स्टूडियो',
+      as: 'হস্তাক্ষৰ ষ্টুডিঅ’',
+      bn: 'হাতের লেখার স্টুডিও',
+    },
+    description: {
+      en: 'Guided stroke-order tracing for English a–z & A–Z, Hindi, Assamese & Bengali letters, matras and words.',
+      hi: 'अंग्रेज़ी a–z, A–Z, हिंदी, असमिया और बांग्ला अक्षरों व मात्राओं का स्ट्रोक-ऑर्डर अभ्यास।',
+      as: 'ইংৰাজী, হিন্দী, অসমীয়া আৰু বাংলা বৰ্ণমালা, স্বৰচিহ্ন আৰু শব্দৰ হাতৰ আখৰ অনুশীলন।',
+      bn: 'ইংরেজি, হিন্দি, অসমীয়া ও বাংলা বর্ণমালা, মাত্রা এবং শব্দ লেখার স্ট্রোক গাইড।',
+    },
+    cta: { en: 'Start Writing', hi: 'लेखन शुरू करें', as: 'লিখা আৰম্ভ কৰক', bn: 'লেখা শুরু করো' },
+  },
+  {
+    id: 'rhymes',
+    emoji: '🎵',
+    bgClass: 'bg-[#F3EEFF]',
+    borderClass: 'border-violet-200/80',
+    badgeClass: 'bg-violet-100 text-violet-900',
+    ageTag: { en: '31 Multilingual Rhymes · Read-Along', hi: '31 कविताएँ · साथ-साथ गाएँ', as: '৩১টা কবিতা · একেলগে গাওক', bn: '৩১টি ছড়া · একসাথে গাও' },
+    title: {
+      en: 'Rhymes & Poems Corner',
+      hi: 'कविता और गीत कोना',
+      as: 'কবিতা আৰু গীতৰ কোণ',
+      bn: 'ছড়া ও কবিতার কোণ',
+    },
+    description: {
+      en: 'Sing along to English nursery rhymes, Hindi बाल कविताएँ, authentic Assamese শিশু কবিতা and Bengali ছড়া.',
+      hi: 'अंग्रेज़ी, हिंदी बाल कविताएँ, असमिया और बांग्ला कविताओं का लयबद्ध पठन और गायन।',
+      as: 'ইংৰাজী, হিন্দী, মৌলিক অসমীয়া শিশু কবিতা আৰু বাংলা ছড়া সুৰৰ সৈতে পঢ়া-শুনা।',
+      bn: 'ইংরেজি, হিন্দি, অসমীয়া ও বাংলা মজার ছড়া সুরে সুরে পড়া ও গাওয়া।',
+    },
+    cta: { en: 'Sing & Listen', hi: 'कविताएँ सुनें', as: 'কবিতা শুনক', bn: 'ছড়া শোনো' },
+  },
+  {
+    id: 'blackboard',
+    emoji: '🧑‍🏫',
+    bgClass: 'bg-[#EBFBF2]',
+    borderClass: 'border-emerald-200/80',
+    badgeClass: 'bg-emerald-100 text-emerald-900',
+    ageTag: { en: '5 Chalk Colours · 8 Modes', hi: '5 चॉक रंग · 8 मोड', as: '৫টা চক ৰং · ৮টা মোড', bn: '৫টি চক রং · ৮টি মোড' },
+    title: {
+      en: 'My Blackboard',
+      hi: 'मेरा ब्लैकबोर्ड',
+      as: 'মোৰ ব্লেকবৰ্ড',
+      bn: 'আমার ব্ল্যাকবোর্ড',
+    },
+    description: {
+      en: 'Classic wooden-framed green blackboard with chalk colours, dotted letter & shape guides, local save and PNG export.',
+      hi: 'पारंपरिक हरा ब्लैकबोर्ड, रंगीन चॉक, अक्षर-अंक गाइड, लोकल सेव और PNG डाउनलोड।',
+      as: 'কাঠৰ ফ্ৰেমৰ সেউজীয়া ব্লেকবৰ্ড, ৰঙীন চক, বৰ্ণমালা-আকৃতি গাইড আৰু ছবি সংৰক্ষণ।',
+      bn: 'ক্লাসিক কাঠের ফ্রেমের সবুজ ব্ল্যাকবোর্ড, রঙিন চক, অক্ষর-আকৃতি গাইড ও PNG সেভ।',
+    },
+    cta: { en: 'Open Blackboard', hi: 'ब्लैकबोर्ड खोलें', as: 'ব্লেকবৰ্ড খোলক', bn: 'ব্ল্যাকবোর্ড খোলো' },
+  },
+];
 
 const CATEGORIES_META: {
   id: CategoryId;
@@ -95,6 +195,7 @@ export function HomePage({
   onOpenWorksheetsLibrary,
   onOpenGamesHub,
   onOpenParentZone,
+  onNavigate,
   onDailyComplete,
   onNewsletterSubscribe,
 }: HomePageProps) {
@@ -241,6 +342,69 @@ export function HomePage({
               <HeroMeadowIllustration className="w-full h-full rounded-[1.5rem]" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 1B. EARLY LEARNING STUDIOS (4 Interactive Centres) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-4">
+        <div className="max-w-2xl">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1.5">
+            {language === 'hi'
+              ? 'नया अर्ली लर्निंग स्टूडियो'
+              : language === 'as'
+              ? 'নতুন আৰম্ভণি শিক্ষণ ষ্টুডিঅ’'
+              : language === 'bn'
+              ? 'নতুন আর্লি লার্নিং স্টুডিও'
+              : 'Early Learning Studio · Ages 4–8'}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+            {language === 'hi'
+              ? 'हाथ, लेखन, कविता और ब्लैकबोर्ड स्टूडियो'
+              : language === 'as'
+              ? 'হাতৰ দক্ষতা, হস্তাক্ষৰ, কবিতা আৰু ব্লেকবৰ্ড ষ্টুডিঅ’'
+              : language === 'bn'
+              ? 'ফাইন মোটর, হাতের লেখা, ছড়া ও ব্ল্যাকবোর্ড স্টুডিও'
+              : 'Four Hands-On Early Learning Studios'}
+          </h2>
+          <p className="mt-2.5 text-base sm:text-lg text-slate-600">
+            {language === 'hi'
+              ? 'फाइन मोटर अभ्यास, 4 भाषाओं में सुंदर लिखावट, संगीतमय कविताएँ और पारंपरिक चॉक ब्लैकबोर्ड — सब एक ही सुरक्षित जगह पर।'
+              : language === 'as'
+              ? 'আঙুলিৰ নিয়ন্ত্ৰণ, ৪টা ভাষাত ধুনীয়া হাতৰ আখৰ, শিশু কবিতা আৰু চক ব্লেকবৰ্ড — সকলো এটা সুৰক্ষিত ঠাইত।'
+              : language === 'bn'
+              ? 'আঙুলের দক্ষতা, ৪ ভাষায় সুন্দর হাতের লেখা, ছড়ার গান আর ক্লাসরুম ব্ল্যাকবোর্ড — সব এক নিরাপদ জায়গায়।'
+              : 'Build pencil readiness, practise 4-language handwriting, sing along to 31 rhymes, and draw with chalk on a wooden blackboard.'}
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {EARLY_LEARNING_STUDIOS.map((studio) => (
+            <button
+              key={studio.id}
+              type="button"
+              onClick={() => onNavigate?.(studio.id)}
+              className={`group text-left rounded-3xl ${studio.bgClass} border ${studio.borderClass} p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]`}
+            >
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-white/90 border border-white shadow-xs flex items-center justify-center text-3xl mb-4" aria-hidden="true">
+                  {studio.emoji}
+                </div>
+                <p className={`inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg ${studio.badgeClass} mb-2.5`}>
+                  {tText(studio.ageTag, language)}
+                </p>
+                <h3 className="font-display text-xl font-extrabold text-slate-900">
+                  {tText(studio.title, language)}
+                </h3>
+                <p className="mt-2 text-sm text-slate-700 leading-relaxed">
+                  {tText(studio.description, language)}
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 group-hover:text-[#D94A2B] transition-colors">
+                <span>{tText(studio.cta, language)}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 

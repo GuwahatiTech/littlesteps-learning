@@ -25,6 +25,8 @@ import {
   HINDI_VYANJAN,
 } from '../../data/languageAlphabets';
 import {
+  ASSAMESE_CONJUNCTS,
+  BENGALI_CONJUNCTS,
   getStrokeStepsForCharacter,
   HandwritingMode,
   HandwritingScriptTab,
@@ -206,6 +208,17 @@ export function HandwritingStudio({
           speechLang: 'as' as Language,
         }));
       }
+      if (indicSubMode === 'additional') {
+        return ASSAMESE_CONJUNCTS.map((c) => ({
+          id: `as-conj-${c.letter}`,
+          display: c.letter,
+          word: `${c.word} (${c.meaningEn})`,
+          emoji: c.emoji,
+          phonicsOrHint: `${c.components} = ${c.letter} · ${c.transliteration}`,
+          speakQuery: `${c.letter}, ${c.word}`,
+          speechLang: 'as' as Language,
+        }));
+      }
       const list = indicSubMode === 'vowels' ? ASSAMESE_SWARABORNA : ASSAMESE_BYANJANBORNA;
       return list.map((it) => ({
         id: it.letter,
@@ -237,6 +250,17 @@ export function HandwritingStudio({
         emoji: m.emoji,
         phonicsOrHint: `${m.name} · ${m.baseSample} = ${m.combinedSample}`,
         speakQuery: `${m.combinedSample}, ${m.word}`,
+        speechLang: 'bn' as Language,
+      }));
+    }
+    if (indicSubMode === 'additional') {
+      return BENGALI_CONJUNCTS.map((c) => ({
+        id: `bn-conj-${c.letter}`,
+        display: c.letter,
+        word: `${c.word} (${c.meaningEn})`,
+        emoji: c.emoji,
+        phonicsOrHint: `${c.components} = ${c.letter} · ${c.transliteration}`,
+        speakQuery: `${c.letter}, ${c.word}`,
         speechLang: 'bn' as Language,
       }));
     }
@@ -299,6 +323,14 @@ export function HandwritingStudio({
     };
   };
 
+  const getStylusWidth = (e: React.PointerEvent<HTMLCanvasElement>, baseWidth: number) => {
+    if (tool === 'eraser') return baseWidth * 1.8;
+    if (e.pointerType === 'pen' && e.pressure > 0) {
+      return Math.max(3, baseWidth * (0.6 + e.pressure * 0.8));
+    }
+    return baseWidth;
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -309,11 +341,12 @@ export function HandwritingStudio({
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
+    const w = getStylusWidth(e, penSize);
     ctx.save();
     ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
     ctx.fillStyle = inkColor;
     ctx.beginPath();
-    ctx.arc(pos.x, pos.y, (tool === 'eraser' ? penSize * 1.6 : penSize) / 2, 0, Math.PI * 2);
+    ctx.arc(pos.x, pos.y, w / 2, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   };
@@ -329,7 +362,7 @@ export function HandwritingStudio({
     ctx.save();
     ctx.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
     ctx.strokeStyle = inkColor;
-    ctx.lineWidth = tool === 'eraser' ? penSize * 1.8 : penSize;
+    ctx.lineWidth = getStylusWidth(e, penSize);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -477,6 +510,7 @@ export function HandwritingStudio({
               setSelectedIndex(0);
               setIndicSubMode('vowels');
               setEnglishIncludeWords(false);
+              setMatchStatus(null);
             }}
             className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap ${
               scriptTab === tab.id
@@ -546,9 +580,15 @@ export function HandwritingStudio({
                       ? `ব্যঞ্জনবৰ্ণ (${ASSAMESE_BYANJANBORNA.length})`
                       : `ব্যঞ্জনবর্ণ (${BENGALI_BYANJANBORNA.length})`,
                 },
-                ...(scriptTab === 'hi'
-                  ? [{ id: 'additional' as IndicSubMode, label: `संयुक्त व अतिरिक्त (क्ष त्र ज्ञ श्र ड़ ढ़)` }]
-                  : []),
+                {
+                  id: 'additional' as IndicSubMode,
+                  label:
+                    scriptTab === 'hi'
+                      ? `संयुक्त व अतिरिक्त (${HINDI_ADDITIONAL.length})`
+                      : scriptTab === 'as'
+                      ? `যুক্তাক্ষৰ (${ASSAMESE_CONJUNCTS.length})`
+                      : `যুক্তবর্ণ (${BENGALI_CONJUNCTS.length})`,
+                },
                 {
                   id: 'matra',
                   label:
@@ -1015,11 +1055,24 @@ export function HandwritingStudio({
                       >
                         {currentEntry.display}
                       </text>
-                      {/* Starting guide marker */}
-                      <circle cx="290" cy="110" r="9" fill="#22C55E" opacity="0.8" />
-                      <text x="290" y="114" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">
-                        1
-                      </text>
+                      {/* Starting guide marker aligned to first stroke start */}
+                      {(() => {
+                        const firstStart = strokeSteps[0]?.start ?? { x: 80, y: 70 };
+                        const dotX = !isIndic && currentEntry.display.length === 1
+                          ? 260 + firstStart.x
+                          : 270;
+                        const dotY = !isIndic && currentEntry.display.length === 1
+                          ? 50 + firstStart.y * 1.15
+                          : 108;
+                        return (
+                          <>
+                            <circle cx={dotX} cy={dotY} r="10" fill="#22C55E" opacity="0.88" />
+                            <text x={dotX} y={dotY + 4} textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">
+                              1
+                            </text>
+                          </>
+                        );
+                      })()}
                     </>
                   )}
                 </svg>

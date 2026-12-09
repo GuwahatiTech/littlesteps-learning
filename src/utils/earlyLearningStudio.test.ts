@@ -12,12 +12,15 @@ import {
   SCISSOR_CUT_SPECS,
 } from '../data/littleHandsData';
 import {
+  ASSAMESE_CONJUNCTS,
+  BENGALI_CONJUNCTS,
   getStrokeStepsForCharacter,
   LOCALIZED_NUMERALS,
   LOWERCASE_STROKES,
   UPPERCASE_STROKES,
   WORD_WRITING_BANKS,
 } from '../data/handwritingData';
+import { getAudioPlaybackCapability } from './speechAndAudio';
 import {
   ASSAMESE_BYANJANBORNA,
   ASSAMESE_SWARABORNA,
@@ -207,4 +210,32 @@ test('Existing LittleSteps library counts remain 100% intact (107 games, 80 acti
   assert.equal(gamesCount, 107);
   assert.equal(activitiesCount, 80);
   assert.equal(WORKSHEETS_CATALOG.length, 32);
+});
+
+test('Indic conjunct letters and Unicode scripts render cleanly across Hindi, Assamese, and Bengali', () => {
+  assert.equal(HINDI_ADDITIONAL.length, 6);
+  assert.equal(ASSAMESE_CONJUNCTS.length, 6);
+  assert.equal(BENGALI_CONJUNCTS.length, 6);
+
+  // Verify Devanagari Unicode block (\u0900-\u097F) for Hindi
+  for (const item of [...HINDI_SWAR, ...HINDI_VYANJAN, ...HINDI_ADDITIONAL]) {
+    assert.match(item.letter, /[\u0900-\u097F]/, `Non-Devanagari Hindi letter: ${item.letter}`);
+  }
+  // Verify Bengali-Assamese Unicode block (\u0980-\u09FF) for Assamese & Bengali
+  for (const item of [...ASSAMESE_SWARABORNA, ...ASSAMESE_BYANJANBORNA, ...ASSAMESE_CONJUNCTS]) {
+    assert.match(item.letter, /[\u0980-\u09FF]/, `Non-Indic Assamese letter: ${item.letter}`);
+  }
+  for (const item of [...BENGALI_SWARABORNA, ...BENGALI_BYANJANBORNA, ...BENGALI_CONJUNCTS]) {
+    assert.match(item.letter, /[\u0980-\u09FF]/, `Non-Indic Bengali letter: ${item.letter}`);
+  }
+  // Verify Bengali conjuncts contain standard Bengali র (U+09B0) and Assamese conjuncts contain Assamese ৰ (U+09F0)
+  assert.ok(ASSAMESE_CONJUNCTS.some((c) => c.letter.includes('ৰ')));
+  assert.ok(BENGALI_CONJUNCTS.some((c) => c.letter.includes('র')));
+});
+
+test('Audio capability helper honestly reports no audio support in non-browser environment', () => {
+  const cap = getAudioPlaybackCapability();
+  assert.equal(cap.speechSupported, false);
+  assert.equal(cap.webAudioSupported, false);
+  assert.equal(cap.canPlayAnySound, false);
 });

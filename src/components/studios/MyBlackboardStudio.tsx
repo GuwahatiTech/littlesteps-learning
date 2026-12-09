@@ -312,7 +312,7 @@ export function MyBlackboardStudio({
     if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
     recordedThisBoardRef.current = false;
     setFeedback(null);
-    playGentleTone(330, 0.08);
+    playGentleTone(330, 80);
   }, [pushSnapshot]);
 
   const handleUndo = useCallback(() => {
@@ -359,8 +359,10 @@ export function MyBlackboardStudio({
   const drawChalkSegment = (
     ctx: CanvasRenderingContext2D,
     from: { x: number; y: number },
-    to: { x: number; y: number }
+    to: { x: number; y: number },
+    pressureScale = 1
   ) => {
+    const effectiveSize = Math.max(3, chalkSize * pressureScale);
     ctx.save();
     if (isEraser) {
       ctx.globalCompositeOperation = 'destination-out';
@@ -379,7 +381,7 @@ export function MyBlackboardStudio({
       // Soft chalk outer halo
       ctx.strokeStyle = chalkColor;
       ctx.globalAlpha = 0.25;
-      ctx.lineWidth = chalkSize + 4;
+      ctx.lineWidth = effectiveSize + 4;
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(to.x, to.y);
@@ -387,7 +389,7 @@ export function MyBlackboardStudio({
 
       // Core chalk stroke
       ctx.globalAlpha = 0.92;
-      ctx.lineWidth = chalkSize;
+      ctx.lineWidth = effectiveSize;
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(to.x, to.y);
@@ -399,14 +401,17 @@ export function MyBlackboardStudio({
       ctx.fillStyle = chalkColor;
       for (let i = 0; i < steps; i++) {
         const t = i / steps;
-        const gx = from.x + (to.x - from.x) * t + (Math.random() - 0.5) * chalkSize * 0.9;
-        const gy = from.y + (to.y - from.y) * t + (Math.random() - 0.5) * chalkSize * 0.9;
+        const gx = from.x + (to.x - from.x) * t + (Math.random() - 0.5) * effectiveSize * 0.9;
+        const gy = from.y + (to.y - from.y) * t + (Math.random() - 0.5) * effectiveSize * 0.9;
         ctx.globalAlpha = 0.35 + Math.random() * 0.35;
         ctx.fillRect(gx, gy, 1.8, 1.8);
       }
     }
     ctx.restore();
   };
+
+  const getPressureScale = (e: React.PointerEvent<HTMLCanvasElement>) =>
+    e.pointerType === 'pen' && e.pressure > 0 ? 0.6 + e.pressure * 0.8 : 1;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -418,7 +423,7 @@ export function MyBlackboardStudio({
     lastPointRef.current = pt;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      drawChalkSegment(ctx, pt, { x: pt.x + 0.4, y: pt.y + 0.4 });
+      drawChalkSegment(ctx, pt, { x: pt.x + 0.4, y: pt.y + 0.4 }, getPressureScale(e));
     }
   };
 
@@ -429,7 +434,7 @@ export function MyBlackboardStudio({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const pt = getCanvasPoint(e);
-    drawChalkSegment(ctx, lastPointRef.current, pt);
+    drawChalkSegment(ctx, lastPointRef.current, pt, getPressureScale(e));
     lastPointRef.current = pt;
   };
 

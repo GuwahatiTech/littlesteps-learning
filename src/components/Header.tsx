@@ -194,7 +194,7 @@ export function Header({
 
   return (
     <header className="no-print sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-amber-200/70">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3 sm:gap-5 lg:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 h-[72px] flex items-center justify-between gap-2.5 sm:gap-4 lg:gap-4 xl:gap-6">
         <button
           type="button"
           onClick={() => handleNavClick('home')}
@@ -212,7 +212,7 @@ export function Header({
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-4 lg:gap-5 text-[15px] font-semibold text-slate-700"
+          className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm xl:text-[15px] font-semibold text-slate-700"
         >
           {navItemsBeforeStudios.map((item) => {
             const isActive = currentView === item.id;
@@ -376,7 +376,7 @@ export function Header({
               setMobileOpen(false);
               onStartLearning();
             }}
-            className="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
+            className="hidden xl:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94A2B]"
           >
             {t.nav.startLearning}
           </button>
@@ -386,7 +386,7 @@ export function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-amber-200 bg-white text-slate-800 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-[#D94A2B]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-amber-200 bg-white text-slate-800 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-[#D94A2B]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -394,7 +394,7 @@ export function Header({
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-amber-200/80 bg-[#FFFDF8] px-4 pt-3 pb-5 space-y-4 shadow-lg">
+        <div className="lg:hidden border-t border-amber-200/80 bg-[#FFFDF8] px-4 pt-3 pb-5 space-y-4 shadow-lg">
           <nav aria-label="Mobile Primary" className="flex flex-col gap-1">
             {[...navItemsBeforeStudios, ...navItemsAfterStudios].map((item) => {
               const isActive = currentView === item.id;

@@ -331,3 +331,32 @@ export const LOCALIZED_NUMERALS: Record<Language, string[]> = {
   as: ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০'],
   bn: ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০'],
 };
+
+export interface ConjunctEntry {
+  letter: string;
+  components: string;
+  transliteration: string;
+  word: string;
+  meaningEn: string;
+  emoji: string;
+}
+
+/** Essential Assamese conjunct letters (যুক্তাক্ষৰ) for primary learners */
+export const ASSAMESE_CONJUNCTS: ConjunctEntry[] = [
+  { letter: 'ক্ষ', components: 'ক + ষ', transliteration: 'khyo', word: 'পক্ষী', meaningEn: 'Bird', emoji: '🕊️' },
+  { letter: 'জ্ঞ', components: 'জ + ঞ', transliteration: 'gyo', word: 'জ্ঞান', meaningEn: 'Knowledge', emoji: '📖' },
+  { letter: 'ত্ৰ', components: 'ত + ৰ', transliteration: 'tro', word: 'চিত্ৰ', meaningEn: 'Picture', emoji: '🖼️' },
+  { letter: 'শ্ৰ', components: 'শ + ৰ', transliteration: 'xro', word: 'শ্ৰম', meaningEn: 'Hard work', emoji: '🌟' },
+  { letter: 'ক্ত', components: 'ক + ত', transliteration: 'kto', word: 'ভক্ত', meaningEn: 'Devoted', emoji: '🙏' },
+  { letter: 'ন্ত', components: 'ন + ত', transliteration: 'nto', word: 'বসন্ত', meaningEn: 'Spring', emoji: '🌸' },
+];
+
+/** Essential Bengali conjunct letters (যুক্তবর্ণ) for primary learners */
+export const BENGALI_CONJUNCTS: ConjunctEntry[] = [
+  { letter: 'ক্ষ', components: 'ক + ষ', transliteration: 'kkho', word: 'পাখি / শিক্ষা', meaningEn: 'Education', emoji: '🎓' },
+  { letter: 'জ্ঞ', components: 'জ + ঞ', transliteration: 'ggo', word: 'জ্ঞান', meaningEn: 'Knowledge', emoji: '📖' },
+  { letter: 'ত্র', components: 'ত + র', transliteration: 'tro', word: 'চিত্র', meaningEn: 'Picture', emoji: '🖼️' },
+  { letter: 'শ্র', components: 'শ + র', transliteration: 'shro', word: 'পরিশ্রম', meaningEn: 'Hard work', emoji: '🌟' },
+  { letter: 'ক্ত', components: 'ক + ত', transliteration: 'kto', word: 'শক্তি', meaningEn: 'Strength', emoji: '💪' },
+  { letter: 'ন্ত', components: 'ন + ত', transliteration: 'nto', word: 'বসন্ত', meaningEn: 'Spring', emoji: '🌸' },
+];

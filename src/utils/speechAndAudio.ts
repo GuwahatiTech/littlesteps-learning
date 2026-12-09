@@ -68,6 +68,33 @@ export function speakText(text: string, lang: Language = 'en', rate = 0.85): boo
   }
 }
 
+export function isWebAudioSupported(): boolean {
+  if (typeof window === 'undefined') return false;
+  return Boolean(
+    window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  );
+}
+
+export interface AudioPlaybackCapability {
+  muted: boolean;
+  speechSupported: boolean;
+  webAudioSupported: boolean;
+  canPlayAnySound: boolean;
+}
+
+export function getAudioPlaybackCapability(): AudioPlaybackCapability {
+  const muted = isAudioMuted();
+  const speechSupported = isSpeechSupported();
+  const webAudioSupported = isWebAudioSupported();
+  return {
+    muted,
+    speechSupported,
+    webAudioSupported,
+    canPlayAnySound: !muted && (speechSupported || webAudioSupported),
+  };
+}
+
 let sharedAudioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -87,25 +114,29 @@ function getAudioContext(): AudioContext | null {
 
 /**
  * Gentle synthesized chime using Web Audio API (used for colour sequence & cheerful feedback).
+ * durationMs is in milliseconds (e.g. 140 = 0.14s).
  */
-export function playGentleTone(frequencyHz: number, durationMs = 240): void {
-  if (isAudioMuted()) return;
+export function playGentleTone(frequencyHz: number, durationMs = 240): boolean {
+  if (isAudioMuted()) return false;
   try {
     const ctx = getAudioContext();
-    if (!ctx) return;
+    if (!ctx) return false;
+    const safeDurationSec = Math.max(0.05, durationMs / 1000);
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(frequencyHz, ctx.currentTime);
     gain.gain.setValueAtTime(0.001, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + safeDurationSec);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + durationMs / 1000 + 0.02);
+    osc.stop(ctx.currentTime + safeDurationSec + 0.02);
+    return true;
   } catch {
     // Ignore audio context errors on restricted devices
+    return false;
   }
 }
 

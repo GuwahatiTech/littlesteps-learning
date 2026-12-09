@@ -191,6 +191,7 @@ function BeadThreadingGame({
 
       {/* String Drop Zone */}
       <div
+        data-drop-zone="bead-string"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
@@ -223,7 +224,7 @@ function BeadThreadingGame({
         </div>
       </div>
 
-      {/* Bead Bowl (Draggable + Tappable) */}
+      {/* Bead Bowl (Draggable + Touch-Drag + Tappable) */}
       <div>
         <p className="text-sm font-bold text-slate-700 mb-3 text-center">
           {language === 'hi'
@@ -241,8 +242,17 @@ function BeadThreadingGame({
               type="button"
               draggable
               onDragStart={(e) => e.dataTransfer.setData('text/plain', bead.id)}
+              onTouchEnd={(e) => {
+                const touch = e.changedTouches[0];
+                if (!touch) return;
+                const hits = document.elementsFromPoint(touch.clientX, touch.clientY);
+                if (hits.some((el) => el.getAttribute('data-drop-zone') === 'bead-string')) {
+                  e.preventDefault();
+                  handleAddBead(bead.id);
+                }
+              }}
               onClick={() => handleAddBead(bead.id)}
-              className="min-w-[84px] min-h-[64px] px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 hover:border-pink-400 hover:scale-105 active:scale-95 transition-all flex flex-col items-center gap-1.5 shadow-xs"
+              className="min-w-[84px] min-h-[64px] px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 hover:border-pink-400 hover:scale-105 active:scale-95 transition-all flex flex-col items-center gap-1.5 shadow-xs touch-manipulation"
             >
               <span
                 className="w-9 h-9 rounded-full border-2 border-white shadow-xs"
@@ -347,6 +357,7 @@ function ShapeSortingGame({
             <button
               key={`slot-${slot.id}`}
               type="button"
+              data-drop-shape={slot.id}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -390,8 +401,19 @@ function ShapeSortingGame({
                 type="button"
                 draggable
                 onDragStart={(e) => e.dataTransfer.setData('text/plain', item.id)}
+                onTouchEnd={(e) => {
+                  const touch = e.changedTouches[0];
+                  if (!touch) return;
+                  const hits = document.elementsFromPoint(touch.clientX, touch.clientY);
+                  const targetEl = hits.find((el) => el.hasAttribute('data-drop-shape'));
+                  if (targetEl) {
+                    const targetId = targetEl.getAttribute('data-drop-shape') as SortShapeType;
+                    e.preventDefault();
+                    tryPlace(item.id, targetId);
+                  }
+                }}
                 onClick={() => setSelected(item.id)}
-                className={`min-w-[88px] min-h-[82px] p-3 rounded-2xl bg-white border-2 transition-all flex flex-col items-center gap-1 ${
+                className={`min-w-[88px] min-h-[82px] p-3 rounded-2xl bg-white border-2 transition-all flex flex-col items-center gap-1 touch-manipulation ${
                   selected === item.id
                     ? 'border-[#D94A2B] ring-2 ring-[#D94A2B]/30 scale-105'
                     : 'border-slate-200 hover:border-sky-400'
@@ -453,6 +475,8 @@ function PathTracingActivity({
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
   const [done, setDone] = useState(false);
   const drawingRef = useRef(false);
+  const visitedRef = useRef<Set<number>>(new Set());
+  const doneRef = useRef(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const activeItem = items[itemIdx % items.length];
@@ -463,6 +487,8 @@ function PathTracingActivity({
 
   useEffect(() => {
     setItemIdx(0);
+    visitedRef.current = new Set();
+    doneRef.current = false;
     setVisited(new Set());
     setTrail([]);
     setCursorPos(null);
@@ -470,6 +496,8 @@ function PathTracingActivity({
   }, [difficulty, mode]);
 
   const resetCurrent = () => {
+    visitedRef.current = new Set();
+    doneRef.current = false;
     setVisited(new Set());
     setTrail([]);
     setCursorPos(null);
@@ -486,19 +514,25 @@ function PathTracingActivity({
     setCursorPos({ x, y });
     setTrail((prev) => [...prev.slice(-160), { x, y }]);
 
-    setVisited((prev) => {
-      const next = new Set(prev);
-      checkpoints.forEach((pt, idx) => {
-        const dist = Math.hypot(pt.x - x, pt.y - y);
-        if (dist <= 38) next.add(idx);
-      });
-      if (!done && next.size >= Math.ceil(checkpoints.length * 0.85)) {
+    const next = new Set(visitedRef.current);
+    let changed = false;
+    checkpoints.forEach((pt, idx) => {
+      const dist = Math.hypot(pt.x - x, pt.y - y);
+      if (dist <= 38 && !next.has(idx)) {
+        next.add(idx);
+        changed = true;
+      }
+    });
+    if (changed) {
+      visitedRef.current = next;
+      setVisited(next);
+      if (!doneRef.current && next.size >= Math.ceil(checkpoints.length * 0.85)) {
+        doneRef.current = true;
         setDone(true);
         playCelebrationChime();
         onSuccess();
       }
-      return next;
-    });
+    }
   };
 
   const coverage = computeTraceCoverage(checkpoints, visited);
@@ -521,9 +555,7 @@ function PathTracingActivity({
               type="button"
               onClick={() => {
                 setItemIdx(idx);
-                setVisited(new Set());
-                setTrail([]);
-                setDone(false);
+                resetCurrent();
               }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
                 idx === itemIdx % items.length
@@ -693,15 +725,13 @@ function PlayDoughActivity({
 
   const handlePressDot = (idx: number) => {
     playGentleTone(360 + idx * 35, 130);
-    setFilledDots((prev) => {
-      const next = { ...prev, [idx]: doughColor };
-      if (!done && Object.keys(next).length >= activeMold.dots.length) {
-        setDone(true);
-        playCelebrationChime();
-        onSuccess();
-      }
-      return next;
-    });
+    const next = { ...filledDots, [idx]: doughColor };
+    setFilledDots(next);
+    if (!done && Object.keys(next).length >= activeMold.dots.length) {
+      setDone(true);
+      playCelebrationChime();
+      onSuccess();
+    }
   };
 
   return (
@@ -948,17 +978,15 @@ function PinboardPatternsActivity({
   }, [spec.id]);
 
   const handleTapHole = (idx: number) => {
-    setBoard((prev) => {
-      const next = [...prev];
-      next[idx] = next[idx] === activeColor ? null : activeColor;
-      playGentleTone(480, 120);
-      if (!done && evaluatePinboardMatch(spec.grid, next)) {
-        setDone(true);
-        playCelebrationChime();
-        onSuccess();
-      }
-      return next;
-    });
+    const next = [...board];
+    next[idx] = next[idx] === activeColor ? null : activeColor;
+    setBoard(next);
+    playGentleTone(480, 120);
+    if (!done && evaluatePinboardMatch(spec.grid, next)) {
+      setDone(true);
+      playCelebrationChime();
+      onSuccess();
+    }
   };
 
   return (
@@ -1104,6 +1132,7 @@ function DragDropOutlineActivity({
             <button
               key={`out-${p.id}`}
               type="button"
+              data-drop-outline={p.id}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -1138,8 +1167,18 @@ function DragDropOutlineActivity({
               type="button"
               draggable
               onDragStart={(e) => e.dataTransfer.setData('text/plain', p.id)}
+              onTouchEnd={(e) => {
+                const touch = e.changedTouches[0];
+                if (!touch) return;
+                const hits = document.elementsFromPoint(touch.clientX, touch.clientY);
+                const targetEl = hits.find((el) => el.hasAttribute('data-drop-outline'));
+                if (targetEl) {
+                  e.preventDefault();
+                  placePiece(p.id, targetEl.getAttribute('data-drop-outline') || '');
+                }
+              }}
               onClick={() => setSelected(p.id)}
-              className={`min-w-[84px] min-h-[76px] p-3 rounded-2xl bg-white border-2 flex flex-col items-center gap-1 transition-all ${
+              className={`min-w-[84px] min-h-[76px] p-3 rounded-2xl bg-white border-2 flex flex-col items-center gap-1 transition-all touch-manipulation ${
                 selected === p.id
                   ? 'border-[#D94A2B] scale-105 shadow-sm'
                   : 'border-slate-200 hover:border-indigo-400'
@@ -1232,6 +1271,7 @@ function ObjectPlacementActivity({
             <button
               key={zone.id}
               type="button"
+              data-drop-place={zone.id}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -1268,8 +1308,18 @@ function ObjectPlacementActivity({
               type="button"
               draggable
               onDragStart={(e) => e.dataTransfer.setData('text/plain', obj.id)}
+              onTouchEnd={(e) => {
+                const touch = e.changedTouches[0];
+                if (!touch) return;
+                const hits = document.elementsFromPoint(touch.clientX, touch.clientY);
+                const targetEl = hits.find((el) => el.hasAttribute('data-drop-place'));
+                if (targetEl) {
+                  e.preventDefault();
+                  placeIntoZone(obj.id, targetEl.getAttribute('data-drop-place') || '');
+                }
+              }}
               onClick={() => setSelectedObj(obj.id)}
-              className={`min-w-[84px] min-h-[76px] p-3 rounded-2xl bg-white border-2 flex flex-col items-center gap-1 transition-all ${
+              className={`min-w-[84px] min-h-[76px] p-3 rounded-2xl bg-white border-2 flex flex-col items-center gap-1 transition-all touch-manipulation ${
                 selectedObj === obj.id
                   ? 'border-[#D94A2B] scale-105'
                   : 'border-slate-200 hover:border-amber-400'
@@ -1376,15 +1426,13 @@ function HandEyeCatchActivity({
             : it
         )
       );
-      setCaught((c) => {
-        const next = c + 1;
-        if (next >= goalCount) {
-          setDone(true);
-          playCelebrationChime();
-          onSuccess();
-        }
-        return next;
-      });
+      const next = caught + 1;
+      setCaught(next);
+      if (next >= goalCount) {
+        setDone(true);
+        playCelebrationChime();
+        onSuccess();
+      }
     } else {
       playGentleTone(280, 110);
     }

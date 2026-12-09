@@ -8,8 +8,10 @@ import {
   Pause,
   Play,
   Repeat,
+  RotateCcw,
   Turtle,
   Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { Language, tText } from '../../types/learning';
 import { getRhymesByLanguage, RhymeItem } from '../../data/rhymesCatalog';
@@ -19,9 +21,9 @@ import {
   StudioProgress,
 } from '../../utils/studioProgress';
 import {
-  isAudioMuted,
-  isSpeechSupported,
+  getAudioPlaybackCapability,
   playGentleTone,
+  setAudioMuted,
   speakText,
 } from '../../utils/speechAndAudio';
 import { StudioProgressBanner } from './StudioProgressBanner';
@@ -92,6 +94,7 @@ export function RhymesCornerStudio({
 
   // Player state
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [repeat, setRepeat] = useState(false);
   const [slowMode, setSlowMode] = useState(false);
   const [singAlongMode, setSingAlongMode] = useState(false); // Melody + highlighted words without voice so child sings!
@@ -99,12 +102,29 @@ export function RhymesCornerStudio({
   const [activeLineIdx, setActiveLineIdx] = useState(0);
   const [activeWordIdx, setActiveWordIdx] = useState(-1);
   const [completedBanner, setCompletedBanner] = useState(false);
+  const [audioCap, setAudioCap] = useState(() => getAudioPlaybackCapability());
+  const [actualAudioPlaying, setActualAudioPlaying] = useState(false);
 
   const timersRef = useRef<number[]>([]);
-  const speechAvailable = isSpeechSupported();
+  const repeatRef = useRef(repeat);
+  const slowModeRef = useRef(slowMode);
+  const singAlongRef = useRef(singAlongMode);
+  const activeLineRef = useRef(activeLineIdx);
+
+  repeatRef.current = repeat;
+  slowModeRef.current = slowMode;
+  singAlongRef.current = singAlongMode;
+  activeLineRef.current = activeLineIdx;
+
   const activeRhyme = rhymes[activeIndex % rhymes.length] ?? rhymes[0];
 
-  const stopPlayback = useCallback(() => {
+  const refreshAudioCap = useCallback(() => {
+    const cap = getAudioPlaybackCapability();
+    setAudioCap(cap);
+    return cap;
+  }, []);
+
+  const clearTimersAndSpeech = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -114,41 +134,79 @@ export function RhymesCornerStudio({
         // Ignore
       }
     }
-    setIsPlaying(false);
   }, []);
 
+  const stopPlayback = useCallback(
+    (preservePausePosition = false) => {
+      clearTimersAndSpeech();
+      setIsPlaying(false);
+      setActualAudioPlaying(false);
+      setIsPaused(preservePausePosition);
+    },
+    [clearTimersAndSpeech]
+  );
+
   useEffect(() => {
-    return () => stopPlayback();
-  }, [stopPlayback]);
+    return () => clearTimersAndSpeech();
+  }, [clearTimersAndSpeech]);
+
+  // Escape exits full-screen cleanly
+  useEffect(() => {
+    if (!fullScreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullScreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullScreen]);
+
+  // Keep mute status synced if changed from header or another tab
+  useEffect(() => {
+    const onFocus = () => refreshAudioCap();
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('storage', onFocus);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('storage', onFocus);
+    };
+  }, [refreshAudioCap]);
 
   // Stop when switching poem
   useEffect(() => {
-    stopPlayback();
+    stopPlayback(false);
     setActiveLineIdx(0);
     setActiveWordIdx(-1);
     setCompletedBanner(false);
   }, [activeRhyme.id, stopPlayback]);
 
   const scheduleRhymePlayback = useCallback(
-    (startLine = 0) => {
-      stopPlayback();
+    (startLine = 0, overrides?: { slow?: boolean; singAlong?: boolean }) => {
+      clearTimersAndSpeech();
+      const cap = refreshAudioCap();
+      const useSlow = overrides?.slow ?? slowModeRef.current;
+      const useSingAlong = overrides?.singAlong ?? singAlongRef.current;
+
       setIsPlaying(true);
+      setIsPaused(false);
       setCompletedBanner(false);
       onRecordRhyme(activeRhyme.id);
 
-      const speedFactor = slowMode ? 1.4 : 1.0;
+      const speedFactor = useSlow ? 1.4 : 1.0;
       const wordStepMs = Math.round(460 * speedFactor);
       let cursorMs = 0;
 
-      // Schedule gentle music-box melody notes alongside lyrics
-      if (!isAudioMuted() && activeRhyme.melody.length > 0) {
+      const remainingLines = activeRhyme.lines.slice(startLine);
+      const estimatedMs = Math.max(
+        4000,
+        remainingLines.reduce((sum, l) => sum + l.split(/\s+/).length * wordStepMs + 420, 0)
+      );
+
+      // Schedule gentle music-box melody notes alongside lyrics only when sound is enabled & supported
+      let melodyScheduled = false;
+      if (!cap.muted && cap.webAudioSupported && activeRhyme.melody.length > 0) {
+        melodyScheduled = true;
         let noteTimeMs = 0;
         const beatMs = Math.round(420 * speedFactor);
-        const totalLines = activeRhyme.lines.length;
-        const estimatedMs = Math.max(
-          8000,
-          activeRhyme.lines.reduce((sum, l) => sum + l.split(/\s+/).length * wordStepMs + 420, 0)
-        );
         let noteIdx = 0;
         while (noteTimeMs < estimatedMs && noteIdx < 96) {
           const note = activeRhyme.melody[noteIdx % activeRhyme.melody.length];
@@ -163,8 +221,10 @@ export function RhymesCornerStudio({
           noteTimeMs += Math.round(note.beats * beatMs);
           noteIdx += 1;
         }
-        void totalLines;
       }
+
+      const voiceScheduled = !cap.muted && !useSingAlong && cap.speechSupported;
+      setActualAudioPlaying(melodyScheduled || voiceScheduled);
 
       // Schedule synchronized line + word highlighting and optional read-along voice
       for (let li = startLine; li < activeRhyme.lines.length; li += 1) {
@@ -175,8 +235,8 @@ export function RhymesCornerStudio({
         const lineTimer = window.setTimeout(() => {
           setActiveLineIdx(li);
           setActiveWordIdx(0);
-          if (!singAlongMode && speechAvailable) {
-            speakText(line, activeRhyme.language, slowMode ? 0.72 : 0.92);
+          if (!singAlongRef.current && cap.speechSupported && !getAudioPlaybackCapability().muted) {
+            speakText(line, activeRhyme.language, useSlow ? 0.72 : 0.92);
           }
         }, lineStartMs);
         timersRef.current.push(lineTimer);
@@ -193,24 +253,67 @@ export function RhymesCornerStudio({
       }
 
       const endTimer = window.setTimeout(() => {
-        if (repeat) {
+        if (repeatRef.current) {
           scheduleRhymePlayback(0);
         } else {
           setIsPlaying(false);
+          setIsPaused(false);
+          setActualAudioPlaying(false);
+          setActiveLineIdx(0);
           setActiveWordIdx(-1);
           setCompletedBanner(true);
         }
       }, cursorMs + 250);
       timersRef.current.push(endTimer);
     },
-    [activeRhyme, slowMode, singAlongMode, speechAvailable, repeat, stopPlayback, onRecordRhyme]
+    [activeRhyme, clearTimersAndSpeech, onRecordRhyme, refreshAudioCap]
   );
 
   const handleTogglePlay = () => {
     if (isPlaying) {
-      stopPlayback();
+      stopPlayback(true);
+    } else if (isPaused) {
+      scheduleRhymePlayback(activeLineRef.current);
     } else {
       scheduleRhymePlayback(0);
+    }
+  };
+
+  const handleRestart = () => {
+    scheduleRhymePlayback(0);
+  };
+
+  const handleToggleMute = () => {
+    const nextMuted = !audioCap.muted;
+    setAudioMuted(nextMuted);
+    const updated = refreshAudioCap();
+    if (nextMuted) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore
+        }
+      }
+      setActualAudioPlaying(false);
+    } else if (isPlaying && updated.canPlayAnySound) {
+      scheduleRhymePlayback(activeLineRef.current);
+    }
+  };
+
+  const handleToggleSlow = () => {
+    const next = !slowMode;
+    setSlowMode(next);
+    if (isPlaying) {
+      scheduleRhymePlayback(activeLineRef.current, { slow: next });
+    }
+  };
+
+  const handleToggleSingAlong = () => {
+    const next = !singAlongMode;
+    setSingAlongMode(next);
+    if (isPlaying) {
+      scheduleRhymePlayback(activeLineRef.current, { singAlong: next });
     }
   };
 
@@ -221,6 +324,86 @@ export function RhymesCornerStudio({
   const handleNext = () => {
     setActiveIndex((i) => (i + 1) % rhymes.length);
   };
+
+  // Honest audio status description — never falsely claims audio is playing when idle, muted, or unsupported
+  const statusBannerText = (() => {
+    if (audioCap.muted) {
+      if (isPlaying) {
+        return language === 'bn'
+          ? 'অডিও মিউট করা আছে — শুধু ভিজ্যুয়াল রিড-অ্যালং হাইলাইট চলছে।'
+          : language === 'hi'
+          ? 'ऑडियो म्यूट है — केवल विज़ुअल रीड-अलोंग हाइलाइट चल रहा है।'
+          : language === 'as'
+          ? 'অডিঅ’ মিউট হৈ আছে — কেৱল দৃশ্যমান শব্দ-হাইলাইট চলি আছে।'
+          : 'Audio is muted — silent visual Read-Along highlighting only.';
+      }
+      return language === 'bn'
+        ? 'অডিও মিউট করা আছে। শব্দ শুনতে "আনমিউট" চাপো।'
+        : language === 'hi'
+        ? 'ऑडियो म्यूट है। सुनने के लिए "अनम्यूट" दबाएँ।'
+        : language === 'as'
+        ? 'অডিঅ’ মিউট হৈ আছে। শুনিবলৈ "আনমিউট" টিপক।'
+        : 'Audio is muted. Tap Unmute to hear melody and speech synthesis.';
+    }
+
+    if (!audioCap.canPlayAnySound) {
+      return language === 'bn'
+        ? 'এই ব্রাউজারে অডিও উপলব্ধ নয় — ভিজ্যুয়াল রিড-অ্যালং মোড ব্যবহার করা হচ্ছে।'
+        : language === 'hi'
+        ? 'इस ब्राउज़र में ऑडियो उपलब्ध नहीं है — केवल विज़ुअल रीड-अलोंग मोड सक्रिय।'
+        : language === 'as'
+        ? 'এই ব্ৰাউজাৰত অডিঅ’ উপলব্ধ নহয় — দৃশ্যমান পঠন মোড উপলব্ধ।'
+        : 'Audio playback is unavailable in this browser — visual Read-Along highlighting only.';
+    }
+
+    if (isPlaying && actualAudioPlaying) {
+      if (singAlongMode) {
+        return language === 'bn'
+          ? 'বাজছে (সিং-অ্যালং): মিষ্টি সুর বাজছে — হাইলাইট শব্দ দেখে নিজে গাও!'
+          : language === 'hi'
+          ? 'चल रहा है (सिंग-अलोंग): मधुर धुन बज रही है — शब्दों के साथ गाएँ!'
+          : language === 'as'
+          ? 'বাজি আছে (চিং-এলং): মিঠা সুৰ বাজি আছে — শব্দ চাই নিজে গাওক!'
+          : 'Playing (Sing-Along): Gentle music-box melody is playing — sing along with the highlighted words!';
+      }
+      if (audioCap.speechSupported) {
+        return language === 'bn'
+          ? 'বাজছে: মিষ্টি সুর ও ব্রাউজার রিড-অ্যালং কণ্ঠ (স্পিচ সিন্থেসিস) চালু আছে।'
+          : language === 'hi'
+          ? 'चल रहा है: मधुर धुन और ब्राउज़र वाचन (स्पीच सिंथेसिस) सक्रिय है।'
+          : language === 'as'
+          ? 'বাজি আছে: মিঠা সুৰ আৰু ব্ৰাউজাৰ পঠন কণ্ঠ সক্ৰিয় আছে।'
+          : 'Playing: Music-box melody + browser speech synthesis Read-Along with word highlighting.';
+      }
+      return language === 'bn'
+        ? 'বাজছে: মিষ্টি সুর ও ভিজ্যুয়াল শব্দ-হাইলাইট (এই ব্রাউজারে ভয়েস সিন্থেসিস নেই)।'
+        : language === 'hi'
+        ? 'चल रहा है: मधुर धुन और विज़ुअल शब्द-हाइलाइट (वॉइस सिंथेसिस उपलब्ध नहीं)।'
+        : language === 'as'
+        ? 'বাজি আছে: মিঠা সুৰ আৰু শব্দ-হাইলাইট (ভইচ উপলব্ধ নহয়)।'
+        : 'Playing: Music-box melody + visual word highlighting (speech synthesis unavailable).';
+    }
+
+    if (isPaused) {
+      return language === 'bn'
+        ? 'বিরতি দেওয়া হয়েছে — যেখান থেকে থেমেছ সেখান থেকে আবার শুরু করতে "চালিয়ে যাও" চাপো।'
+        : language === 'hi'
+        ? 'रोका गया है — वहीं से आगे सुनने के लिए "जारी रखें" दबाएँ।'
+        : language === 'as'
+        ? 'বিৰতি দিয়া হৈছে — আগৰ পৰাই আৰম্ভ কৰিবলৈ "আগবঢ়াওক" টিপক।'
+        : 'Paused — tap Resume to continue from this line, or Restart from the beginning.';
+    }
+
+    return audioCap.speechSupported
+      ? language === 'bn'
+        ? 'প্রস্তুত: সুর ও ব্রাউজার স্পিচ সিন্থেসিস শুনতে "চালাও" চাপো।'
+        : language === 'hi'
+        ? 'तैयार: धुन और वाचन सुनने के लिए "चलाएँ" दबाएँ।'
+        : language === 'as'
+        ? 'প্ৰস্তুত: সুৰ আৰু পঠন শুনিবলৈ "চলাওক" টিপক।'
+        : 'Ready: Tap Play to hear gentle music-box melody + browser speech synthesis Read-Along.'
+      : 'Ready: Tap Play for music-box melody + visual Read-Along (browser voice synthesis unavailable).';
+  })();
 
   const playerContent = (
     <div className="space-y-5">
@@ -252,28 +435,50 @@ export function RhymesCornerStudio({
         </button>
       </div>
 
-      {/* Audio / Read-Along Mode Status (Honest & Clear) */}
-      <div className="rounded-2xl bg-amber-50/80 border border-amber-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-amber-950">
+      {/* Audio / Read-Along Mode Status (Honest & Clear — never falsely indicates audio playback) */}
+      <div
+        role="status"
+        aria-live="polite"
+        data-audio-state={
+          audioCap.muted
+            ? 'muted'
+            : !audioCap.canPlayAnySound
+            ? 'unavailable'
+            : isPlaying && actualAudioPlaying
+            ? 'playing'
+            : isPaused
+            ? 'paused'
+            : 'idle'
+        }
+        className={`rounded-2xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold ${
+          audioCap.muted || !audioCap.canPlayAnySound
+            ? 'bg-slate-100 border-slate-300 text-slate-800'
+            : isPlaying && actualAudioPlaying
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+            : 'bg-amber-50/80 border-amber-200 text-amber-950'
+        }`}
+      >
         <span className="inline-flex items-center gap-1.5">
-          <Music className="w-4 h-4 text-amber-700" aria-hidden="true" />
-          {singAlongMode
-            ? language === 'bn'
-              ? 'সিং-অ্যালং মোড: মিষ্টি সুর বাজছে — হাইলাইট করা শব্দ দেখে নিজে গাও!'
-              : language === 'hi'
-              ? 'सिंग-अलोंग मोड: मधुर धुन बज रही है — हाइलाइट शब्दों के साथ गाएँ!'
-              : language === 'as'
-              ? 'চিং-এলং মোড: মিঠা সুৰ বাজি আছে — শব্দ চাই নিজে গাওক!'
-              : 'Sing-Along Mode: Gentle music-box melody plays while you sing the highlighted words!'
-            : speechAvailable
-            ? language === 'bn'
-              ? 'সুর ও রিড-অ্যালং অডিও চালু আছে (শব্দ-হাইলাইটসহ)'
-              : language === 'hi'
-              ? 'धुन और साथ-साथ वाचन ऑडियो सक्रिय है (शब्द हाइलाइट सहित)'
-              : language === 'as'
-              ? 'সুৰ আৰু পঠন অডিঅ’ সক্ৰিয় আছে (শব্দ হাইলাইটসহ)'
-              : 'Music-box melody + browser Read-Along voice active with word highlighting.'
-            : 'Music-box melody + synchronized visual Read-Along highlighting active.'}
+          {audioCap.muted || !audioCap.canPlayAnySound ? (
+            <VolumeX className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
+          ) : (
+            <Music className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+          )}
+          <span>{statusBannerText}</span>
         </span>
+        <button
+          type="button"
+          onClick={handleToggleMute}
+          aria-pressed={audioCap.muted}
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-[11px] font-bold shrink-0"
+        >
+          {audioCap.muted ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          <span>
+            {audioCap.muted
+              ? language === 'bn' ? 'আনমিউট' : language === 'hi' ? 'अनम्यूट' : language === 'as' ? 'আনমিউট' : 'Unmute'
+              : language === 'bn' ? 'মিউট' : language === 'hi' ? 'म्यूट' : language === 'as' ? 'মিউট' : 'Mute'}
+          </span>
+        </button>
       </div>
 
       {/* Large Readable Lyrics with Real-Time Word Highlighting */}
@@ -282,7 +487,7 @@ export function RhymesCornerStudio({
       >
         {activeRhyme.lines.map((line, li) => {
           const words = line.split(/\s+/).filter(Boolean);
-          const isCurrentLine = isPlaying && li === activeLineIdx;
+          const isCurrentLine = (isPlaying || isPaused) && li === activeLineIdx;
           return (
             <p
               key={`${activeRhyme.id}-l-${li}`}
@@ -336,9 +541,27 @@ export function RhymesCornerStudio({
             <span>
               {isPlaying
                 ? language === 'bn' ? 'বিরতি' : language === 'hi' ? 'रोकें' : language === 'as' ? 'বিৰতি' : 'Pause'
+                : isPaused
+                ? language === 'bn' ? 'চালিয়ে যাও' : language === 'hi' ? 'जारी रखें' : language === 'as' ? 'আগবঢ়াওক' : 'Resume'
+                : audioCap.muted || !audioCap.canPlayAnySound
+                ? language === 'bn' ? 'রিড-অ্যালং চালাও' : language === 'hi' ? 'रीड-अलोंग चलाएँ' : language === 'as' ? 'ৰিড-এলং চলাওক' : 'Start Read-Along'
                 : language === 'bn' ? 'চালাও' : language === 'hi' ? 'चलाएँ' : language === 'as' ? 'চলাওক' : 'Play Rhyme'}
             </span>
           </button>
+
+          {(isPlaying || isPaused) && (
+            <button
+              type="button"
+              onClick={handleRestart}
+              aria-label="Restart rhyme"
+              className="inline-flex items-center gap-1 px-3 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span className="hidden sm:inline">
+                {language === 'bn' ? 'আবার শুরু' : language === 'hi' ? 'फिर से' : language === 'as' ? 'আকৌ আৰম্ভ' : 'Restart'}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -370,7 +593,7 @@ export function RhymesCornerStudio({
 
           <button
             type="button"
-            onClick={() => setSlowMode((s) => !s)}
+            onClick={handleToggleSlow}
             aria-pressed={slowMode}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
               slowMode
@@ -384,7 +607,7 @@ export function RhymesCornerStudio({
 
           <button
             type="button"
-            onClick={() => setSingAlongMode((s) => !s)}
+            onClick={handleToggleSingAlong}
             aria-pressed={singAlongMode}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-colors ${
               singAlongMode

@@ -82,6 +82,21 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('world-explorer')}
+                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                >
+                  {language === 'hi'
+                    ? 'मेरी दुनिया एक्सप्लोरर'
+                    : language === 'as'
+                    ? 'মোৰ জগত এক্সপ্ল’ৰাৰ'
+                    : language === 'bn'
+                    ? 'আমার জগৎ এক্সপ্লোরার'
+                    : 'My World Explorer'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('little-hands')}
                   className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >

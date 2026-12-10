@@ -45,6 +45,7 @@ import { LittleHandsStudio } from './components/studios/LittleHandsStudio';
 import { HandwritingStudio } from './components/studios/HandwritingStudio';
 import { RhymesCornerStudio } from './components/studios/RhymesCornerStudio';
 import { MyBlackboardStudio } from './components/studios/MyBlackboardStudio';
+import { MyWorldExplorer } from './components/worldExplorer/MyWorldExplorer';
 
 const STORAGE_KEYS = {
   lang: 'littlesteps_lang',
@@ -103,6 +104,7 @@ function parseHashView(): ViewId {
     'games',
     'worksheets',
     'parents',
+    'world-explorer',
     'little-hands',
     'handwriting',
     'rhymes',
@@ -504,6 +506,10 @@ export default function App() {
             onSelectWorksheet={setActiveWorksheet}
             onLaunchGame={handleLaunchGame}
           />
+        )}
+
+        {currentView === 'world-explorer' && (
+          <MyWorldExplorer language={language} onGoHome={() => navigate('home')} />
         )}
 
         {currentView === 'little-hands' && (

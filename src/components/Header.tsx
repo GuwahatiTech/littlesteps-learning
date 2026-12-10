@@ -60,11 +60,27 @@ const STUDIO_MENU_LABEL: LocalizedText = {
 };
 
 const STUDIO_NAV_ITEMS: {
-  id: 'little-hands' | 'handwriting' | 'rhymes' | 'blackboard';
+  id: 'world-explorer' | 'little-hands' | 'handwriting' | 'rhymes' | 'blackboard';
   emoji: string;
   label: LocalizedText;
   shortDesc: LocalizedText;
 }[] = [
+  {
+    id: 'world-explorer',
+    emoji: '🌍',
+    label: {
+      en: 'My World Explorer',
+      hi: 'मेरी दुनिया एक्सप्लोरर',
+      as: 'মোৰ জগত এক্সপ্ল’ৰাৰ',
+      bn: 'আমার জগৎ এক্সপ্লোরার',
+    },
+    shortDesc: {
+      en: '7 worlds, 287 items & 10 activities',
+      hi: '7 विषय, 287 शब्द व 10 गतिविधियाँ',
+      as: '৭টা জগত, ২৮৭টা বিষয় আৰু ১০টা খেল',
+      bn: '৭টি জগৎ, ২৮৭টি বিষয় ও ১০টি অ্যাক্টিভিটি',
+    },
+  },
   {
     id: 'little-hands',
     emoji: '✋',
@@ -149,6 +165,7 @@ export function Header({
   const authLabel = AUTH_LABELS[language];
 
   const isStudioActive =
+    currentView === 'world-explorer' ||
     currentView === 'little-hands' ||
     currentView === 'handwriting' ||
     currentView === 'rhymes' ||

@@ -32,6 +32,9 @@ import {
   getActivityById,
 } from '../data/activitiesCatalog';
 import { WORKSHEETS_CATALOG } from '../data/worksheetsCatalog';
+import { ExplorerGuideMascot } from './worldExplorer/WorldExplorerArtwork';
+import { ALL_WORLD_ITEMS, WORLD_CATEGORIES } from '../data/worldExplorer';
+import { pickWorldText } from '../types/worldExplorer';
 
 interface HomePageProps {
   language: Language;
@@ -405,6 +408,80 @@ export function HomePage({
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* 1C. MY WORLD EXPLORER (Phase 2 Interactive Learning World) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#FFF6E5] via-[#FFFDF8] to-[#EAF6FF] border-2 border-amber-200/90 p-6 sm:p-8 lg:p-10 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#D94A2B]">
+                {language === 'hi'
+                  ? 'नया इंटरैक्टिव सेक्शन · 7 विषय · 4 भाषाएँ'
+                  : language === 'as'
+                  ? 'নতুন ইণ্টাৰেক্টিভ শাখা · ৭টা জগত · ৪টা ভাষা'
+                  : language === 'bn'
+                  ? 'নতুন ইন্টারেক্টিভ বিভাগ · ৭টি জগৎ · ৪টি ভাষা'
+                  : 'New Interactive World · 7 Categories · Ages 4–8'}
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                {language === 'hi'
+                  ? 'मेरी दुनिया एक्सप्लोरर (My World Explorer)'
+                  : language === 'as'
+                  ? 'মোৰ জগত এক্সপ্ল’ৰাৰ (My World Explorer)'
+                  : language === 'bn'
+                  ? 'আমার জগৎ এক্সপ্লোরার (My World Explorer)'
+                  : 'My World Explorer'}
+              </h2>
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                {language === 'hi'
+                  ? `फल-सब्जियाँ, कीट-पतंगे, भारत की 6 ऋतुएँ और मौसम, 56 विलोम शब्द, जानवर, सुरक्षित घर और यातायात — ${ALL_WORLD_ITEMS.length} चित्र कार्ड और 10 मजेदार गतिविधियों के साथ सीखें।`
+                  : language === 'as'
+                  ? `ফল-পাচলি, পোক-পতংগ, ভাৰতৰ ৬টা ঋতু আৰু বতৰ, ৫৬টা বিপৰীত শব্দ, প্ৰাণী, সুৰক্ষিত ঘৰ আৰু যাতায়াত — ${ALL_WORLD_ITEMS.length}টা ছবি কাৰ্ড আৰু ১০টা খেলা কাৰ্যকলাপ।`
+                  : language === 'bn'
+                  ? `ফল-সবজি, পোকামাকড়, ভারতের ৬টি ঋতু ও আবহাওয়া, ৫৬টি বিপরীত শব্দ, প্রাণী, নিরাপদ বাড়ি ও যানবাহন — ${ALL_WORLD_ITEMS.length}টি ছবির কার্ড ও ১০টি মজার অ্যাক্টিভিটি।`
+                  : `Explore ${ALL_WORLD_ITEMS.length} colourful four-language picture cards and 10 interactive activities across Fruits & Vegetables, Insects, Indian Seasons, Opposites, Animals, Safe Home and Transport.`}
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {WORLD_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => onNavigate?.('world-explorer')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-amber-100 border border-amber-200 text-xs sm:text-sm font-bold text-slate-800 transition-colors cursor-pointer"
+                  >
+                    <span aria-hidden="true">{cat.badgeEmoji}</span>
+                    <span>{pickWorldText(cat.shortTitle, language)}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('world-explorer')}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] active:scale-[0.98] text-white font-display font-bold text-base shadow-sm transition-all cursor-pointer"
+                >
+                  <span>
+                    {language === 'hi'
+                      ? 'मेरी दुनिया एक्सप्लोरर खोलें'
+                      : language === 'as'
+                      ? 'মোৰ জগত এক্সপ্ল’ৰাৰ খোলক'
+                      : language === 'bn'
+                      ? 'আমার জগৎ এক্সপ্লোরার খোলো'
+                      : 'Open My World Explorer'}
+                  </span>
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col items-center justify-center">
+              <ExplorerGuideMascot className="w-40 h-40 sm:w-48 sm:h-48" />
+            </div>
+          </div>
         </div>
       </section>
 

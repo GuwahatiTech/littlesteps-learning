@@ -5,6 +5,7 @@ export type ViewId =
   | 'games'
   | 'worksheets'
   | 'parents'
+  | 'world-explorer'
   | 'little-hands'
   | 'handwriting'
   | 'rhymes'

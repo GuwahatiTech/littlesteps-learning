@@ -7,16 +7,19 @@ import {
   WorldLearningItem,
 } from '../types/worldExplorer';
 import { getCategoryItems, getCategoryMeta } from '../data/worldExplorer';
+import { getWorldItemVisualKey } from './worldItemVisuals';
 
 export interface MultipleChoiceRound {
   id: string;
   prompt: string;
   spokenText?: string;
+  targetItemId?: string;
   targetEmoji?: string;
   targetSecondaryEmoji?: string;
   showTargetEmoji: boolean;
   options: {
     id: string;
+    itemId?: string;
     label: string;
     emoji: string;
     secondaryEmoji?: string;
@@ -46,6 +49,7 @@ export interface SortingRoundData {
 export interface MemoryCardItem {
   cardId: string;
   pairId: string;
+  itemId?: string;
   emoji: string;
   label: string;
   kind: 'picture' | 'word';
@@ -56,6 +60,7 @@ export interface OddOneOutRound {
   prompt: string;
   options: {
     id: string;
+    itemId?: string;
     emoji: string;
     label: string;
     isOdd: boolean;
@@ -101,10 +106,38 @@ function pickDistractors(
   pool: WorldLearningItem[],
   correct: WorldLearningItem,
   count: number,
-  seed: number
+  seed: number,
+  extraFilter?: (candidate: WorldLearningItem) => boolean
 ): WorldLearningItem[] {
-  const others = pool.filter((item) => item.id !== correct.id);
-  return seededShuffle(others, seed).slice(0, count);
+  const usedVisuals = new Set<string>([getWorldItemVisualKey(correct.id, correct.emoji)]);
+  const others = seededShuffle(
+    pool.filter((item) => item.id !== correct.id),
+    seed
+  );
+  const picked: WorldLearningItem[] = [];
+
+  for (const cand of others) {
+    if (picked.length >= count) break;
+    if (extraFilter && !extraFilter(cand)) continue;
+    const vKey = getWorldItemVisualKey(cand.id, cand.emoji);
+    if (usedVisuals.has(vKey)) continue;
+    usedVisuals.add(vKey);
+    picked.push(cand);
+  }
+
+  // Fallback pass without extraFilter if needed, still preserving visual uniqueness
+  if (picked.length < count) {
+    for (const cand of others) {
+      if (picked.length >= count) break;
+      if (picked.some((p) => p.id === cand.id)) continue;
+      const vKey = getWorldItemVisualKey(cand.id, cand.emoji);
+      if (usedVisuals.has(vKey)) continue;
+      usedVisuals.add(vKey);
+      picked.push(cand);
+    }
+  }
+
+  return picked;
 }
 
 /** 1. Picture Flashcards */
@@ -144,6 +177,7 @@ export function buildListenIdentifyRounds(
       : pickWorldText(target.name, language);
     const options = seededShuffle([target, ...distractors], seed + idx * 31).map((opt) => ({
       id: opt.id,
+      itemId: opt.id,
       label: opt.oppositeWord
         ? `${pickWorldText(opt.name, language)} / ${pickWorldText(opt.oppositeWord, language)}`
         : pickWorldText(opt.name, language),
@@ -193,6 +227,7 @@ export function buildMatchWordRounds(
     const isOpp = categoryId === 'opposites' && Boolean(target.oppositeWord);
     const options = seededShuffle([target, ...distractors], seed + idx * 29).map((opt) => ({
       id: opt.id,
+      itemId: isOpp ? undefined : opt.id,
       label:
         isOpp && opt.oppositeWord
           ? pickWorldText(opt.oppositeWord, language)
@@ -207,6 +242,7 @@ export function buildMatchWordRounds(
         ? `${pickWorldText(promptOpposite, language)} (${pickWorldText(target.name, language)})`
         : pickWorldText(promptStandard, language),
       spokenText: pickWorldText(target.name, language),
+      targetItemId: target.id,
       targetEmoji: target.emoji,
       showTargetEmoji: true,
       options,
@@ -242,6 +278,7 @@ export function buildFindPictureRounds(
 
     const options = seededShuffle([target, ...distractors], seed + idx * 41).map((opt) => ({
       id: opt.id,
+      itemId: opt.id,
       label: ageLevel === '4-5' ? pickWorldText(opt.name, language) : '',
       emoji: opt.emoji,
       secondaryEmoji: opt.oppositeEmoji,
@@ -272,21 +309,36 @@ export function buildQuizRounds(
   const targets = seededShuffle(items, seed).slice(0, count);
 
   return targets.map((target, idx) => {
-    const distractors = pickDistractors(items, target, optCount - 1, seed + idx * 37);
+    const isFruitColorQuiz =
+      categoryId === 'fruits-vegetables' && Boolean(target.colorName) && ageLevel !== '7-8';
+    const distractors = pickDistractors(
+      items,
+      target,
+      optCount - 1,
+      seed + idx * 37,
+      isFruitColorQuiz
+        ? (cand) =>
+            !(
+              cand.subgroup === target.subgroup &&
+              cand.colorName?.en.toLowerCase() === target.colorName?.en.toLowerCase()
+            )
+        : undefined
+    );
     const nameStr = pickWorldText(target.name, language);
     let prompt = '';
     let options: MultipleChoiceRound['options'] = [];
 
-    if (categoryId === 'fruits-vegetables' && target.colorName && ageLevel !== '7-8') {
+    if (isFruitColorQuiz && target.colorName) {
       const q: WorldLanguageText = {
         en: `Which one is ${target.subgroup === 'fruit' ? 'a fruit' : 'a vegetable'} with ${pickWorldText(target.colorName, language).toLowerCase()} colour?`,
         hi: `${pickWorldText(target.colorName, language)} रंग वाला यह ${target.subgroup === 'fruit' ? 'फल' : 'सब्जी'} कौन-सा है?`,
         as: `${pickWorldText(target.colorName, language)} ৰঙৰ এই ${target.subgroup === 'fruit' ? 'ফলটো' : 'পাচলিটো'} কোনটো?`,
         bn: `${pickWorldText(target.colorName, language)} রঙের এই ${target.subgroup === 'fruit' ? 'ফলটি' : 'সবজিটি'} কোনটি?`,
       };
-      prompt = `${pickWorldText(q, language)} (${nameStr})`;
+      prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -311,6 +363,7 @@ export function buildQuizRounds(
       }
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -325,6 +378,7 @@ export function buildQuizRounds(
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -339,6 +393,7 @@ export function buildQuizRounds(
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -353,6 +408,7 @@ export function buildQuizRounds(
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -367,6 +423,7 @@ export function buildQuizRounds(
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: o.id,
         label: pickWorldText(o.name, language),
         emoji: o.emoji,
         isCorrect: o.id === target.id,
@@ -390,6 +447,7 @@ export function buildQuizRounds(
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,
+        itemId: categoryId === 'opposites' ? undefined : o.id,
         label:
           categoryId === 'opposites' && o.oppositeWord
             ? pickWorldText(o.oppositeWord, language)
@@ -403,6 +461,7 @@ export function buildQuizRounds(
       id: `quiz-${target.id}-${idx}`,
       prompt,
       spokenText: prompt,
+      targetItemId: categoryId === 'opposites' ? target.id : undefined,
       targetEmoji: categoryId === 'opposites' ? target.emoji : undefined,
       showTargetEmoji: categoryId === 'opposites',
       options,
@@ -510,7 +569,31 @@ export function buildMemoryDeck(
 ): MemoryCardItem[] {
   const items = getCategoryItems(categoryId);
   const pairCount = Math.min(ageLevel === '4-5' ? 4 : ageLevel === '5-6' ? 6 : 8, items.length);
-  const selected = seededShuffle(items, seed).slice(0, pairCount);
+  const shuffledPool = seededShuffle(items, seed);
+  const seenVisuals = new Set<string>();
+  const seenLabels = new Set<string>();
+  const selected: WorldLearningItem[] = [];
+  for (const item of shuffledPool) {
+    if (selected.length >= pairCount) break;
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    const oppVisual = categoryId === 'opposites' && item.oppositeEmoji ? `opp-emoji:${item.oppositeEmoji}` : null;
+    const nameLabel = pickWorldText(item.name, language).trim().toLowerCase();
+    const oppLabel =
+      categoryId === 'opposites' && item.oppositeWord
+        ? pickWorldText(item.oppositeWord, language).trim().toLowerCase()
+        : null;
+
+    if (seenVisuals.has(vKey)) continue;
+    if (oppVisual && seenVisuals.has(oppVisual)) continue;
+    if (seenLabels.has(nameLabel)) continue;
+    if (oppLabel && seenLabels.has(oppLabel)) continue;
+
+    seenVisuals.add(vKey);
+    if (oppVisual) seenVisuals.add(oppVisual);
+    seenLabels.add(nameLabel);
+    if (oppLabel) seenLabels.add(oppLabel);
+    selected.push(item);
+  }
 
   const deck: MemoryCardItem[] = [];
   selected.forEach((item) => {
@@ -519,6 +602,7 @@ export function buildMemoryDeck(
       deck.push({
         cardId: `${item.id}-a`,
         pairId: item.id,
+        itemId: item.id,
         emoji: item.emoji,
         label: nameStr,
         kind: 'picture',
@@ -534,6 +618,7 @@ export function buildMemoryDeck(
       deck.push({
         cardId: `${item.id}-pic`,
         pairId: item.id,
+        itemId: item.id,
         emoji: item.emoji,
         label: ageLevel === '4-5' ? nameStr : '',
         kind: 'picture',
@@ -541,6 +626,7 @@ export function buildMemoryDeck(
       deck.push({
         cardId: `${item.id}-word`,
         pairId: item.id,
+        itemId: ageLevel === '4-5' ? item.id : undefined,
         emoji: ageLevel === '4-5' ? item.emoji : '✨',
         label: nameStr,
         kind: 'word',
@@ -601,12 +687,14 @@ export function buildOddOneOutRounds(
         [
           ...mainItems.map((m) => ({
             id: m.id,
+            itemId: m.id,
             emoji: m.emoji,
             label: pickWorldText(m.name, language),
             isOdd: false,
           })),
           {
             id: oddItem.id,
+            itemId: oddItem.id,
             emoji: oddItem.emoji,
             label: oddName,
             isOdd: true,
@@ -641,11 +729,15 @@ export function buildPicturePuzzle(
     shuffled = [...solved.slice(1), solved[0]];
   }
 
+  const easternTotalTiles = totalTiles
+    .toString()
+    .replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+
   const clueText: WorldLanguageText = {
     en: 'Tap any two tiles to swap them until numbers 1 to ' + totalTiles + ' are in order!',
     hi: '1 से ' + totalTiles + ' तक सही क्रम बनाने के लिए किन्हीं दो टुकड़ों पर टैप करके जगह बदलें!',
-    as: '১ৰ পৰা ' + totalTiles + ' লৈ সঠিক ক্ৰমত সজাবলৈ যিকোনো দুটা টুকুৰাত টিপি সলনি কৰক!',
-    bn: '১ থেকে ' + totalTiles + ' পর্যন্ত সঠিক ক্রমে সাজাতে যেকোনো দুটি টাইলে ট্যাপ করে অদলবদল করো!',
+    as: '১ৰ পৰা ' + easternTotalTiles + ' লৈ সঠিক ক্ৰমত সজাবলৈ যিকোনো দুটা টুকুৰাত টিপি সলনি কৰক!',
+    bn: '১ থেকে ' + easternTotalTiles + ' পর্যন্ত সঠিক ক্রমে সাজাতে যেকোনো দুটি টাইলে ট্যাপ করে অদলবদল করো!',
   };
 
   return {

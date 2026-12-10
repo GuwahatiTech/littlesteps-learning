@@ -49,8 +49,8 @@ export const SIZES_DIRECTIONS_BANK: VisualQuizItem[] = [
     visual: '🐟  🫧  🥣',
     prompt: { en: 'Where is the little fish swimming?', hi: 'छोटी मछली कहाँ तैर रही है?', as: 'সৰু মাছটো ক’ত সাঁতুৰিছে?', bn: 'ছোট্ট মাছটি কোথায় সাঁতার কাটছে?' },
     options: [
-      { id: 'inside', emoji: '📥', label: { en: 'INSIDE the bowl', hi: 'बाउल के अंदर', as: 'পাত্রৰ ভিতৰত', bn: 'পাত্রের ভেতরে' } },
-      { id: 'outside', emoji: '📤', label: { en: 'OUTSIDE the bowl', hi: 'बाउल के बाहर', as: 'পাত্রৰ বাহিৰত', bn: 'পাত্রের বাইরে' } },
+      { id: 'inside', emoji: '📥', label: { en: 'INSIDE the bowl', hi: 'बाउल के अंदर', as: 'পাত্ৰৰ ভিতৰত', bn: 'পাত্রের ভেতরে' } },
+      { id: 'outside', emoji: '📤', label: { en: 'OUTSIDE the bowl', hi: 'बाउल के बाहर', as: 'পাত্ৰৰ বাহিৰত', bn: 'পাত্রের বাইরে' } },
     ],
     correctId: 'inside',
     fact: { en: 'Fish stay safe INSIDE the water.', hi: 'मछली पानी के अंदर रहती है।', as: 'মাছ পানীৰ ভিতৰত সুৰক্ষিত থাকে।', bn: 'মাছ জলের ভেতরেই নিরাপদে থাকে।' },

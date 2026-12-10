@@ -402,6 +402,12 @@ export function RhymesCornerStudio({
         : language === 'as'
         ? 'প্ৰস্তুত: সুৰ আৰু পঠন শুনিবলৈ "চলাওক" টিপক।'
         : 'Ready: Tap Play to hear gentle music-box melody + browser speech synthesis Read-Along.'
+      : language === 'bn'
+      ? 'প্রস্তুত: মিষ্টি সুর ও ভিজ্যুয়াল রিড-অ্যালং দেখতে "চালাও" চাপো (এই ব্রাউজারে ভয়েস সিন্থেসিস নেই)।'
+      : language === 'hi'
+      ? 'तैयार: मधुर धुन और विज़ुअल रीड-अलोंग के लिए "चलाएँ" दबाएँ (ब्राउज़र वॉइस उपलब्ध नहीं)।'
+      : language === 'as'
+      ? 'প্ৰস্তুত: মিঠা সুৰ আৰু দৃশ্যমান পঠনৰ বাবে "চলাওক" টিপক (ব্ৰাউজাৰ ভইচ উপলব্ধ নহয়)।'
       : 'Ready: Tap Play for music-box melody + visual Read-Along (browser voice synthesis unavailable).';
   })();
 

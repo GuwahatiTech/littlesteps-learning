@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,10 +39,13 @@ import {
 } from '../../utils/worldExplorerProgress';
 import { playGentleTone, speakText } from '../../utils/speechAndAudio';
 import { ExplorerGuideMascot, WorldCategoryIllustration } from './WorldExplorerArtwork';
+import { WorldItemPicture } from './WorldItemArtwork';
 import { WorldExplorerActivityRunner } from './WorldExplorerActivityRunner';
 
 interface MyWorldExplorerProps {
   language: Language;
+  initialCategoryId?: WorldCategoryId | null;
+  onCategoryChange?: (categoryId: WorldCategoryId | null) => void;
   onGoHome: () => void;
 }
 
@@ -130,13 +133,30 @@ const COPY: Record<string, WorldLanguageText> = {
   },
 };
 
-export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
+export function MyWorldExplorer({
+  language,
+  initialCategoryId = null,
+  onCategoryChange,
+  onGoHome,
+}: MyWorldExplorerProps) {
   const [progress, setProgress] = useState(() => loadWorldExplorerProgress());
-  const [activeCategoryId, setActiveCategoryId] = useState<WorldCategoryId | null>(null);
+  const [activeCategoryId, setActiveCategoryId] = useState<WorldCategoryId | null>(
+    initialCategoryId
+  );
   const [activeTab, setActiveTab] = useState<'discover' | 'activities'>('discover');
   const [activeSubgroup, setActiveSubgroup] = useState<string>('all');
   const [activeActivity, setActiveActivity] = useState<WorldActivityType | null>(null);
   const [selectedItem, setSelectedItem] = useState<WorldLearningItem | null>(null);
+
+  useEffect(() => {
+    if (initialCategoryId && initialCategoryId !== activeCategoryId) {
+      setActiveCategoryId(initialCategoryId);
+      setActiveSubgroup('all');
+      setActiveTab('discover');
+      setActiveActivity(null);
+      setSelectedItem(null);
+    }
+  }, [initialCategoryId]);
 
   const ageLevel = progress.preferredAgeLevel;
 
@@ -147,6 +167,7 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
 
   const openCategory = (categoryId: WorldCategoryId) => {
     setActiveCategoryId(categoryId);
+    onCategoryChange?.(categoryId);
     setActiveSubgroup('all');
     setActiveTab('discover');
     setActiveActivity(null);
@@ -218,9 +239,10 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
                 type="button"
                 onClick={() => {
                   setActiveCategoryId(null);
+                  onCategoryChange?.(null);
                   setSelectedItem(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-slate-900 font-bold text-sm border border-amber-200 transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-slate-900 font-bold text-sm border border-amber-200 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>{pickWorldText(COPY.allWorlds, language)}</span>
@@ -341,7 +363,7 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
                   type="button"
                   onClick={() => setActiveSubgroup('all')}
                   aria-pressed={activeSubgroup === 'all'}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold border transition-colors ${
+                  className={`min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors ${
                     activeSubgroup === 'all'
                       ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'
@@ -360,7 +382,7 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
                       type="button"
                       onClick={() => setActiveSubgroup(sg.id)}
                       aria-pressed={activeSubgroup === sg.id}
-                      className={`px-4 py-2 rounded-xl text-sm font-bold border inline-flex items-center gap-1.5 transition-colors ${
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold border inline-flex items-center gap-1.5 transition-colors ${
                         activeSubgroup === sg.id
                           ? 'bg-slate-900 text-white border-slate-900'
                           : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'
@@ -391,12 +413,12 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
                       className="group text-left bg-white hover:bg-amber-50/70 border-2 border-amber-200/80 hover:border-[#D94A2B] rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all cursor-pointer shadow-2xs"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="text-4xl sm:text-5xl leading-none flex items-center gap-1.5">
-                          <span>{item.emoji}</span>
-                          {item.oppositeEmoji && (
-                            <span className="text-3xl sm:text-4xl">{item.oppositeEmoji}</span>
-                          )}
-                        </div>
+                        <WorldItemPicture
+                          itemId={item.id}
+                          emoji={item.emoji}
+                          secondaryEmoji={item.oppositeEmoji}
+                          size="md"
+                        />
                         {isExplored && (
                           <CheckCircle2
                             className="w-5 h-5 text-emerald-600 shrink-0"
@@ -521,10 +543,12 @@ export function MyWorldExplorer({ language, onGoHome }: MyWorldExplorerProps) {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-5xl sm:text-6xl leading-none">
-                      {selectedItem.emoji}
-                      {selectedItem.oppositeEmoji ? ` ${selectedItem.oppositeEmoji}` : ''}
-                    </span>
+                    <WorldItemPicture
+                      itemId={selectedItem.id}
+                      emoji={selectedItem.emoji}
+                      secondaryEmoji={selectedItem.oppositeEmoji}
+                      size="lg"
+                    />
                     <div>
                       <h2 className="font-display text-2xl font-extrabold text-slate-900">
                         {selectedItem.oppositeWord

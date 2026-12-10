@@ -512,7 +512,7 @@ const SEASON_WEATHER_SEEDS: SeasonWeatherSeed[] = [
     name: { en: 'Foggy', hi: 'कोहरे वाला', as: 'কুঁৱলীময়', bn: 'কুয়াশাচ্ছন্ন' },
     weatherType: { en: 'Thick white mist near the ground on winter mornings', hi: 'सर्दियों की सुबह जमीन के पास घना सफेद कोहरा', as: 'শীতৰ পুৱা মাটিৰ ওচৰত থকা ডাঠ কুঁৱলী', bn: 'শীতের সকালে মাটির কাছাকাছি ঘন সাদা কুয়াশা' },
     clothing: { en: 'Warm sweater, cap and bright visible jacket', hi: 'गरम स्वेटर, टोपी और चमकीली जैकेट', as: 'গৰম চুৱেটাৰ, টুপী আৰু জেকেট', bn: 'গরম সোয়েটার, টুপি ও উজ্জ্বল জ্যাকেট' },
-    activities: { en: 'Walk carefully holding an adult’s hand until fog clears', hi: 'कोहरा छँटने तक बड़ों का हाथ पकड़कर सावधानी से चलें', as: 'কুঁৱলী নকমা পর্যন্ত ডাঙৰৰ হাত ধৰি সাৱধানে খোজ কাঢ়ক', bn: 'কুয়াশা না কাটা পর্যন্ত বড়দের হাত ধরে সাবধানে হাঁটো' },
+    activities: { en: 'Walk carefully holding an adult’s hand until fog clears', hi: 'कोहरा छँटने तक बड़ों का हाथ पकड़कर सावधानी से चलें', as: 'কুঁৱলী নকমা পৰ্যন্ত ডাঙৰৰ হাত ধৰি সাৱধানে খোজ কাঢ়ক', bn: 'কুয়াশা না কাটা পর্যন্ত বড়দের হাত ধরে সাবধানে হাঁটো' },
     natureChange: { en: 'Fog is actually a cloud resting right near the ground!', hi: 'कोहरा असल में जमीन के बहुत पास आया हुआ बादल होता है!', as: 'কুঁৱলী আচলতে মাটিৰ একেবাৰে কাষত নামি অহা ডাৱৰ!', bn: 'কুয়াশা আসলে মাটির একদম কাছে নেমে আসা মেঘ!' },
     fact: {
       en: 'Vehicles turn on bright headlights in fog so everyone stays safe on the road.',

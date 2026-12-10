@@ -6,6 +6,7 @@ import {
   WORLD_ACTIVITY_LIST,
   WORLD_CATEGORIES,
   WORLD_ITEMS_BY_CATEGORY,
+  WORLD_TOTAL_ITEMS_COUNT,
 } from '../data/worldExplorer';
 import {
   buildFindPictureRounds,
@@ -25,6 +26,12 @@ import {
   recordExploredItem,
   updatePreferredAgeLevel,
 } from './worldExplorerProgress';
+import {
+  CUSTOM_WORLD_ARTWORK_IDS,
+  getWorldItemVisualKey,
+  hasCustomWorldArtwork,
+} from './worldItemVisuals';
+import { SIZES_DIRECTIONS_BANK } from '../data/visualScienceBanks';
 import { WorldAgeLevel, WorldCategoryId, WorldLanguageText } from '../types/worldExplorer';
 import { Language } from '../types/learning';
 
@@ -245,3 +252,200 @@ test('Local progress helpers update stars, explored items and completed activiti
   const afterLevel = updatePreferredAgeLevel(afterActivity, '7-8');
   assert.equal(afterLevel.preferredAgeLevel, '7-8');
 });
+
+test('Phase 2A regression: lightweight WORLD_TOTAL_ITEMS_COUNT stays in sync with ALL_WORLD_ITEMS', () => {
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, ALL_WORLD_ITEMS.length);
+  assert.equal(ALL_WORLD_ITEMS.length, 287);
+});
+
+test('Phase 2A regression: zero generic placeholder emojis and zero duplicate visual keys inside any World Explorer category', () => {
+  const genericPlaceholderEmojis = new Set(['🔴', '🟢', '🟣', '🟤', '🟠', '✨']);
+
+  for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
+    assert.ok(
+      ALL_WORLD_ITEMS.some((item) => item.id === id),
+      `Custom artwork ID "${id}" does not match any item in ALL_WORLD_ITEMS`
+    );
+  }
+
+  for (const cat of WORLD_CATEGORIES) {
+    const items = WORLD_ITEMS_BY_CATEGORY[cat.id];
+    const seenVisualKeys = new Map<string, string>();
+    for (const item of items) {
+      if (genericPlaceholderEmojis.has(item.emoji)) {
+        assert.ok(
+          hasCustomWorldArtwork(item.id),
+          `Item "${item.id}" uses generic placeholder emoji "${item.emoji}" without custom SVG artwork`
+        );
+      }
+      const visualKey = getWorldItemVisualKey(item.id, item.emoji);
+      const prevId = seenVisualKeys.get(visualKey);
+      assert.equal(
+        prevId,
+        undefined,
+        `Visual collision in category "${cat.id}": "${item.id}" collides with "${prevId}" on visual key "${visualKey}"`
+      );
+      seenVisualKeys.set(visualKey, item.id);
+    }
+  }
+});
+
+test('Phase 2A regression: Find Picture, Listen & Identify, Odd One Out and Memory Matching never produce duplicate visuals', () => {
+  const categories = WORLD_CATEGORIES.map((c) => c.id) as WorldCategoryId[];
+  const levels: WorldAgeLevel[] = ['4-5', '5-6', '7-8'];
+
+  for (const categoryId of categories) {
+    for (const ageLevel of levels) {
+      for (const seed of [1, 7, 42]) {
+        for (const round of buildFindPictureRounds(categoryId, ageLevel, 'en', seed)) {
+          const keys = round.options.map((o) =>
+            getWorldItemVisualKey(o.itemId ?? o.id, o.emoji ?? '')
+          );
+          assert.equal(
+            new Set(keys).size,
+            keys.length,
+            `Find Picture duplicate visual in ${categoryId}/${ageLevel}/seed=${seed}`
+          );
+        }
+
+        for (const round of buildListenIdentifyRounds(categoryId, ageLevel, 'en', seed)) {
+          const keys = round.options.map((o) =>
+            getWorldItemVisualKey(o.itemId ?? o.id, o.emoji ?? '')
+          );
+          assert.equal(
+            new Set(keys).size,
+            keys.length,
+            `Listen & Identify duplicate visual in ${categoryId}/${ageLevel}/seed=${seed}`
+          );
+        }
+
+        for (const round of buildOddOneOutRounds(categoryId, ageLevel, 'en', seed)) {
+          const keys = round.options.map((o) =>
+            getWorldItemVisualKey(o.itemId ?? o.id, o.emoji)
+          );
+          assert.equal(
+            new Set(keys).size,
+            keys.length,
+            `Odd One Out duplicate visual in ${categoryId}/${ageLevel}/seed=${seed}`
+          );
+        }
+
+        const deck = buildMemoryDeck(categoryId, ageLevel, 'en', seed);
+        const pictureVisuals = new Map<string, string>();
+        const wordLabels = new Map<string, string>();
+        for (const card of deck) {
+          if (card.kind === 'picture') {
+            const vKey = getWorldItemVisualKey(card.itemId, card.emoji);
+            const existingPair = pictureVisuals.get(vKey);
+            if (existingPair) {
+              assert.equal(
+                existingPair,
+                card.pairId,
+                `Memory Matching duplicate picture visual across different pairs in ${categoryId}/${ageLevel}/seed=${seed}`
+              );
+            } else {
+              pictureVisuals.set(vKey, card.pairId);
+            }
+          } else {
+            const existingPair = wordLabels.get(card.label);
+            if (existingPair) {
+              assert.equal(
+                existingPair,
+                card.pairId,
+                `Memory Matching duplicate word label across different pairs in ${categoryId}/${ageLevel}/seed=${seed}`
+              );
+            } else {
+              wordLabels.set(card.label, card.pairId);
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+test('Phase 2A regression: Fruits & Vegetables Smart Quiz has zero answer spoilers and unambiguous colour+subgroup options', () => {
+  const languages: Language[] = ['en', 'hi', 'as', 'bn'];
+  const itemsById = new Map(
+    WORLD_ITEMS_BY_CATEGORY['fruits-vegetables'].map((i) => [i.id, i])
+  );
+
+  for (const lang of languages) {
+    for (const ageLevel of ['4-5', '5-6'] as WorldAgeLevel[]) {
+      for (const seed of [1, 13, 99]) {
+        const rounds = buildQuizRounds('fruits-vegetables', ageLevel, lang, seed);
+        for (const round of rounds) {
+          const correctOpt = round.options.find((o) => o.isCorrect);
+          assert.ok(correctOpt, 'Quiz round must have a correct option');
+          assert.ok(
+            !round.prompt.includes(`(${correctOpt.label})`),
+            `Quiz prompt leaked answer spoiler "${correctOpt.label}" in "${round.prompt}"`
+          );
+
+          const targetItem = correctOpt.itemId ? itemsById.get(correctOpt.itemId) : undefined;
+          if (targetItem?.colorName) {
+            const targetColour = targetItem.colorName.en.toLowerCase();
+            for (const opt of round.options) {
+              if (opt.isCorrect || !opt.itemId) continue;
+              const distItem = itemsById.get(opt.itemId);
+              if (distItem?.colorName) {
+                const sameSubgroupAndColour: boolean =
+                  distItem.subgroup === targetItem.subgroup &&
+                  distItem.colorName.en.toLowerCase() === targetColour;
+                assert.equal(
+                  sameSubgroupAndColour,
+                  false,
+                  `Ambiguous distractor "${distItem.id}" shares subgroup and colour with "${targetItem.id}"`
+                );
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+test('Phase 2A regression: Assamese script uses ৰ (U+09F0) instead of Bengali র (U+09B0) and puzzle clues use Eastern Nagari digits', () => {
+  const BENGALI_RA = '\u09B0';
+
+  const checkAssameseText = (val: WorldLanguageText | undefined, label: string) => {
+    if (!val) return;
+    assert.ok(
+      !val.as.includes(BENGALI_RA),
+      `Assamese text contains Bengali ra (র) at ${label}: "${val.as}"`
+    );
+  };
+
+  for (const item of ALL_WORLD_ITEMS) {
+    checkAssameseText(item.name, `${item.id}.name`);
+    checkAssameseText(item.fact, `${item.id}.fact`);
+    checkAssameseText(item.activities, `${item.id}.activities`);
+    checkAssameseText(item.clothing, `${item.id}.clothing`);
+    checkAssameseText(item.natureChange, `${item.id}.natureChange`);
+    checkAssameseText(item.safetyNote, `${item.id}.safetyNote`);
+    checkAssameseText(item.roadSafety, `${item.id}.roadSafety`);
+  }
+
+  const foggy = WORLD_ITEMS_BY_CATEGORY['seasons-weather'].find((i) => i.id === 'weather-foggy');
+  assert.ok(foggy?.activities?.as.includes('পৰ্যন্ত'));
+
+  const sd4 = SIZES_DIRECTIONS_BANK.find((q) => q.id === 'sd-4');
+  assert.ok(sd4, 'Expected sd-4 in SIZES_DIRECTIONS_BANK');
+  for (const opt of sd4.options) {
+    assert.ok(
+      !opt.label.as.includes(BENGALI_RA),
+      `sd-4 Assamese option still contains Bengali ra (র): "${opt.label.as}"`
+    );
+  }
+
+  const asPuzzle45 = buildPicturePuzzle('insects', '4-5', 'as');
+  assert.ok(asPuzzle45.clue.includes('৪') && !/[0-9]/.test(asPuzzle45.clue));
+  const asPuzzle78 = buildPicturePuzzle('insects', '7-8', 'as');
+  assert.ok(asPuzzle78.clue.includes('৯') && !/[0-9]/.test(asPuzzle78.clue));
+  const bnPuzzle45 = buildPicturePuzzle('animals', '4-5', 'bn');
+  assert.ok(bnPuzzle45.clue.includes('৪') && !/[0-9]/.test(bnPuzzle45.clue));
+  const bnPuzzle78 = buildPicturePuzzle('animals', '7-8', 'bn');
+  assert.ok(bnPuzzle78.clue.includes('৯') && !/[0-9]/.test(bnPuzzle78.clue));
+});
+

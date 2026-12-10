@@ -644,26 +644,128 @@ export function ExpandedWorksheetBody({
   // 17. Plant Parts & Five Senses
   if (worksheetId === 'plant-body-senses-sheet') {
     const senses = [
-      { emoji: '👀', task: 'See a rainbow', blank: '______________' },
-      { emoji: '👂', task: 'Hear music', blank: '______________' },
-      { emoji: '👃', task: 'Smell a rose', blank: '______________' },
-      { emoji: '👅', task: 'Taste mango', blank: '______________' },
-      { emoji: '🖐️', task: 'Feel soft fur', blank: '______________' },
+      {
+        emoji: '👀',
+        task:
+          language === 'hi'
+            ? 'इंद्रधनुष देखना'
+            : language === 'as'
+            ? 'ৰামধেনু চোৱা'
+            : language === 'bn'
+            ? 'রংধনু দেখা'
+            : 'See a rainbow',
+        blank: '______________',
+      },
+      {
+        emoji: '👂',
+        task:
+          language === 'hi'
+            ? 'संगीत सुनना'
+            : language === 'as'
+            ? 'সংগীত শুনা'
+            : language === 'bn'
+            ? 'গান শোনা'
+            : 'Hear music',
+        blank: '______________',
+      },
+      {
+        emoji: '👃',
+        task:
+          language === 'hi'
+            ? 'गुलाब सूँघना'
+            : language === 'as'
+            ? 'গোলাপৰ গোন্ধ লোৱা'
+            : language === 'bn'
+            ? 'গোলাপের গন্ধ নেওয়া'
+            : 'Smell a rose',
+        blank: '______________',
+      },
+      {
+        emoji: '👅',
+        task:
+          language === 'hi'
+            ? 'आम का स्वाद लेना'
+            : language === 'as'
+            ? 'আমৰ সোৱাদ লোৱা'
+            : language === 'bn'
+            ? 'আমের স্বাদ নেওয়া'
+            : 'Taste mango',
+        blank: '______________',
+      },
+      {
+        emoji: '🖐️',
+        task:
+          language === 'hi'
+            ? 'नरम फर छूकर महसूस करना'
+            : language === 'as'
+            ? 'কোমল নোম চুই অনুভৱ কৰা'
+            : language === 'bn'
+            ? 'নরম লোম ছুঁয়ে অনুভব করা'
+            : 'Feel soft fur',
+        blank: '______________',
+      },
+    ];
+    const plantClues = [
+      {
+        emoji: '🌸',
+        clue:
+          language === 'hi'
+            ? 'रंगीन ऊपरी भाग'
+            : language === 'as'
+            ? 'ৰঙীন ওপৰৰ অংশ'
+            : language === 'bn'
+            ? 'রঙিন ওপরের অংশ'
+            : 'Colourful top',
+      },
+      {
+        emoji: '🍃',
+        clue:
+          language === 'hi'
+            ? 'हरा भोजन बनाने वाला भाग'
+            : language === 'as'
+            ? 'সেউজীয়া খাদ্য বনোৱা অংশ'
+            : language === 'bn'
+            ? 'সবুজ খাবার তৈরির অংশ'
+            : 'Green food maker',
+      },
+      {
+        emoji: '🎋',
+        clue:
+          language === 'hi'
+            ? 'पौधे को सीधा रखता है'
+            : language === 'as'
+            ? 'গছজোপাক থিয় কৰি ৰাখে'
+            : language === 'bn'
+            ? 'গাছকে সোজা ধরে রাখে'
+            : 'Holds plant tall',
+      },
+      {
+        emoji: '🌱',
+        clue:
+          language === 'hi'
+            ? 'ज़मीन के नीचे से पानी लेता है'
+            : language === 'as'
+            ? 'মাটিৰ তলৰ পৰা পানী লয়'
+            : language === 'bn'
+            ? 'মাটির নিচ থেকে জল নেয়'
+            : 'Underground water',
+      },
     ];
     return (
       <div className="space-y-6">
         <div className="border border-slate-300 rounded-xl p-4 bg-white">
           <p className="font-display font-bold text-slate-900 mb-2">
-            Part A: Word Bank — Roots · Stem · Leaf · Flower
+            {language === 'hi'
+              ? 'भाग A: शब्द पेटी — जड़ · तना · पत्ती · फूल'
+              : language === 'as'
+              ? 'অংশ A: শব্দ বাকচ — শিপা · কাণ্ড · পাত · ফুল'
+              : language === 'bn'
+              ? 'অংশ A: শব্দ ভাণ্ডার — শিকড় · কাণ্ড · পাতা · ফুল'
+              : 'Part A: Word Bank — Roots · Stem · Leaf · Flower'}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center pt-2">
-            {[
-              { emoji: '🌸', clue: 'Colourful top' },
-              { emoji: '🍃', clue: 'Green food maker' },
-              { emoji: '🎋', clue: 'Holds plant tall' },
-              { emoji: '🌱', clue: 'Underground water' },
-            ].map((p) => (
-              <div key={p.clue} className="p-3 rounded-xl border border-slate-200">
+            {plantClues.map((p) => (
+              <div key={p.emoji} className="p-3 rounded-xl border border-slate-200">
                 <div className="text-3xl mb-1">{p.emoji}</div>
                 <p className="text-xs text-slate-600 mb-2">{p.clue}</p>
                 <div className="border-b-2 border-dashed border-slate-400 h-6" />
@@ -674,11 +776,17 @@ export function ExpandedWorksheetBody({
 
         <div className="border border-slate-300 rounded-xl p-4 bg-white">
           <p className="font-display font-bold text-slate-900 mb-3">
-            Part B: Name the Five Sense Organs (Eyes, Ears, Nose, Tongue, Skin)
+            {language === 'hi'
+              ? 'भाग B: पाँच ज्ञानेन्द्रियों के नाम लिखें (आँख, कान, नाक, जीभ, त्वचा)'
+              : language === 'as'
+              ? 'অংশ B: পাঁচোটা জ্ঞানেন্দ্ৰিয়ৰ নাম লিখা (চকু, কাণ, নাক, জিভা, ছাল)'
+              : language === 'bn'
+              ? 'অংশ B: পাঁচটি ইন্দ্রিয়ের নাম লেখো (চোখ, কান, নাক, জিভ, ত্বক)'
+              : 'Part B: Name the Five Sense Organs (Eyes, Ears, Nose, Tongue, Skin)'}
           </p>
           <div className="space-y-3">
             {senses.map((s) => (
-              <div key={s.task} className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
+              <div key={s.emoji} className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2">
                 <span className="flex items-center gap-3 font-semibold text-slate-800">
                   <span className="text-2xl">{s.emoji}</span>
                   <span>{s.task}</span>
@@ -693,53 +801,126 @@ export function ExpandedWorksheetBody({
   }
 
   // 18. Solar System, Road Safety & Good Habits
+  const trafficLabels =
+    language === 'hi'
+      ? ['लाल = रुकें', 'पीला = इंतज़ार करें', 'हरा = चलें']
+      : language === 'as'
+      ? ['ৰঙা = ৰওক', 'হালধীয়া = অপেক্ষা কৰক', 'সেউজীয়া = যাওক']
+      : language === 'bn'
+      ? ['লাল = থামো', 'হলুদ = অপেক্ষা করো', 'সবুজ = এগিয়ে যাও']
+      : ['RED = STOP', 'YELLOW = WAIT', 'GREEN = GO'];
+
+  const solarClues =
+    language === 'hi'
+      ? [
+          '🌍 हमारा घर ग्रह: ___________________',
+          '🪐 छल्लों वाला ग्रह: __________________',
+          '🔴 लाल ग्रह: _____________________',
+          '☀️ चमकता केंद्र तारा: __________________',
+        ]
+      : language === 'as'
+      ? [
+          '🌍 আমাৰ বাসস্থান গ্ৰহ: ___________________',
+          '🪐 বলয় থকা গ্ৰহ: __________________',
+          '🔴 ৰঙা গ্ৰহ: _____________________',
+          '☀️ উজ্জ্বল কেন্দ্ৰীয় তৰা: __________________',
+        ]
+      : language === 'bn'
+      ? [
+          '🌍 আমাদের বাসস্থান গ্রহ: ___________________',
+          '🪐 বলয়যুক্ত গ্রহ: __________________',
+          '🔴 লাল গ্রহ: _____________________',
+          '☀️ উজ্জ্বল কেন্দ্রীয় নক্ষত্র: __________________',
+        ]
+      : [
+          '🌍 Our home planet: ___________________',
+          '🪐 Planet with rings: __________________',
+          '🔴 The Red Planet: _____________________',
+          '☀️ Bright centre star: __________________',
+        ];
+
+  const goodHabits =
+    language === 'hi'
+      ? [
+          '🧼 खाने से पहले साबुन से हाथ धोएँ',
+          '🪥 सुबह और रात को दाँत ब्रश करें',
+          '🦓 बड़ों के साथ ज़ेबरा क्रॉसिंग से सड़क पार करें',
+          '🍎 ताज़े फल खाएँ और साफ पानी पिएँ',
+        ]
+      : language === 'as'
+      ? [
+          '🧼 খোৱাৰ আগতে চাবোনেৰে হাত ধোৱা',
+          '🪥 পুৱা আৰু ৰাতি দাঁত মাজা',
+          '🦓 ডাঙৰৰ সৈতে জেব্ৰা ক্ৰছিঙৰে পথ পাৰ হোৱা',
+          '🍎 সতেজ ফল খোৱা আৰু চাফা পানী খোৱা',
+        ]
+      : language === 'bn'
+      ? [
+          '🧼 খাওয়ার আগে সাবান দিয়ে হাত ধোয়া',
+          '🪥 সকালে ও রাতে দাঁত মাজা',
+          '🦓 বড়দের হাত ধরে জেব্রা ক্রসিং দিয়ে রাস্তা পার হওয়া',
+          '🍎 তাজা ফল খাওয়া ও পরিষ্কার জল পান করা',
+        ]
+      : [
+          '🧼 Wash hands with soap before meals',
+          '🪥 Brush teeth morning and night',
+          '🦓 Use Zebra Crossing with a grown-up',
+          '🍎 Eat fresh fruits and drink clean water',
+        ];
+
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="border border-slate-300 rounded-xl p-4 bg-white text-center">
           <p className="font-display font-bold text-slate-900 mb-3">
-            1. Colour the Traffic Light
+            {language === 'hi'
+              ? '1. ट्रैफिक लाइट में रंग भरें'
+              : language === 'as'
+              ? '১. ট্ৰেফিক লাইটত ৰং দিয়া'
+              : language === 'bn'
+              ? '১. ট্রাফিক লাইটে রঙ করো'
+              : '1. Colour the Traffic Light'}
           </p>
           <div className="inline-flex flex-col gap-3 px-6 py-4 rounded-2xl border-2 border-slate-800">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full border-2 border-slate-700 inline-block" />
-              <span className="text-sm font-bold text-slate-700">RED = STOP</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full border-2 border-slate-700 inline-block" />
-              <span className="text-sm font-bold text-slate-700">YELLOW = WAIT</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full border-2 border-slate-700 inline-block" />
-              <span className="text-sm font-bold text-slate-700">GREEN = GO</span>
-            </div>
+            {trafficLabels.map((lbl) => (
+              <div key={lbl} className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-full border-2 border-slate-700 inline-block" />
+                <span className="text-sm font-bold text-slate-700">{lbl}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="border border-slate-300 rounded-xl p-4 bg-white">
           <p className="font-display font-bold text-slate-900 mb-3">
-            2. Solar System Clues (Sun · Earth · Saturn · Mars)
+            {language === 'hi'
+              ? '2. सौरमंडल संकेत (सूरज · पृथ्वी · शनि · मंगल)'
+              : language === 'as'
+              ? '২. সৌৰজগতৰ ইংগিত (বেলি · পৃথিৱী · শনি · মঙল)'
+              : language === 'bn'
+              ? '২. সৌরজগতের সংকেত (সূর্য · পৃথিবী · শনি · মঙ্গল)'
+              : '2. Solar System Clues (Sun · Earth · Saturn · Mars)'}
           </p>
           <div className="space-y-3 text-sm font-semibold text-slate-800">
-            <p>🌍 Our home planet: ___________________</p>
-            <p>🪐 Planet with rings: __________________</p>
-            <p>🔴 The Red Planet: _____________________</p>
-            <p>☀️ Bright centre star: __________________</p>
+            {solarClues.map((clue) => (
+              <p key={clue}>{clue}</p>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="border border-slate-300 rounded-xl p-4 bg-white">
         <p className="font-display font-bold text-slate-900 mb-3">
-          3. Tick (✓) Every Good Daily Habit:
+          {language === 'hi'
+            ? '3. हर अच्छी दैनिक आदत पर (✓) निशान लगाएँ:'
+            : language === 'as'
+            ? '৩. প্ৰতিটো ভাল দৈনিক অভ্যাসত (✓) চিন দিয়া:'
+            : language === 'bn'
+            ? '৩. প্রতিটি ভালো অভ্যাসে (✓) টিক চিহ্ন দাও:'
+            : '3. Tick (✓) Every Good Daily Habit:'}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-slate-800">
-          {[
-            '🧼 Wash hands with soap before meals',
-            '🪥 Brush teeth morning and night',
-            '🦓 Use Zebra Crossing with a grown-up',
-            '🍎 Eat fresh fruits and drink clean water',
-          ].map((h) => (
+          {goodHabits.map((h) => (
             <div key={h} className="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200">
               <span className="w-6 h-6 rounded border-2 border-slate-500 inline-block shrink-0" />
               <span>{h}</span>

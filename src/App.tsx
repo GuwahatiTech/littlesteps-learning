@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   CategoryId,
   GameDifficulty,
@@ -8,6 +8,7 @@ import {
   ViewId,
   WorksheetId,
 } from './types/learning';
+import type { WorldCategoryId } from './types/worldExplorer';
 import { TRANSLATIONS } from './i18n/translations';
 import { updateBestScore } from './utils/gameLogic';
 import { useAuth } from './context/AuthContext';
@@ -32,20 +33,73 @@ import {
   StudioAgeGroup,
   StudioProgress,
 } from './utils/studioProgress';
-import { HandwritingScriptTab } from './data/handwritingData';
+import type { HandwritingScriptTab } from './data/handwritingData';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
-import { GamesHub } from './components/GamesHub';
-import { WorksheetsLibrary } from './components/WorksheetsLibrary';
-import { ParentZone } from './components/ParentZone';
-import { InfoPages } from './components/InfoPages';
-import { AccountModal } from './components/AccountModal';
-import { LittleHandsStudio } from './components/studios/LittleHandsStudio';
-import { HandwritingStudio } from './components/studios/HandwritingStudio';
-import { RhymesCornerStudio } from './components/studios/RhymesCornerStudio';
-import { MyBlackboardStudio } from './components/studios/MyBlackboardStudio';
-import { MyWorldExplorer } from './components/worldExplorer/MyWorldExplorer';
+
+const GamesHub = lazy(() =>
+  import('./components/GamesHub').then((m) => ({ default: m.GamesHub }))
+);
+const WorksheetsLibrary = lazy(() =>
+  import('./components/WorksheetsLibrary').then((m) => ({ default: m.WorksheetsLibrary }))
+);
+const ParentZone = lazy(() =>
+  import('./components/ParentZone').then((m) => ({ default: m.ParentZone }))
+);
+const InfoPages = lazy(() =>
+  import('./components/InfoPages').then((m) => ({ default: m.InfoPages }))
+);
+const AccountModal = lazy(() =>
+  import('./components/AccountModal').then((m) => ({ default: m.AccountModal }))
+);
+const LittleHandsStudio = lazy(() =>
+  import('./components/studios/LittleHandsStudio').then((m) => ({
+    default: m.LittleHandsStudio,
+  }))
+);
+const HandwritingStudio = lazy(() =>
+  import('./components/studios/HandwritingStudio').then((m) => ({
+    default: m.HandwritingStudio,
+  }))
+);
+const RhymesCornerStudio = lazy(() =>
+  import('./components/studios/RhymesCornerStudio').then((m) => ({
+    default: m.RhymesCornerStudio,
+  }))
+);
+const MyBlackboardStudio = lazy(() =>
+  import('./components/studios/MyBlackboardStudio').then((m) => ({
+    default: m.MyBlackboardStudio,
+  }))
+);
+const MyWorldExplorer = lazy(() =>
+  import('./components/worldExplorer/MyWorldExplorer').then((m) => ({
+    default: m.MyWorldExplorer,
+  }))
+);
+
+function ViewLoadingFallback({ language }: { language: Language }) {
+  const label =
+    language === 'hi'
+      ? 'सीखने की दुनिया खुल रही है...'
+      : language === 'as'
+      ? 'শিকাৰ জগত খোল খাই আছে...'
+      : language === 'bn'
+      ? 'শেখার জগৎ খুলছে...'
+      : 'Opening your learning space...';
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 py-20 text-center" role="status" aria-live="polite">
+      <div className="inline-flex flex-col items-center gap-3 rounded-3xl bg-amber-50/90 border-2 border-amber-200 px-8 py-7 shadow-xs">
+        <span className="text-4xl animate-bounce" aria-hidden="true">
+          🌟
+        </span>
+        <p className="font-display text-lg font-extrabold text-slate-800">{label}</p>
+      </div>
+    </div>
+  );
+}
 
 const STORAGE_KEYS = {
   lang: 'littlesteps_lang',
@@ -133,6 +187,7 @@ export default function App() {
   const [language, setLanguage] = useState<Language>(readInitialLanguage);
   const [currentView, setCurrentView] = useState<ViewId>(parseHashView);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
+  const [worldExplorerCategory, setWorldExplorerCategory] = useState<WorldCategoryId | null>(null);
   const [activeGame, setActiveGame] = useState<GameId | null>(null);
   const [activeWorksheet, setActiveWorksheet] = useState<WorksheetId | null>(null);
   const [scores, setScores] = useState<ScoreMap>(readInitialScores);
@@ -172,6 +227,7 @@ export default function App() {
       setCurrentView(parseHashView());
       setActiveGame(null);
       setActiveWorksheet(null);
+      setWorldExplorerCategory(null);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -264,6 +320,7 @@ export default function App() {
     setCurrentView(view);
     setActiveGame(null);
     setActiveWorksheet(null);
+    setWorldExplorerCategory(null);
     if (view !== 'games') {
       setSelectedCategory('all');
     }
@@ -273,6 +330,17 @@ export default function App() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleOpenWorldCategory = useCallback((categoryId: WorldCategoryId) => {
+    setWorldExplorerCategory(categoryId);
+    setActiveGame(null);
+    setActiveWorksheet(null);
+    setCurrentView('world-explorer');
+    if (window.location.hash !== '#world-explorer') {
+      window.history.pushState(null, '', '#world-explorer');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleLanguageChange = useCallback(
     (nextLang: Language) => {
@@ -475,6 +543,7 @@ export default function App() {
             subscribedEmail={subscribedEmail}
             onStartLearning={handleStartLearning}
             onSelectCategory={handleSelectCategoryFromHome}
+            onOpenWorldCategory={handleOpenWorldCategory}
             onLaunchGame={handleLaunchGame}
             onOpenWorksheet={handleOpenWorksheet}
             onOpenWorksheetsLibrary={() => navigate('worksheets')}
@@ -486,88 +555,95 @@ export default function App() {
           />
         )}
 
-        {currentView === 'games' && (
-          <GamesHub
-            language={language}
-            activeGame={activeGame}
-            selectedCategory={selectedCategory}
-            scores={scores}
-            onSelectCategory={setSelectedCategory}
-            onLaunchGame={handleLaunchGame}
-            onExitGame={() => setActiveGame(null)}
-            onRecordScore={handleRecordScore}
-          />
-        )}
+        <Suspense fallback={<ViewLoadingFallback language={language} />}>
+          {currentView === 'games' && (
+            <GamesHub
+              language={language}
+              activeGame={activeGame}
+              selectedCategory={selectedCategory}
+              scores={scores}
+              onSelectCategory={setSelectedCategory}
+              onLaunchGame={handleLaunchGame}
+              onExitGame={() => setActiveGame(null)}
+              onRecordScore={handleRecordScore}
+            />
+          )}
 
-        {currentView === 'worksheets' && (
-          <WorksheetsLibrary
-            language={language}
-            activeWorksheet={activeWorksheet}
-            onSelectWorksheet={setActiveWorksheet}
-            onLaunchGame={handleLaunchGame}
-          />
-        )}
+          {currentView === 'worksheets' && (
+            <WorksheetsLibrary
+              language={language}
+              activeWorksheet={activeWorksheet}
+              onSelectWorksheet={setActiveWorksheet}
+              onLaunchGame={handleLaunchGame}
+            />
+          )}
 
-        {currentView === 'world-explorer' && (
-          <MyWorldExplorer language={language} onGoHome={() => navigate('home')} />
-        )}
+          {currentView === 'world-explorer' && (
+            <MyWorldExplorer
+              language={language}
+              initialCategoryId={worldExplorerCategory}
+              onCategoryChange={setWorldExplorerCategory}
+              onGoHome={() => navigate('home')}
+            />
+          )}
 
-        {currentView === 'little-hands' && (
-          <LittleHandsStudio
-            language={language}
-            progress={studioProgress}
-            onChangeAgeGroup={handleStudioAgeChange}
-            onCompleteActivity={handleFineMotorComplete}
-          />
-        )}
+          {currentView === 'little-hands' && (
+            <LittleHandsStudio
+              language={language}
+              progress={studioProgress}
+              onChangeAgeGroup={handleStudioAgeChange}
+              onCompleteActivity={handleFineMotorComplete}
+            />
+          )}
 
-        {currentView === 'handwriting' && (
-          <HandwritingStudio
-            language={language}
-            progress={studioProgress}
-            onChangeAgeGroup={handleStudioAgeChange}
-            onRecordPractice={handleHandwritingPractice}
-          />
-        )}
+          {currentView === 'handwriting' && (
+            <HandwritingStudio
+              language={language}
+              progress={studioProgress}
+              onChangeAgeGroup={handleStudioAgeChange}
+              onRecordPractice={handleHandwritingPractice}
+            />
+          )}
 
-        {currentView === 'rhymes' && (
-          <RhymesCornerStudio
-            language={language}
-            progress={studioProgress}
-            onChangeAgeGroup={handleStudioAgeChange}
-            onRecordRhyme={handleRhymePlayed}
-          />
-        )}
+          {currentView === 'rhymes' && (
+            <RhymesCornerStudio
+              language={language}
+              progress={studioProgress}
+              onChangeAgeGroup={handleStudioAgeChange}
+              onRecordRhyme={handleRhymePlayed}
+            />
+          )}
 
-        {currentView === 'blackboard' && (
-          <MyBlackboardStudio
-            language={language}
-            progress={studioProgress}
-            onChangeAgeGroup={handleStudioAgeChange}
-            onRecordBlackboard={handleBlackboardSession}
-          />
-        )}
+          {currentView === 'blackboard' && (
+            <MyBlackboardStudio
+              language={language}
+              progress={studioProgress}
+              onChangeAgeGroup={handleStudioAgeChange}
+              onRecordBlackboard={handleBlackboardSession}
+            />
+          )}
 
-        {currentView === 'parents' && (
-          <ParentZone
-            language={language}
-            studioProgress={studioProgress}
-            scores={scores}
-            onOpenWorksheets={() => navigate('worksheets')}
-            onOpenGames={handleStartLearning}
-            onLaunchGame={handleLaunchGame}
-            onOpenWorksheet={handleOpenWorksheet}
-            onNavigate={navigate}
-            onChangeStudioAge={handleStudioAgeChange}
-          />
-        )}
+          {currentView === 'parents' && (
+            <ParentZone
+              language={language}
+              studioProgress={studioProgress}
+              scores={scores}
+              onOpenWorksheets={() => navigate('worksheets')}
+              onOpenGames={handleStartLearning}
+              onLaunchGame={handleLaunchGame}
+              onOpenWorksheet={handleOpenWorksheet}
+              onNavigate={navigate}
+              onChangeStudioAge={handleStudioAgeChange}
+            />
+          )}
 
-        {(currentView === 'about' ||
-          currentView === 'contact' ||
-          currentView === 'privacy' ||
-          currentView === 'terms') && (
-          <InfoPages language={language} page={currentView} />
-        )}
+          {(currentView === 'about' ||
+            currentView === 'contact' ||
+            currentView === 'privacy' ||
+            currentView === 'terms') && (
+            <InfoPages language={language} page={currentView} />
+          )}
+        </Suspense>
       </main>
 
       <Footer
@@ -576,27 +652,31 @@ export default function App() {
         onLanguageChange={handleLanguageChange}
       />
 
-      <AccountModal
-        open={accountModalOpen}
-        initialTab={accountModalTab}
-        language={language}
-        user={user}
-        profile={accountProfile}
-        scores={scores}
-        dailyCompleted={dailyCompleted}
-        authBusy={authBusy}
-        syncing={syncingAccount}
-        authError={authError}
-        authErrorDetails={authErrorDetails}
-        isInIframe={isInIframe}
-        onClose={() => setAccountModalOpen(false)}
-        onSignInWithGoogle={() => signInWithGoogle(language)}
-        onSignOut={handleSignOut}
-        onUpdateDisplayName={handleUpdateDisplayName}
-        onLanguageChange={handleLanguageChange}
-        onResetProgress={handleResetProgress}
-        onClearError={clearAuthError}
-      />
+      {accountModalOpen && (
+        <Suspense fallback={null}>
+          <AccountModal
+            open={accountModalOpen}
+            initialTab={accountModalTab}
+            language={language}
+            user={user}
+            profile={accountProfile}
+            scores={scores}
+            dailyCompleted={dailyCompleted}
+            authBusy={authBusy}
+            syncing={syncingAccount}
+            authError={authError}
+            authErrorDetails={authErrorDetails}
+            isInIframe={isInIframe}
+            onClose={() => setAccountModalOpen(false)}
+            onSignInWithGoogle={() => signInWithGoogle(language)}
+            onSignOut={handleSignOut}
+            onUpdateDisplayName={handleUpdateDisplayName}
+            onLanguageChange={handleLanguageChange}
+            onResetProgress={handleResetProgress}
+            onClearError={clearAuthError}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

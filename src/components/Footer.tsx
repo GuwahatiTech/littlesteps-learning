@@ -23,7 +23,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#D94A2B] rounded-lg"
+              className="inline-flex items-center gap-2.5 min-h-[44px] py-1 text-left focus-visible:outline-2 focus-visible:outline-[#D94A2B] rounded-lg"
             >
               <BrandLogoMark className="w-9 h-9" />
               <span className="font-display text-lg font-extrabold text-slate-900">
@@ -39,15 +39,15 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
 
           {/* Explore Links */}
           <div>
-            <h3 className="font-display text-sm font-bold text-slate-900 mb-4">
+            <h3 className="font-display text-sm font-bold text-slate-900 mb-2">
               {t.footer.exploreHeading}
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate('home')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.nav.home}
                 </button>
@@ -56,7 +56,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('games')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.nav.games}
                 </button>
@@ -65,7 +65,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('worksheets')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.nav.worksheets}
                 </button>
@@ -74,7 +74,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('parents')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.nav.parents}
                 </button>
@@ -83,7 +83,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('world-explorer')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {language === 'hi'
                     ? 'मेरी दुनिया एक्सप्लोरर'
@@ -98,7 +98,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('little-hands')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {language === 'hi'
                     ? 'नन्हे हाथ स्टूडियो'
@@ -113,7 +113,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('handwriting')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {language === 'hi'
                     ? 'हैंडराइटिंग स्टूडियो'
@@ -128,7 +128,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('rhymes')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {language === 'hi'
                     ? 'कविता और गीत कोना'
@@ -143,7 +143,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('blackboard')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {language === 'hi'
                     ? 'मेरा ब्लैकबोर्ड'
@@ -159,15 +159,15 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
 
           {/* Legal & About Links */}
           <div>
-            <h3 className="font-display text-sm font-bold text-slate-900 mb-4">
+            <h3 className="font-display text-sm font-bold text-slate-900 mb-2">
               {t.footer.infoHeading}
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate('about')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.footer.about}
                 </button>
@@ -176,7 +176,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.footer.contact}
                 </button>
@@ -185,7 +185,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('privacy')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.footer.privacy}
                 </button>
@@ -194,27 +194,27 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('terms')}
-                  className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center min-h-[44px] py-2 text-left hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
                 >
                   {t.footer.terms}
                 </button>
               </li>
             </ul>
 
-            <div className="mt-6 pt-5 border-t border-amber-200/70 space-y-2.5">
-              <h4 className="font-display text-xs font-extrabold uppercase tracking-wide text-amber-900">
+            <div className="mt-5 pt-5 border-t border-amber-200/70 space-y-1">
+              <h4 className="font-display text-xs font-extrabold uppercase tracking-wide text-amber-900 mb-1">
                 {tText(CONTACT_LABELS.footerHeading, language)}
               </h4>
               <a
                 href={OFFICIAL_CONTACT.emailHref}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors break-all"
+                className="flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors break-all"
               >
                 <Mail className="w-4 h-4 shrink-0 text-[#D94A2B]" aria-hidden="true" />
                 <span>{OFFICIAL_CONTACT.email}</span>
               </a>
               <a
                 href={OFFICIAL_CONTACT.phoneHref}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+                className="flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-slate-700 hover:text-[#D94A2B] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true" />
                 <span>{OFFICIAL_CONTACT.phoneDisplay}</span>
@@ -241,7 +241,7 @@ export function Footer({ language, onNavigate, onLanguageChange }: FooterProps) 
                   type="button"
                   onClick={() => onLanguageChange(langOpt.code)}
                   aria-pressed={language === langOpt.code}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-semibold border transition-colors ${
+                  className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${
                     language === langOpt.code
                       ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'

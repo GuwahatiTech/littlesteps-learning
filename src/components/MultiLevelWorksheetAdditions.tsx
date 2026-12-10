@@ -435,13 +435,31 @@ export function MultiLevelWorksheetBody({
             : 'Part 2: Complete the Nature Food Chains'}
         </p>
         <p className="text-sm font-semibold text-slate-800">
-          1. ☀️ Sun → 🌿 Grass → 🐇 Rabbit → ____________ (Fox / Stone)
+          {language === 'hi'
+            ? '1. ☀️ सूरज → 🌿 घास → 🐇 खरगोश → ____________ (लोमड़ी / पत्थर)'
+            : language === 'as'
+            ? '১. ☀️ বেলি → 🌿 ঘাঁহ → 🐇 খৰগোচ → ____________ (শিয়াল / শিল)'
+            : language === 'bn'
+            ? '১. ☀️ সূর্য → 🌿 ঘাস → 🐇 খরগোশ → ____________ (শিয়াল / পাথর)'
+            : '1. ☀️ Sun → 🌿 Grass → 🐇 Rabbit → ____________ (Fox / Stone)'}
         </p>
         <p className="text-sm font-semibold text-slate-800">
-          2. 🌿 Pond Plant → 🐛 Insect → 🐸 Frog → ____________ (Owl / Boat)
+          {language === 'hi'
+            ? '2. 🌿 तालाब का पौधा → 🐛 कीट → 🐸 मेंढक → ____________ (उल्लू / नाव)'
+            : language === 'as'
+            ? '২. 🌿 পুখুৰীৰ গছ → 🐛 পোক → 🐸 ভেকুলী → ____________ (ফেঁচা / নাও)'
+            : language === 'bn'
+            ? '২. 🌿 পুকুরের উদ্ভিদ → 🐛 পোকা → 🐸 ব্যাঙ → ____________ (পেঁচা / নৌকা)'
+            : '2. 🌿 Pond Plant → 🐛 Insect → 🐸 Frog → ____________ (Owl / Boat)'}
         </p>
         <p className="text-sm font-semibold text-slate-800">
-          3. Name 2 ways your family can save clean water every day:
+          {language === 'hi'
+            ? '3. आपका परिवार रोज़ साफ पानी बचाने के 2 तरीके लिखे:'
+            : language === 'as'
+            ? '৩. তোমাৰ পৰিয়ালে প্ৰতিদিনে চাফা পানী বচোৱাৰ ২টা উপায় লিখা:'
+            : language === 'bn'
+            ? '৩. তোমার পরিবার প্রতিদিন পরিষ্কার জল বাঁচানোর ২টি উপায় লেখো:'
+            : '3. Name 2 ways your family can save clean water every day:'}
         </p>
         <div className="border-b border-dashed border-slate-400 h-6" />
         <div className="border-b border-dashed border-slate-400 h-6" />
@@ -509,9 +527,33 @@ export function MultiLevelWorksheetExtras({
             </p>
           )}
           <div className="flex flex-wrap gap-4 pt-1 font-semibold text-slate-800">
-            <span>☐ Tried independently</span>
-            <span>☐ Read instructions aloud</span>
-            <span>☐ Earned 3 effort stars ⭐⭐⭐</span>
+            <span>
+              {language === 'hi'
+                ? '☐ स्वयं प्रयास किया'
+                : language === 'as'
+                ? '☐ নিজে চেষ্টা কৰিলে'
+                : language === 'bn'
+                ? '☐ নিজে চেষ্টা করেছে'
+                : '☐ Tried independently'}
+            </span>
+            <span>
+              {language === 'hi'
+                ? '☐ निर्देश ज़ोर से पढ़े'
+                : language === 'as'
+                ? '☐ নিৰ্দেশনা ডাঙৰকৈ পঢ়িলে'
+                : language === 'bn'
+                ? '☐ নির্দেশনা জোরে পড়েছে'
+                : '☐ Read instructions aloud'}
+            </span>
+            <span>
+              {language === 'hi'
+                ? '☐ 3 प्रयास सितारे जीते ⭐⭐⭐'
+                : language === 'as'
+                ? '☐ ৩টা চেষ্টাৰ তৰা পালে ⭐⭐⭐'
+                : language === 'bn'
+                ? '☐ ৩টি প্রচেষ্টা তারা পেয়েছে ⭐⭐⭐'
+                : '☐ Earned 3 effort stars ⭐⭐⭐'}
+            </span>
           </div>
         </div>
       )}

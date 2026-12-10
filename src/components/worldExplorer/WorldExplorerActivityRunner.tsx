@@ -38,6 +38,7 @@ import {
   playGentleTone,
   speakText,
 } from '../../utils/speechAndAudio';
+import { WorldItemPicture } from './WorldItemArtwork';
 
 interface WorldExplorerActivityRunnerProps {
   categoryId: WorldCategoryId;
@@ -373,12 +374,12 @@ function FlashcardsActivity({
       >
         {!flipped ? (
           <>
-            <div className="flex items-center justify-center gap-4 text-7xl sm:text-8xl leading-none">
-              <span>{card.emoji}</span>
+            <div className="flex items-center justify-center gap-4 leading-none">
+              <WorldItemPicture itemId={card.id} emoji={card.emoji} size="xl" />
               {card.oppositeEmoji && (
                 <>
                   <span className="text-3xl text-slate-400">↔</span>
-                  <span>{card.oppositeEmoji}</span>
+                  <span className="text-6xl sm:text-7xl">{card.oppositeEmoji}</span>
                 </>
               )}
             </div>
@@ -394,7 +395,9 @@ function FlashcardsActivity({
           </>
         ) : (
           <div className="space-y-4 max-w-lg">
-            <div className="text-4xl">{card.emoji}</div>
+            <div className="flex justify-center">
+              <WorldItemPicture itemId={card.id} emoji={card.emoji} size="md" />
+            </div>
             <h3 className="font-display text-2xl font-extrabold text-slate-900">{titleText}</h3>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
               {pickWorldText(card.fact, language)}
@@ -594,8 +597,12 @@ function MultipleChoiceActivity({
         )}
 
         {round.showTargetEmoji && round.targetEmoji && (
-          <div className="inline-flex items-center justify-center w-28 h-28 rounded-3xl bg-amber-50 border-2 border-amber-200 text-6xl">
-            {round.targetEmoji}
+          <div className="inline-flex items-center justify-center w-28 h-28 rounded-3xl bg-amber-50 border-2 border-amber-200">
+            <WorldItemPicture
+              itemId={round.targetItemId}
+              emoji={round.targetEmoji}
+              size="lg"
+            />
           </div>
         )}
       </div>
@@ -620,10 +627,12 @@ function MultipleChoiceActivity({
                   : 'bg-[#FFFDF8] border-amber-200 hover:border-[#D94A2B] hover:bg-amber-50/70 text-slate-900'
               }`}
             >
-              <span className={isPictureOnlyChoice ? 'text-5xl sm:text-6xl' : 'text-3xl sm:text-4xl'}>
-                {opt.emoji}
-                {opt.secondaryEmoji ? ` ${opt.secondaryEmoji}` : ''}
-              </span>
+              <WorldItemPicture
+                itemId={opt.itemId}
+                emoji={opt.emoji}
+                secondaryEmoji={opt.secondaryEmoji}
+                size={isPictureOnlyChoice ? 'lg' : 'md'}
+              />
               {opt.label && (
                 <span className="font-display font-extrabold text-base sm:text-lg leading-tight">
                   {opt.label}
@@ -775,7 +784,7 @@ function SortingActivity({
                         key={card.id}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-bold"
                       >
-                        <span>{card.item.emoji}</span>
+                        <WorldItemPicture itemId={card.item.id} emoji={card.item.emoji} size="sm" />
                         <span>{pickWorldText(card.item.name, language)}</span>
                       </span>
                     )
@@ -814,7 +823,7 @@ function SortingActivity({
                     : 'bg-white border-amber-200 hover:border-amber-400 text-slate-900'
                 }`}
               >
-                <span className="text-3xl leading-none">{card.item.emoji}</span>
+                <WorldItemPicture itemId={card.item.id} emoji={card.item.emoji} size="sm" />
                 <span className="font-display font-bold text-base">
                   {pickWorldText(card.item.name, language)}
                 </span>
@@ -924,7 +933,7 @@ function MemoryActivity({
             >
               {isOpen ? (
                 <>
-                  <span className="text-3xl sm:text-4xl leading-none">{card.emoji}</span>
+                  <WorldItemPicture itemId={card.itemId} emoji={card.emoji} size="md" />
                   {card.label && (
                     <span className="font-display font-bold text-xs sm:text-sm text-center leading-tight">
                       {card.label}
@@ -1006,7 +1015,7 @@ function OddOneOutActivity({
                   : 'bg-[#FFFDF8] border-amber-200 hover:border-[#D94A2B] text-slate-900'
               }`}
             >
-              <span className="text-5xl">{opt.emoji}</span>
+              <WorldItemPicture itemId={opt.itemId} emoji={opt.emoji} size="md" />
               <span className="font-display font-extrabold text-base sm:text-lg">{opt.label}</span>
             </button>
           );
@@ -1129,9 +1138,13 @@ function PicturePuzzleActivity({
               }`}
             >
               <span className="text-xs font-extrabold opacity-75">#{tileIdx + 1}</span>
-              <span className={puzzle.gridSize === 2 ? 'text-5xl' : 'text-3xl sm:text-4xl'}>
-                {item?.emoji}
-              </span>
+              {item && (
+                <WorldItemPicture
+                  itemId={item.id}
+                  emoji={item.emoji}
+                  size={puzzle.gridSize === 2 ? 'md' : 'sm'}
+                />
+              )}
               <span className="font-display font-bold text-xs sm:text-sm leading-tight">
                 {item ? pickWorldText(item.name, language) : ''}
               </span>

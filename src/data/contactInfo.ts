@@ -9,8 +9,8 @@ export interface OfficialContactInfo {
 }
 
 export const OFFICIAL_CONTACT: OfficialContactInfo = {
-  email: 'littlesteplearning20@gmail.com',
-  emailHref: 'mailto:littlesteplearning20@gmail.com',
+  email: 'littlestepslearning10@gmail.com',
+  emailHref: 'mailto:littlestepslearning10@gmail.com',
   phoneDisplay: '+91 98641 74857',
   phoneHref: 'tel:+919864174857',
   phoneSchema: '+91-98641-74857',

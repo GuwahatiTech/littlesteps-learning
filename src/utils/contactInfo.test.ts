@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { CONTACT_LABELS, OFFICIAL_CONTACT } from '../data/contactInfo';
 
 test('OFFICIAL_CONTACT exposes exact official email and mobile number', () => {
-  assert.equal(OFFICIAL_CONTACT.email, 'littlesteplearning20@gmail.com');
-  assert.equal(OFFICIAL_CONTACT.emailHref, 'mailto:littlesteplearning20@gmail.com');
+  assert.equal(OFFICIAL_CONTACT.email, 'littlestepslearning10@gmail.com');
+  assert.equal(OFFICIAL_CONTACT.emailHref, 'mailto:littlestepslearning10@gmail.com');
   assert.equal(OFFICIAL_CONTACT.phoneDisplay, '+91 98641 74857');
   assert.equal(OFFICIAL_CONTACT.phoneHref, 'tel:+919864174857');
   assert.equal(OFFICIAL_CONTACT.phoneSchema, '+91-98641-74857');

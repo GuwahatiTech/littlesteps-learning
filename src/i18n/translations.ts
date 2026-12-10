@@ -202,6 +202,7 @@ export interface TranslationContent {
     contactNote: string;
     contactForm: {
       roleLabel: string;
+      rolePlaceholder: string;
       roleParent: string;
       roleTeacher: string;
       roleOther: string;
@@ -209,7 +210,13 @@ export interface TranslationContent {
       messageLabel: string;
       messagePlaceholder: string;
       sendButton: string;
+      sendingButton: string;
       validationError: string;
+      roleRequiredError: string;
+      emailRequiredError: string;
+      emailInvalidError: string;
+      messageRequiredError: string;
+      submitError: string;
       sentTitle: string;
       sentBody: string;
       sendAnother: string;
@@ -690,21 +697,29 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       contactLead:
         'Questions, language suggestions, or worksheet ideas from parents and teachers are always welcome.',
       contactNote:
-        'Please do not include children’s names, photographs, or personal details in your message. This static version validates and records your note locally in your browser.',
+        'For adults only (parents, guardians, and educators). Please do not include children’s names, photographs, school details, location, or personal information in your message.',
       contactForm: {
-        roleLabel: 'I am a',
+        roleLabel: 'Sender category',
+        rolePlaceholder: 'Select your category...',
         roleParent: 'Parent / Guardian',
         roleTeacher: 'Teacher / Educator',
         roleOther: 'Family Member / Other',
         emailLabel: 'Your email address',
         messageLabel: 'Your message',
         messagePlaceholder: 'Share feedback, worksheet requests, or translation suggestions...',
-        sendButton: 'Send Note',
-        validationError: 'Please provide a valid email address and a message of at least 10 characters.',
-        sentTitle: 'Message noted locally!',
+        sendButton: 'Send Message',
+        sendingButton: 'Sending...',
+        validationError: 'Please fix the highlighted fields before submitting.',
+        roleRequiredError: 'Please select a sender category.',
+        emailRequiredError: 'Please enter your email address.',
+        emailInvalidError: 'Please enter a valid email address (for example, name@example.com).',
+        messageRequiredError: 'Please enter your message before sending.',
+        submitError:
+          'We could not submit your message right now. Please check your connection and try again, or email us directly at littlestepslearning10@gmail.com.',
+        sentTitle: 'Message Submitted',
         sentBody:
-          'Thank you for writing to LittleSteps Learning. Because this edition runs without an external backend server, your note has been confirmed in this browser session.',
-        sendAnother: 'Write Another Note',
+          'Your message has been submitted successfully. Thank you for contacting LittleSteps Learning.',
+        sendAnother: 'Send Another Message',
       },
       privacyTitle: 'Privacy Policy',
       privacyLead:
@@ -1202,19 +1217,28 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       contactTitle: 'संपर्क करें',
       contactLead: 'माता-पिता और शिक्षकों के सुझाव, वर्कशीट विचार और भाषा सुधार सदैव स्वागत योग्य हैं।',
-      contactNote: 'कृपया संदेश में बच्चों का नाम या व्यक्तिगत जानकारी न लिखें।',
+      contactNote:
+        'केवल वयस्कों (माता-पिता, अभिभावकों और शिक्षकों) के लिए। कृपया संदेश में बच्चों का नाम, फ़ोटो, स्कूल विवरण, स्थान या व्यक्तिगत जानकारी न लिखें।',
       contactForm: {
-        roleLabel: 'मैं हूँ',
+        roleLabel: 'भेजने वाले की श्रेणी',
+        rolePlaceholder: 'अपनी श्रेणी चुनें...',
         roleParent: 'माता-पिता / अभिभावक',
-        roleTeacher: 'शिक्षक',
+        roleTeacher: 'शिक्षक / शिक्षिका',
         roleOther: 'परिवार के सदस्य / अन्य',
         emailLabel: 'आपका ईमेल पता',
         messageLabel: 'आपका संदेश',
         messagePlaceholder: 'अपने सुझाव या विचार यहाँ लिखें...',
         sendButton: 'संदेश भेजें',
-        validationError: 'कृपया सही ईमेल पता और कम से कम 10 अक्षरों का संदेश लिखें।',
-        sentTitle: 'संदेश सहेजा गया!',
-        sentBody: 'लिखने के लिए धन्यवाद। इस स्टैटिक संस्करण में आपका संदेश इस ब्राउज़र सत्र में पुष्टि किया गया है।',
+        sendingButton: 'भेजा जा रहा है...',
+        validationError: 'कृपया भेजने से पहले सभी आवश्यक जानकारी सही से भरें।',
+        roleRequiredError: 'कृपया अपनी श्रेणी चुनें।',
+        emailRequiredError: 'कृपया अपना ईमेल पता दर्ज करें।',
+        emailInvalidError: 'कृपया एक सही ईमेल पता दर्ज करें (जैसे name@example.com)।',
+        messageRequiredError: 'कृपया अपना संदेश लिखें।',
+        submitError:
+          'अभी आपका संदेश भेजा नहीं जा सका। कृपया अपना इंटरनेट कनेक्शन जाँचें और पुनः प्रयास करें, या सीधे littlestepslearning10@gmail.com पर ईमेल करें।',
+        sentTitle: 'संदेश सफलतापूर्वक भेजा गया',
+        sentBody: 'आपका संदेश सफलतापूर्वक सबमिट हो गया है। लिटिलस्टेप्स लर्निंग से संपर्क करने के लिए धन्यवाद।',
         sendAnother: 'नया संदेश लिखें',
       },
       privacyTitle: 'गोपनीयता नीति',
@@ -1711,19 +1735,28 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       contactTitle: 'যোগাযোগ কৰক',
       contactLead: 'অভিভাৱক আৰু শিক্ষকসকলৰ পৰামৰ্শ তথা ৱৰ্কশ্বীটৰ ধাৰণা সদায় আদৰণীয়।',
-      contactNote: 'অনুগ্ৰহ কৰি বাৰ্তাত শিশুৰ নাম বা ব্যক্তিগত তথ্য নিলিখিব।',
+      contactNote:
+        'কেৱল প্ৰাপ্তবয়স্কসকলৰ (অভিভাৱক আৰু শিক্ষক) বাবে। অনুগ্ৰহ কৰি বাৰ্তাত শিশুৰ নাম, ফটো, বিদ্যালয়ৰ তথ্য, অৱস্থান বা ব্যক্তিগত তথ্য নিলিখিব।',
       contactForm: {
-        roleLabel: 'মই এজন',
+        roleLabel: 'প্ৰেৰকৰ শ্ৰেণী',
+        rolePlaceholder: 'আপোনাৰ শ্ৰেণী বাছনি কৰক...',
         roleParent: 'অভিভাৱক',
-        roleTeacher: 'শিক্ষক',
+        roleTeacher: 'শিক্ষক / শিক্ষয়িত্ৰী',
         roleOther: 'পৰিয়ালৰ সদস্য / অন্যান্য',
         emailLabel: 'আপোনাৰ ইমেইল ঠিকনা',
         messageLabel: 'আপোনাৰ বাৰ্তা',
         messagePlaceholder: 'আপোনাৰ পৰামৰ্শ বা মতামত ইয়াত লিখক...',
         sendButton: 'বাৰ্তা পঠিয়াওক',
-        validationError: 'অনুগ্ৰহ কৰি শুদ্ধ ইমেইল আৰু অন্ততঃ ১০টা আখৰৰ বাৰ্তা লিখক।',
-        sentTitle: 'বাৰ্তা সংৰক্ষিত হ’ল!',
-        sentBody: 'লিখাৰ বাবে ধন্যবাদ। এই ষ্টেটিক সংস্কৰণত আপোনাৰ বাৰ্তা এই ব্ৰাউজাৰত নিশ্চিত কৰা হৈছে।',
+        sendingButton: 'পঠিওৱা হৈছে...',
+        validationError: 'অনুগ্ৰহ কৰি পঠিওৱাৰ আগতে সকলো প্ৰয়োজনীয় তথ্য শুদ্ধকৈ পূৰণ কৰক।',
+        roleRequiredError: 'অনুগ্ৰহ কৰি এটা শ্ৰেণী বাছনি কৰক।',
+        emailRequiredError: 'অনুগ্ৰহ কৰি আপোনাৰ ইমেইল ঠিকনা লিখক।',
+        emailInvalidError: 'অনুগ্ৰহ কৰি এটা শুদ্ধ ইমেইল ঠিকনা লিখক (যেনে name@example.com)।',
+        messageRequiredError: 'অনুগ্ৰহ কৰি আপোনাৰ বাৰ্তা লিখক।',
+        submitError:
+          'এই মুহূৰ্তত আপোনাৰ বাৰ্তা পঠিয়াব পৰা নগ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক বা littlestepslearning10@gmail.com-লৈ ইমেইল কৰক।',
+        sentTitle: 'বাৰ্তা সফলভাৱে জমা হ’ল',
+        sentBody: 'আপোনাৰ বাৰ্তা সফলভাৱে জমা কৰা হৈছে। লিটিলষ্টেপছ লাৰ্ণিঙৰ সৈতে যোগাযোগ কৰাৰ বাবে ধন্যবাদ।',
         sendAnother: 'আন এটা বাৰ্তা লিখক',
       },
       privacyTitle: 'গোপনীয়তা নীতি',
@@ -2225,9 +2258,11 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       ],
       contactTitle: 'যোগাযোগ করুন',
       contactLead: 'অভিভাবক ও শিক্ষকদের প্রশ্ন, ভাষার পরামর্শ বা ওয়ার্কশিটের আইডিয়া সবসময় স্বাগত।',
-      contactNote: 'অনুগ্রহ করে বার্তায় শিশুর নাম, ছবি বা ব্যক্তিগত তথ্য দেবেন না।',
+      contactNote:
+        'শুধুমাত্র প্রাপ্তবয়স্কদের (অভিভাবক ও শিক্ষক) জন্য। অনুগ্রহ করে বার্তায় শিশুর নাম, ছবি, স্কুলের তথ্য, অবস্থান বা ব্যক্তিগত তথ্য দেবেন না।',
       contactForm: {
-        roleLabel: 'আমি একজন',
+        roleLabel: 'প্রেরকের বিভাগ',
+        rolePlaceholder: 'আপনার বিভাগ নির্বাচন করুন...',
         roleParent: 'অভিভাবক',
         roleTeacher: 'শিক্ষক / শিক্ষিকা',
         roleOther: 'পরিবারের সদস্য / অন্যান্য',
@@ -2235,9 +2270,16 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         messageLabel: 'আপনার বার্তা',
         messagePlaceholder: 'মতামত, ওয়ার্কশিট অনুরোধ বা অনুবাদের পরামর্শ লিখুন...',
         sendButton: 'বার্তা পাঠান',
-        validationError: 'অনুগ্রহ করে সঠিক ইমেইল এবং অন্তত ১০ অক্ষরের বার্তা লিখুন।',
-        sentTitle: 'বার্তা স্থানীয়ভাবে সংরক্ষিত হয়েছে!',
-        sentBody: 'লিটলস্টেপস লার্নিংয়ে লেখার জন্য ধন্যবাদ। আপনার বার্তাটি এই ব্রাউজার সেশনে নিশ্চিত করা হয়েছে।',
+        sendingButton: 'পাঠানো হচ্ছে...',
+        validationError: 'অনুগ্রহ করে পাঠানোর আগে প্রয়োজনীয় ঘরগুলো সঠিকভাবে পূরণ করুন।',
+        roleRequiredError: 'অনুগ্রহ করে একটি বিভাগ নির্বাচন করুন।',
+        emailRequiredError: 'অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।',
+        emailInvalidError: 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন (যেমন name@example.com)।',
+        messageRequiredError: 'অনুগ্রহ করে আপনার বার্তা লিখুন।',
+        submitError:
+          'এই মুহূর্তে আপনার বার্তা পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা সরাসরি littlestepslearning10@gmail.com-এ ইমেইল করুন।',
+        sentTitle: 'বার্তা সফলভাবে জমা হয়েছে',
+        sentBody: 'আপনার বার্তাটি সফলভাবে জমা দেওয়া হয়েছে। লিটলস্টেপস লার্নিংয়ের সাথে যোগাযোগ করার জন্য ধন্যবাদ।',
         sendAnother: 'আরেকটি বার্তা লিখুন',
       },
       privacyTitle: 'গোপনীয়তা নীতি',

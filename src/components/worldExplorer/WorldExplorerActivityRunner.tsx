@@ -387,7 +387,9 @@ function FlashcardsActivity({
               {titleText}
             </h3>
             <p className="text-sm text-slate-500 font-medium">
-              {card.name.en} · {card.name.hi} · {card.name.as} · {card.name.bn}
+              {card.oppositeWord
+                ? `${card.name.en} ↔ ${card.oppositeWord.en} · ${card.name.hi} ↔ ${card.oppositeWord.hi} · ${card.name.as} ↔ ${card.oppositeWord.as} · ${card.name.bn} ↔ ${card.oppositeWord.bn}`
+                : `${card.name.en} · ${card.name.hi} · ${card.name.as} · ${card.name.bn}`}
             </p>
             <span className="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-lg">
               {pickWorldText(UI_TEXT.flipCard, language)}

@@ -167,6 +167,8 @@ test('Household safety compliance: electrical appliances, sharp tools and chemic
     'home-television',
     'home-ceiling-fan',
     'home-study-lamp',
+    'home-kettle',
+    'home-pressure-cooker',
   ];
 
   for (const id of mustBeAdultOnly) {
@@ -258,7 +260,7 @@ test('Local progress helpers update stars, explored items and completed activiti
 
 test('Phase 2A regression: lightweight WORLD_TOTAL_ITEMS_COUNT stays in sync with ALL_WORLD_ITEMS', () => {
   assert.equal(WORLD_TOTAL_ITEMS_COUNT, ALL_WORLD_ITEMS.length);
-  assert.equal(ALL_WORLD_ITEMS.length, 392);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
 });
 
 test('Phase 2A regression: zero generic placeholder emojis and zero duplicate visual keys inside any World Explorer category', () => {
@@ -492,8 +494,8 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   assert.equal(fruits.length, 55, `Expected 55 fruits after Batch 1, found ${fruits.length}`);
   assert.equal(veggies.length, 54, `Expected 54 vegetables after Batch 1, found ${veggies.length}`);
   assert.equal(produce.length, 109, `Expected 109 total Fruits & Vegetables, found ${produce.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 392);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
 
   const BENGALI_RA = '\u09B0';
   const produceById = new Map(produce.map((i) => [i.id, i]));
@@ -527,7 +529,7 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   const caseMatches = [...artworkSource.matchAll(/case\s+'([^']+)':/g)].map((m) => m[1]);
   const caseSet = new Set(caseMatches);
   assert.equal(caseSet.size, caseMatches.length, 'Duplicate SVG case branch detected in WorldItemArtwork.tsx');
-  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 175, 'Expected 175 custom artwork IDs after Batch 4');
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 205, 'Expected 205 custom artwork IDs after Batch 5');
   assert.equal(caseSet.size, CUSTOM_WORLD_ARTWORK_IDS.size, 'WorldItemArtwork.tsx cases must match CUSTOM_WORLD_ARTWORK_IDS count');
   for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
     assert.ok(caseSet.has(id), `WorldItemArtwork.tsx is missing SVG case for "${id}"`);
@@ -577,8 +579,8 @@ test('Phase 2B Batch 2 regression: 25 new Insects & Small Creatures have unique 
 
   const creatures = WORLD_ITEMS_BY_CATEGORY.insects;
   assert.equal(creatures.length, 53, `Expected 53 Insects & Small Creatures after Batch 2, found ${creatures.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 392);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
 
   const BENGALI_RA = '\u09B0';
   const byId = new Map(creatures.map((i) => [i.id, i]));
@@ -698,8 +700,8 @@ test('Phase 2B Batch 3 regression: 30 new Animals span domestic, farm, wild & aq
 
   const animals = WORLD_ITEMS_BY_CATEGORY.animals;
   assert.equal(animals.length, 66, `Expected 66 total animals after Batch 3, found ${animals.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 392);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
 
   // Verify subgroup totals (preserving existing 6 pet & 5 birds)
   assert.equal(animals.filter((a) => a.subgroup === 'domestic').length, 12);
@@ -838,8 +840,8 @@ test('Phase 2B Batch 4 regression: 25 new Transport items span road, rail, water
 
   const transport = WORLD_ITEMS_BY_CATEGORY.transport;
   assert.equal(transport.length, 53, `Expected 53 total transport items after Batch 4, found ${transport.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 392);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
 
   // Verify subgroup totals (preserving all 7 original subgroups + adding rail)
   assert.equal(transport.filter((t) => t.subgroup === 'land').length, 9);
@@ -942,6 +944,240 @@ test('Phase 2B Batch 4 regression: 25 new Transport items span road, rail, water
     }
   }
 });
+
+test('Phase 2B Batch 5 regression: 30 new items across Things at Home (+10), Seasons & Weather (+10) and Opposites (+10) have 1-to-1 SVGs, 4-language script purity, scientific clarity, pair consistency, and full 10-activity integration', () => {
+  const BATCH_5_HOME: Record<string, { room: string; safety: 'safe' | 'adult-only' }> = {
+    'home-curtain': { room: 'living-room', safety: 'safe' },
+    'home-carpet': { room: 'living-room', safety: 'safe' },
+    'home-alarm-clock': { room: 'bedroom', safety: 'safe' },
+    'home-mosquito-net': { room: 'bedroom', safety: 'safe' },
+    'home-kettle': { room: 'kitchen', safety: 'adult-only' },
+    'home-pressure-cooker': { room: 'kitchen', safety: 'adult-only' },
+    'home-rolling-pin': { room: 'kitchen', safety: 'safe' },
+    'home-mirror': { room: 'bathroom', safety: 'safe' },
+    'home-comb': { room: 'bathroom', safety: 'safe' },
+    'home-lunchbox': { room: 'dining-room', safety: 'safe' },
+  };
+
+  const BATCH_5_SEASONS_WEATHER: Record<string, 'weather' | 'phenomenon'> = {
+    'weather-drizzle': 'weather',
+    'weather-hail': 'weather',
+    'weather-humid': 'weather',
+    'weather-heatwave': 'weather',
+    'weather-kalboishakhi': 'weather',
+    'phenom-morning-dew': 'phenomenon',
+    'phenom-frost': 'phenomenon',
+    'phenom-sunrise': 'phenomenon',
+    'phenom-sunset': 'phenomenon',
+    'phenom-lightning-thunder': 'phenomenon',
+  };
+
+  const BATCH_5_OPPOSITES: Record<string, string> = {
+    'opp-flat-bumpy': 'size-shape',
+    'opp-pointed-round': 'size-shape',
+    'opp-fresh-stale': 'nature-time',
+    'opp-melt-freeze': 'nature-time',
+    'opp-bloom-wilt': 'nature-time',
+    'opp-throw-catch': 'feelings-action',
+    'opp-whisper-shout': 'feelings-action',
+    'opp-brave-scared': 'feelings-action',
+    'opp-sharp-blunt': 'position-quality',
+    'opp-enter-exit': 'position-quality',
+  };
+
+  assert.equal(Object.keys(BATCH_5_HOME).length, 10);
+  assert.equal(Object.keys(BATCH_5_SEASONS_WEATHER).length, 10);
+  assert.equal(Object.keys(BATCH_5_OPPOSITES).length, 10);
+
+  const homeItems = WORLD_ITEMS_BY_CATEGORY['things-at-home'];
+  const swItems = WORLD_ITEMS_BY_CATEGORY['seasons-weather'];
+  const oppItems = WORLD_ITEMS_BY_CATEGORY.opposites;
+
+  assert.equal(homeItems.length, 45, `Expected 45 Things at Home after Batch 5, found ${homeItems.length}`);
+  assert.equal(swItems.length, 30, `Expected 30 Seasons & Weather items after Batch 5, found ${swItems.length}`);
+  assert.equal(oppItems.length, 66, `Expected 66 Opposite pairs after Batch 5, found ${oppItems.length}`);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 205);
+
+  // Seasons & Weather must keep seasons, weather conditions, and natural phenomena strictly distinct
+  assert.equal(swItems.filter((i) => i.subgroup === 'indian-season').length, 6);
+  assert.equal(swItems.filter((i) => i.subgroup === 'international-season').length, 4);
+  assert.equal(swItems.filter((i) => i.subgroup === 'weather').length, 15);
+  assert.equal(swItems.filter((i) => i.subgroup === 'phenomenon').length, 5);
+
+  const BENGALI_RA = '\u09B0';
+  const ASSAMESE_RA = '\u09F0';
+  const checkScriptPurity = (val: WorldLanguageText, label: string) => {
+    assertNativeFourLanguages(val, label);
+    assert.ok(!val.as.includes(BENGALI_RA), `${label}.as contains Bengali ra (র): "${val.as}"`);
+    assert.ok(!val.bn.includes(ASSAMESE_RA), `${label}.bn contains Assamese ra (ৰ): "${val.bn}"`);
+  };
+
+  const batchVisualKeys = new Set<string>();
+
+  // A. Verify 10 new Things at Home items
+  const homeById = new Map(homeItems.map((i) => [i.id, i]));
+  for (const [id, spec] of Object.entries(BATCH_5_HOME)) {
+    const item = homeById.get(id);
+    assert.ok(item, `Missing Batch 5 home item "${id}"`);
+    assert.equal(item.subgroup, spec.room, `${id} must belong to room "${spec.room}"`);
+    assert.equal(item.safetyLevel, spec.safety, `${id} safetyLevel mismatch`);
+    assert.ok(hasCustomWorldArtwork(id), `${id} must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+    assert.ok(item.useInfo && item.safetyNote, `${id} must include useInfo and safetyNote`);
+    checkScriptPurity(item.name, `${id}.name`);
+    checkScriptPurity(item.useInfo, `${id}.useInfo`);
+    checkScriptPurity(item.safetyNote, `${id}.safetyNote`);
+    checkScriptPurity(item.fact, `${id}.fact`);
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+
+  // B. Verify 10 new Seasons & Weather / Natural Phenomena items
+  const swById = new Map(swItems.map((i) => [i.id, i]));
+  for (const [id, expectedKind] of Object.entries(BATCH_5_SEASONS_WEATHER)) {
+    const item = swById.get(id);
+    assert.ok(item, `Missing Batch 5 season/weather item "${id}"`);
+    assert.equal(item.subgroup, expectedKind, `${id} subgroup must be "${expectedKind}"`);
+    assert.equal(item.seasonKind, expectedKind, `${id} seasonKind must be "${expectedKind}"`);
+    assert.ok(hasCustomWorldArtwork(id), `${id} must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+    assert.ok(
+      item.weatherType && item.clothing && item.activities && item.natureChange,
+      `${id} must define weatherType, clothing, activities and natureChange`
+    );
+    checkScriptPurity(item.name, `${id}.name`);
+    checkScriptPurity(item.weatherType, `${id}.weatherType`);
+    checkScriptPurity(item.clothing, `${id}.clothing`);
+    checkScriptPurity(item.activities, `${id}.activities`);
+    checkScriptPurity(item.natureChange, `${id}.natureChange`);
+    checkScriptPurity(item.fact, `${id}.fact`);
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+
+  // C. Verify 10 new Opposite pairs
+  const oppById = new Map(oppItems.map((i) => [i.id, i]));
+  for (const [id, expectedGroup] of Object.entries(BATCH_5_OPPOSITES)) {
+    const item = oppById.get(id);
+    assert.ok(item, `Missing Batch 5 opposite item "${id}"`);
+    assert.equal(item.subgroup, expectedGroup, `${id} subgroup must be "${expectedGroup}"`);
+    assert.ok(hasCustomWorldArtwork(id), `${id} must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+    assert.ok(item.oppositeWord && item.oppositeEmoji, `${id} must store both oppositeWord and oppositeEmoji`);
+    checkScriptPurity(item.name, `${id}.name`);
+    checkScriptPurity(item.oppositeWord, `${id}.oppositeWord`);
+    checkScriptPurity(item.fact, `${id}.fact`);
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+
+  assert.equal(batchVisualKeys.size, 30, 'All 30 Batch 5 items must have unique art:<id> visual keys');
+
+  // Verify zero duplicate names across all 4 languages in Things at Home (45) & Seasons & Weather (30),
+  // zero duplicate English pairs across all 66 Opposites, and zero collisions for the 10 new Batch 5 opposite pairs in any language
+  const batch5OppIdSet = new Set(Object.keys(BATCH_5_OPPOSITES));
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    const homeNames = homeItems.map((i) => i.name[lang].trim().toLowerCase());
+    assert.equal(new Set(homeNames).size, homeItems.length, `Duplicate ${lang} name in Things at Home`);
+    const swNames = swItems.map((i) => i.name[lang].trim().toLowerCase());
+    assert.equal(new Set(swNames).size, swItems.length, `Duplicate ${lang} name in Seasons & Weather`);
+
+    const pairMap = new Map<string, string[]>();
+    for (const opp of oppItems) {
+      const pairKey = `${opp.name[lang].trim().toLowerCase()}|${(opp.oppositeWord?.[lang] ?? '').trim().toLowerCase()}`;
+      pairMap.set(pairKey, [...(pairMap.get(pairKey) ?? []), opp.id]);
+    }
+    if (lang === 'en') {
+      assert.equal(pairMap.size, oppItems.length, 'Duplicate English pair in Opposites');
+    }
+    for (const [pairKey, ids] of pairMap) {
+      if (ids.length > 1) {
+        for (const id of ids) {
+          assert.ok(
+            !batch5OppIdSet.has(id),
+            `Batch 5 opposite "${id}" collides on ${lang} pair "${pairKey}" with ${ids.join(', ')}`
+          );
+        }
+      }
+    }
+  }
+
+  // Verify Opposites Match Word & Quiz never produce duplicate option labels or duplicate opposite emojis
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    for (const ageLevel of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+      for (const seed of [1, 19, 77]) {
+        for (const round of buildMatchWordRounds('opposites', ageLevel, lang, seed)) {
+          const labels = round.options.map((o) => o.label.trim().toLowerCase());
+          const emojis = round.options.map((o) => o.emoji);
+          assert.equal(new Set(labels).size, labels.length, `Duplicate Opposite match label in ${lang}/${ageLevel}`);
+          assert.equal(new Set(emojis).size, emojis.length, `Duplicate Opposite match emoji in ${lang}/${ageLevel}`);
+        }
+        for (const round of buildQuizRounds('opposites', ageLevel, lang, seed)) {
+          const labels = round.options.map((o) => o.label.trim().toLowerCase());
+          const emojis = round.options.map((o) => o.emoji);
+          assert.equal(new Set(labels).size, labels.length, `Duplicate Opposite quiz label in ${lang}/${ageLevel}`);
+          assert.equal(new Set(emojis).size, emojis.length, `Duplicate Opposite quiz emoji in ${lang}/${ageLevel}`);
+        }
+      }
+    }
+  }
+
+  // Verify Seasons & Weather quiz distinguishes season vs weather vs phenomenon and avoids answer spoilers
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    for (const ageLevel of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+      for (const seed of [3, 29, 71]) {
+        for (const round of buildQuizRounds('seasons-weather', ageLevel, lang, seed)) {
+          const correct = round.options.find((o) => o.isCorrect);
+          assert.ok(correct?.itemId, 'Seasons & Weather quiz must have a correct item');
+          const item = swById.get(correct.itemId);
+          assert.ok(item);
+          if (lang === 'en') {
+            if (item.seasonKind === 'phenomenon') {
+              assert.ok(round.prompt.includes('natural phenomenon'), `Phenomenon quiz prompt mismatch: ${round.prompt}`);
+            } else if (item.seasonKind === 'weather') {
+              assert.ok(round.prompt.includes('weather condition'), `Weather quiz prompt mismatch: ${round.prompt}`);
+            } else {
+              assert.ok(round.prompt.includes('Which season'), `Season quiz prompt mismatch: ${round.prompt}`);
+            }
+          }
+          assert.ok(
+            !round.prompt.toLowerCase().includes(item.name[lang].toLowerCase()),
+            `Seasons & Weather quiz leaked "${item.name[lang]}" in "${round.prompt}"`
+          );
+        }
+      }
+    }
+  }
+
+  // Verify full integration of all 3 expanded categories into all 10 interactive activities
+  for (const categoryId of ['things-at-home', 'seasons-weather', 'opposites'] as WorldCategoryId[]) {
+    const expectedTotal = WORLD_ITEMS_BY_CATEGORY[categoryId].length;
+    for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+      for (const ageLevel of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+        const flashcards = buildFlashcards(categoryId, ageLevel, 11);
+        assert.ok(flashcards.length >= 12);
+        if (ageLevel === '7-8') assert.equal(flashcards.length, expectedTotal);
+
+        assert.ok(buildListenIdentifyRounds(categoryId, ageLevel, lang, 23).length >= 5);
+        assert.ok(buildMatchWordRounds(categoryId, ageLevel, lang, 37).length >= 5);
+        assert.ok(buildFindPictureRounds(categoryId, ageLevel, lang, 53).length >= 5);
+        assert.ok(buildQuizRounds(categoryId, ageLevel, lang, 71).length >= 5);
+        const sorting = buildSortingRound(categoryId, ageLevel, lang, 89);
+        assert.ok(sorting.buckets.length >= 2 && sorting.cards.length >= 6);
+        const memory = buildMemoryDeck(categoryId, ageLevel, lang, 101);
+        assert.equal(memory.length % 2, 0);
+        assert.ok(memory.length >= 8);
+        assert.ok(buildOddOneOutRounds(categoryId, ageLevel, lang, 131).length >= 4);
+        const puzzle = buildPicturePuzzle(categoryId, ageLevel, lang, 157);
+        assert.equal(puzzle.initialOrder.length, puzzle.gridSize * puzzle.gridSize);
+        assert.ok(buildRevisionTest(categoryId, ageLevel, lang, 191).length >= 6);
+      }
+    }
+  }
+});
+
 
 
 

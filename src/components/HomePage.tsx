@@ -441,11 +441,11 @@ export function HomePage({
               </h2>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
                 {language === 'hi'
-                  ? `फल-सब्जियाँ, कीट-पतंगे, भारत की 6 ऋतुएँ और मौसम, 56 विलोम शब्द, जानवर, सुरक्षित घर और यातायात — ${WORLD_TOTAL_ITEMS_COUNT} चित्र कार्ड और 10 मजेदार गतिविधियों के साथ सीखें।`
+                  ? `फल-सब्जियाँ, कीट-पतंगे, भारत की 6 ऋतुएँ और मौसम, 66 विलोम शब्द, जानवर, सुरक्षित घर और यातायात — ${WORLD_TOTAL_ITEMS_COUNT} चित्र कार्ड और 10 मजेदार गतिविधियों के साथ सीखें।`
                   : language === 'as'
-                  ? `ফল-পাচলি, পোক-পতংগ, ভাৰতৰ ৬টা ঋতু আৰু বতৰ, ৫৬টা বিপৰীত শব্দ, প্ৰাণী, সুৰক্ষিত ঘৰ আৰু যাতায়াত — ${WORLD_TOTAL_ITEMS_COUNT}টা ছবি কাৰ্ড আৰু ১০টা খেলা কাৰ্যকলাপ।`
+                  ? `ফল-পাচলি, পোক-পতংগ, ভাৰতৰ ৬টা ঋতু আৰু বতৰ, ৬৬টা বিপৰীত শব্দ, প্ৰাণী, সুৰক্ষিত ঘৰ আৰু যাতায়াত — ${WORLD_TOTAL_ITEMS_COUNT}টা ছবি কাৰ্ড আৰু ১০টা খেলা কাৰ্যকলাপ।`
                   : language === 'bn'
-                  ? `ফল-সবজি, পোকামাকড়, ভারতের ৬টি ঋতু ও আবহাওয়া, ৫৬টি বিপরীত শব্দ, প্রাণী, নিরাপদ বাড়ি ও যানবাহন — ${WORLD_TOTAL_ITEMS_COUNT}টি ছবির কার্ড ও ১০টি মজার অ্যাক্টিভিটি।`
+                  ? `ফল-সবজি, পোকামাকড়, ভারতের ৬টি ঋতু ও আবহাওয়া, ৬৬টি বিপরীত শব্দ, প্রাণী, নিরাপদ বাড়ি ও যানবাহন — ${WORLD_TOTAL_ITEMS_COUNT}টি ছবির কার্ড ও ১০টি মজার অ্যাক্টিভিটি।`
                   : `Explore ${WORLD_TOTAL_ITEMS_COUNT} colourful four-language picture cards and 10 interactive activities across Fruits & Vegetables, Insects, Indian Seasons, Opposites, Animals, Safe Home and Transport.`}
               </p>
 

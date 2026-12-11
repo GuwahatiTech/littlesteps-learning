@@ -1,6 +1,6 @@
 import { WorldCategoryMeta } from '../../types/worldExplorer';
 
-export const WORLD_TOTAL_ITEMS_COUNT = 392;
+export const WORLD_TOTAL_ITEMS_COUNT = 422;
 
 export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
   {
@@ -92,10 +92,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'ঋতু ও আবহাওয়া',
     },
     description: {
-      en: 'Learn all 6 Indian seasons, 4 international seasons, 10 weather types, clothing and nature.',
-      hi: 'भारत की 6 ऋतुएँ, 4 अंतरराष्ट्रीय मौसम, कपड़े, गतिविधियाँ और प्रकृति के बदलाव जानें।',
-      as: 'ভাৰতৰ ৬টা ঋতু, ৪টা আন্তৰ্জাতিক ঋতু, ১০বিধ বতৰ আৰু সাজপাৰৰ কথা শিকক।',
-      bn: 'ভারতের ৬টি ঋতু, ৪টি আন্তর্জাতিক ঋতু, ১০টি আবহাওয়া, পোশাক ও প্রকৃতি জানো।',
+      en: 'Learn 6 Indian seasons, 4 international seasons, 15 weather conditions and 5 natural phenomena.',
+      hi: 'भारत की 6 ऋतुएँ, 4 अंतरराष्ट्रीय ऋतुएँ, 15 मौसम की स्थितियाँ और 5 प्राकृतिक घटनाएँ जानें।',
+      as: 'ভাৰতৰ ৬টা ঋতু, ৪টা আন্তৰ্জাতিক ঋতু, ১৫বিধ বতৰৰ অৱস্থা আৰু ৫টা প্ৰাকৃতিক পৰিঘটনা শিকক।',
+      bn: 'ভারতের ৬টি ঋতু, ৪টি আন্তর্জাতিক ঋতু, ১৫টি আবহাওয়ার ধরন ও ৫টি প্রাকৃতিক ঘটনা জানো।',
     },
     badgeEmoji: '🌈',
     bgClass: 'bg-sky-50/90',
@@ -115,7 +115,12 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       {
         id: 'weather',
         emoji: '🌦️',
-        label: { en: 'Weather Types', hi: 'मौसम के प्रकार', as: 'বতৰৰ প্ৰকাৰ', bn: 'আবহাওয়ার ধরন' },
+        label: { en: 'Weather Conditions', hi: 'मौसम की स्थितियाँ', as: 'বতৰৰ অৱস্থা', bn: 'আবহাওয়ার ধরন' },
+      },
+      {
+        id: 'phenomenon',
+        emoji: '🌅',
+        label: { en: 'Natural Phenomena', hi: 'प्राकृतिक घटनाएँ', as: 'প্ৰাকৃতিক পৰিঘটনা', bn: 'প্রাকৃতিক ঘটনা' },
       },
     ],
   },
@@ -134,10 +139,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'বিপরীত শব্দ',
     },
     description: {
-      en: 'Explore 56 opposite word pairs like Big/Small and Hot/Cold with picture matching.',
-      hi: 'बड़ा-छोटा और गरम-ठंडा जैसे 56 विलोम शब्द जोड़े और मजेदार मिलान खेलें।',
-      as: 'ডাঙৰ-সৰু আৰু গৰম-ঠাণ্ডাৰ দৰে ৫৬টা বিপৰীত শব্দৰ যোৰ আৰু খেল শিকক।',
-      bn: 'বড়-ছোট ও গরম-ঠান্ডার মতো ৫৬টি বিপরীত শব্দের জোড়া ও ছবি মেলানো শেখো।',
+      en: 'Explore 66 opposite word pairs like Big/Small and Hot/Cold with picture matching.',
+      hi: 'बड़ा-छोटा और गरम-ठंडा जैसे 66 विलोम शब्द जोड़े और मजेदार मिलान खेलें।',
+      as: 'ডাঙৰ-সৰু আৰু গৰম-ঠাণ্ডাৰ দৰে ৬৬টা বিপৰীত শব্দৰ যোৰ আৰু খেল শিকক।',
+      bn: 'বড়-ছোট ও গরম-ঠান্ডার মতো ৬৬টি বিপরীত শব্দের জোড়া ও ছবি মেলানো শেখো।',
     },
     badgeEmoji: '⚖️',
     bgClass: 'bg-violet-50/90',
@@ -214,10 +219,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'বাড়ির জিনিস',
     },
     description: {
-      en: 'Explore 35 objects across 7 rooms with everyday uses and essential child safety tips.',
-      hi: '7 कमरों की 35 वस्तुओं के उपयोग और बच्चों के लिए जरूरी घरेलू सुरक्षा नियम सीखें।',
-      as: '৭টা কোঠাৰ ৩৫বিধ বস্তুৰ ব্যৱহাৰ আৰু শিশুৰ বাবে জৰুৰী ঘৰুৱা সুৰক্ষা নিয়ম শিকক।',
-      bn: '৭টি ঘরের ৩৫টি জিনিসের ব্যবহার এবং শিশুদের জন্য জরুরি বাড়ির নিরাপত্তার নিয়ম জানো।',
+      en: 'Explore 45 objects across 7 rooms with everyday uses and essential child safety tips.',
+      hi: '7 कमरों की 45 वस्तुओं के उपयोग और बच्चों के लिए जरूरी घरेलू सुरक्षा नियम सीखें।',
+      as: '৭টা কোঠাৰ ৪৫বিধ বস্তুৰ ব্যৱহাৰ আৰু শিশুৰ বাবে জৰুৰী ঘৰুৱা সুৰক্ষা নিয়ম শিকক।',
+      bn: '৭টি ঘরের ৪৫টি জিনিসের ব্যবহার এবং শিশুদের জন্য জরুরি বাড়ির নিরাপত্তার নিয়ম জানো।',
     },
     badgeEmoji: '🏡',
     bgClass: 'bg-rose-50/90',

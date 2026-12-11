@@ -107,32 +107,45 @@ function pickDistractors(
   correct: WorldLearningItem,
   count: number,
   seed: number,
-  extraFilter?: (candidate: WorldLearningItem) => boolean
+  extraFilter?: (candidate: WorldLearningItem) => boolean,
+  extraUniqueKeys?: (item: WorldLearningItem) => string[]
 ): WorldLearningItem[] {
   const usedVisuals = new Set<string>([getWorldItemVisualKey(correct.id, correct.emoji)]);
+  const usedExtraKeys = new Set<string>(extraUniqueKeys ? extraUniqueKeys(correct) : []);
   const others = seededShuffle(
     pool.filter((item) => item.id !== correct.id),
     seed
   );
   const picked: WorldLearningItem[] = [];
 
+  const hasExtraCollision = (cand: WorldLearningItem) => {
+    if (!extraUniqueKeys) return false;
+    return extraUniqueKeys(cand).some((k) => usedExtraKeys.has(k));
+  };
+  const registerExtraKeys = (cand: WorldLearningItem) => {
+    if (!extraUniqueKeys) return;
+    for (const k of extraUniqueKeys(cand)) usedExtraKeys.add(k);
+  };
+
   for (const cand of others) {
     if (picked.length >= count) break;
     if (extraFilter && !extraFilter(cand)) continue;
     const vKey = getWorldItemVisualKey(cand.id, cand.emoji);
-    if (usedVisuals.has(vKey)) continue;
+    if (usedVisuals.has(vKey) || hasExtraCollision(cand)) continue;
     usedVisuals.add(vKey);
+    registerExtraKeys(cand);
     picked.push(cand);
   }
 
-  // Fallback pass without extraFilter if needed, still preserving visual uniqueness
+  // Fallback pass without extraFilter if needed, still preserving visual and option uniqueness
   if (picked.length < count) {
     for (const cand of others) {
       if (picked.length >= count) break;
       if (picked.some((p) => p.id === cand.id)) continue;
       const vKey = getWorldItemVisualKey(cand.id, cand.emoji);
-      if (usedVisuals.has(vKey)) continue;
+      if (usedVisuals.has(vKey) || hasExtraCollision(cand)) continue;
       usedVisuals.add(vKey);
+      registerExtraKeys(cand);
       picked.push(cand);
     }
   }
@@ -223,8 +236,26 @@ export function buildMatchWordRounds(
   };
 
   return targets.map((target, idx) => {
-    const distractors = pickDistractors(items, target, optCount - 1, seed + idx * 19);
     const isOpp = categoryId === 'opposites' && Boolean(target.oppositeWord);
+    const distractors = pickDistractors(
+      items,
+      target,
+      optCount - 1,
+      seed + idx * 19,
+      undefined,
+      isOpp
+        ? (cand) => {
+            const keys: string[] = [];
+            if (cand.oppositeWord) {
+              keys.push(`opp-label:${pickWorldText(cand.oppositeWord, language).trim().toLowerCase()}`);
+            }
+            if (cand.oppositeEmoji) {
+              keys.push(`opp-emoji:${cand.oppositeEmoji}`);
+            }
+            return keys;
+          }
+        : undefined
+    );
     const options = seededShuffle([target, ...distractors], seed + idx * 29).map((opt) => ({
       id: opt.id,
       itemId: isOpp ? undefined : opt.id,
@@ -313,6 +344,8 @@ export function buildQuizRounds(
       categoryId === 'fruits-vegetables' && Boolean(target.colorName) && ageLevel !== '7-8';
     const isAnimalQuiz =
       categoryId === 'animals' && Boolean(target.sound && target.home && target.baby);
+    const isOppQuiz = categoryId === 'opposites' && Boolean(target.oppositeWord);
+    const isSeasonWeatherQuiz = categoryId === 'seasons-weather';
     const distractors = pickDistractors(
       items,
       target,
@@ -332,6 +365,28 @@ export function buildQuizRounds(
                     cand.baby?.en.toLowerCase() === target.baby?.en.toLowerCase()
                   )
                 : cand.sound?.en.toLowerCase() !== target.sound?.en.toLowerCase()
+          : undefined,
+      isOppQuiz
+        ? (cand) => {
+            const keys: string[] = [];
+            if (cand.oppositeWord) {
+              keys.push(`opp-label:${pickWorldText(cand.oppositeWord, language).trim().toLowerCase()}`);
+            }
+            if (cand.oppositeEmoji) {
+              keys.push(`opp-emoji:${cand.oppositeEmoji}`);
+            }
+            return keys;
+          }
+        : isSeasonWeatherQuiz
+          ? (cand) => {
+              if (target.seasonKind === 'weather' || target.seasonKind === 'phenomenon') {
+                return cand.weatherType ? [`sw-clue:${cand.weatherType.en.trim().toLowerCase()}`] : [];
+              }
+              if (ageLevel === '7-8' && cand.natureChange) {
+                return [`sw-nature:${cand.natureChange.en.trim().toLowerCase()}`];
+              }
+              return cand.clothing ? [`sw-cloth:${cand.clothing.en.trim().toLowerCase()}`] : [];
+            }
           : undefined
     );
     const nameStr = pickWorldText(target.name, language);
@@ -378,13 +433,40 @@ export function buildQuizRounds(
         emoji: o.emoji,
         isCorrect: o.id === target.id,
       }));
-    } else if (categoryId === 'seasons-weather' && target.clothing) {
-      const q: WorldLanguageText = {
-        en: `Which season or weather matches: "${pickWorldText(target.clothing, language)}"?`,
-        hi: `"${pickWorldText(target.clothing, language)}" किस ऋतु या मौसम में उपयोग होते हैं?`,
-        as: `"${pickWorldText(target.clothing, language)}" কোনটো ঋতু বা বতৰৰ সৈতে মিলে?`,
-        bn: `"${pickWorldText(target.clothing, language)}" কোন ঋতু বা আবহাওয়ার সঙ্গে মানায়?`,
-      };
+    } else if (categoryId === 'seasons-weather' && (target.weatherType || target.clothing)) {
+      let q: WorldLanguageText;
+      if (target.seasonKind === 'phenomenon' && target.weatherType) {
+        q = {
+          en: `Which natural phenomenon matches this clue? "${pickWorldText(target.weatherType, language)}"`,
+          hi: `यह संकेत किस प्राकृतिक घटना से मेल खाता है? "${pickWorldText(target.weatherType, language)}"`,
+          as: `এই ইংগিত কোনটো প্ৰাকৃতিক পৰিঘটনাৰ সৈতে মিলে? "${pickWorldText(target.weatherType, language)}"`,
+          bn: `এই ইঙ্গিতটি কোন প্রাকৃতিক ঘটনার সঙ্গে মেলে? "${pickWorldText(target.weatherType, language)}"`,
+        };
+      } else if (target.seasonKind === 'weather' && target.weatherType) {
+        q = {
+          en: `Which weather condition matches this clue? "${pickWorldText(target.weatherType, language)}"`,
+          hi: `यह संकेत किस मौसम की स्थिति से मेल खाता है? "${pickWorldText(target.weatherType, language)}"`,
+          as: `এই ইংগিত কোনবিধ বতৰৰ অৱস্থাৰ সৈতে মিলে? "${pickWorldText(target.weatherType, language)}"`,
+          bn: `এই ইঙ্গিতটি কোন আবহাওয়ার ধরনের সঙ্গে মেলে? "${pickWorldText(target.weatherType, language)}"`,
+        };
+      } else if (ageLevel === '7-8' && target.natureChange) {
+        q = {
+          en: `Which season matches this nature change? "${pickWorldText(target.natureChange, language)}"`,
+          hi: `प्रकृति का यह बदलाव किस ऋतु में होता है? "${pickWorldText(target.natureChange, language)}"`,
+          as: `প্ৰকৃতিৰ এই পৰিৱৰ্তন কোনটো ঋতুত দেখা যায়? "${pickWorldText(target.natureChange, language)}"`,
+          bn: `প্রকৃতির এই পরিবর্তন কোন ঋতুতে দেখা যায়? "${pickWorldText(target.natureChange, language)}"`,
+        };
+      } else {
+        const clueText = target.clothing
+          ? pickWorldText(target.clothing, language)
+          : pickWorldText(target.fact, language);
+        q = {
+          en: `Which season matches these clothes? "${clueText}"`,
+          hi: `"${clueText}" किस ऋतु में पहने जाते हैं?`,
+          as: `"${clueText}" কোনটো ঋতুত পিন্ধা হয়?`,
+          bn: `"${clueText}" কোন ঋতুতে পরা হয়?`,
+        };
+      }
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({
         id: o.id,

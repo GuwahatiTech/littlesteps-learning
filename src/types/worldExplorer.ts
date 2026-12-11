@@ -60,7 +60,7 @@ export interface WorldLearningItem {
   activities?: WorldLanguageText;
   natureChange?: WorldLanguageText;
   weatherType?: WorldLanguageText;
-  seasonKind?: 'indian-season' | 'international-season' | 'weather';
+  seasonKind?: 'indian-season' | 'international-season' | 'weather' | 'phenomenon';
   oppositeWord?: WorldLanguageText;
   oppositeEmoji?: string;
   exampleSentence?: WorldLanguageText;

@@ -124,15 +124,47 @@ export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
   'creature-earthworm',
   'creature-millipede',
 
-  // Seasons & Weather (2)
+  // Seasons & Weather & Natural Phenomena (12)
   'season-varsha',
   'season-shishira',
+  'weather-drizzle',
+  'weather-hail',
+  'weather-humid',
+  'weather-heatwave',
+  'weather-kalboishakhi',
+  'phenom-morning-dew',
+  'phenom-frost',
+  'phenom-sunrise',
+  'phenom-sunset',
+  'phenom-lightning-thunder',
 
-  // Opposites (4)
+  // Opposites (14)
   'opp-clean-dirty',
   'opp-start-stop',
   'opp-neat-messy',
   'opp-summer-winter',
+  'opp-flat-bumpy',
+  'opp-pointed-round',
+  'opp-fresh-stale',
+  'opp-melt-freeze',
+  'opp-bloom-wilt',
+  'opp-throw-catch',
+  'opp-whisper-shout',
+  'opp-brave-scared',
+  'opp-sharp-blunt',
+  'opp-enter-exit',
+
+  // Things at Home (10)
+  'home-curtain',
+  'home-carpet',
+  'home-alarm-clock',
+  'home-mosquito-net',
+  'home-kettle',
+  'home-pressure-cooker',
+  'home-rolling-pin',
+  'home-mirror',
+  'home-comb',
+  'home-lunchbox',
 
   // Animals (30)
   'animal-yak',

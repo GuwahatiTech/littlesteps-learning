@@ -2473,6 +2473,525 @@ function renderCustomSvg(itemId: string): React.ReactNode {
           <circle cx="35" cy="48.2" r="2.2" fill="#E2E8F0" />
         </>
       );
+    // ------------------------------------------------------------------
+    // Phase 2B Batch 5: Things at Home (10 bespoke SVGs)
+    // ------------------------------------------------------------------
+    case 'home-curtain':
+      return (
+        <>
+          {/* Sunny window behind draped curtains */}
+          <rect x="13" y="13" width="38" height="40" rx="3" fill="#E0F2FE" stroke="#94A3B8" strokeWidth="1.8" />
+          <line x1="32" y1="13" x2="32" y2="53" stroke="#94A3B8" strokeWidth="1.6" />
+          <line x1="13" y1="33" x2="51" y2="33" stroke="#94A3B8" strokeWidth="1.6" />
+          <circle cx="38" cy="22" r="4.2" fill="#FDE047" />
+          {/* Left draped rose-coral curtain */}
+          <path d="M12 13 L26 13 C25 25 22 33 17 37 C21 43 23 48 24 54 L11 54 Z" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M16 14 C16 24 15 31 14 36" stroke="#E11D48" strokeWidth="1.2" fill="none" opacity="0.6" />
+          <path d="M11 36.5 Q15 38.5 18.5 36.5" stroke="#F59E0B" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+          {/* Right draped rose-coral curtain */}
+          <path d="M52 13 L38 13 C39 25 42 33 47 37 C43 43 41 48 40 54 L53 54 Z" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M48 14 C48 24 49 31 50 36" stroke="#E11D48" strokeWidth="1.2" fill="none" opacity="0.6" />
+          <path d="M53 36.5 Q49 38.5 45.5 36.5" stroke="#F59E0B" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+          {/* Wooden curtain rod with finial balls */}
+          <line x1="8" y1="12" x2="56" y2="12" stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="8" cy="12" r="2.8" fill="#B45309" stroke="#78350F" strokeWidth="1.2" />
+          <circle cx="56" cy="12" r="2.8" fill="#B45309" stroke="#78350F" strokeWidth="1.2" />
+        </>
+      );
+    case 'home-carpet':
+      return (
+        <>
+          {/* Fringed tassels on left & right edges */}
+          <path d="M7 22 H12 M7 27 H12 M7 32 H12 M7 37 H12 M7 42 H12" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M52 22 H57 M52 27 H57 M52 32 H57 M52 37 H57 M52 42 H57" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Warm woven rug base */}
+          <rect x="11" y="17" width="42" height="30" rx="3" fill="#FDBA74" stroke="#9A3412" strokeWidth="2" />
+          {/* Decorative teal inner border */}
+          <rect x="15.5" y="21.5" width="33" height="21" rx="2" fill="#FFF7ED" stroke="#0D9488" strokeWidth="2" />
+          {/* Woven coral & gold central medallion */}
+          <polygon points="32,23.5 42,32 32,40.5 22,32" fill="#FB7185" stroke="#9F1239" strokeWidth="1.5" strokeLinejoin="round" />
+          <polygon points="32,27.5 37,32 32,36.5 27,32" fill="#FDE047" stroke="#B45309" strokeWidth="1.2" />
+          {/* Corner woven dots */}
+          <circle cx="19.5" cy="25.5" r="1.5" fill="#0F766E" />
+          <circle cx="44.5" cy="25.5" r="1.5" fill="#0F766E" />
+          <circle cx="19.5" cy="38.5" r="1.5" fill="#0F766E" />
+          <circle cx="44.5" cy="38.5" r="1.5" fill="#0F766E" />
+        </>
+      );
+    case 'home-alarm-clock':
+      return (
+        <>
+          {/* Ringing motion arcs */}
+          <path d="M11 16 Q13 11 18 10" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          <path d="M53 16 Q51 11 46 10" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          {/* Twin golden bells */}
+          <path d="M14 21 C12 14 20 10 25 14 Z" fill="#FACC15" stroke="#B45309" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M50 21 C52 14 44 10 39 14 Z" fill="#FACC15" stroke="#B45309" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Top hammer */}
+          <line x1="32" y1="12" x2="32" y2="18" stroke="#64748B" strokeWidth="2.2" />
+          <circle cx="32" cy="12" r="2.2" fill="#F59E0B" stroke="#B45309" strokeWidth="1.2" />
+          {/* Little standing feet */}
+          <line x1="21" y1="50" x2="17" y2="56" stroke="#B45309" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="43" y1="50" x2="47" y2="56" stroke="#B45309" strokeWidth="3.2" strokeLinecap="round" />
+          {/* Mint-sky clock casing */}
+          <circle cx="32" cy="36" r="18" fill="#38BDF8" stroke="#0369A1" strokeWidth="2.2" />
+          <circle cx="32" cy="36" r="13.5" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" />
+          {/* Clock tick marks & hands */}
+          <line x1="32" y1="25" x2="32" y2="27.5" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="32" y1="44.5" x2="32" y2="47" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="21" y1="36" x2="23.5" y2="36" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="40.5" y1="36" x2="43" y2="36" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="32" y1="36" x2="32" y2="28" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="32" y1="36" x2="38.5" y2="39" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="32" cy="36" r="2" fill="#0F172A" />
+        </>
+      );
+    case 'home-mosquito-net':
+      return (
+        <>
+          {/* Ceiling hook & crown ring */}
+          <line x1="32" y1="6" x2="32" y2="12" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
+          <ellipse cx="32" cy="13" rx="8" ry="2.6" fill="#FDE68A" stroke="#B45309" strokeWidth="1.5" />
+          {/* Wooden bed frame & cozy mattress below */}
+          <rect x="11" y="45" width="42" height="7" rx="2.5" fill="#FCA5A5" stroke="#BE123C" strokeWidth="1.6" />
+          <rect x="14" y="41" width="11" height="5" rx="2" fill="#FEF9C3" stroke="#CA8A04" strokeWidth="1.3" />
+          <rect x="10" y="51" width="44" height="4" rx="1.5" fill="#B45309" />
+          <line x1="13" y1="54" x2="13" y2="58" stroke="#78350F" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="51" y1="54" x2="51" y2="58" stroke="#78350F" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Translucent airy canopy mosquito net draped over the bed */}
+          <path d="M24 13 L10 47 L54 47 L40 13 Z" fill="#E0F2FE" fillOpacity="0.68" stroke="#0284C7" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Fine vertical & diagonal mesh lines */}
+          <line x1="28" y1="14" x2="21" y2="47" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="2.5 2.5" />
+          <line x1="36" y1="14" x2="43" y2="47" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="2.5 2.5" />
+          <line x1="32" y1="15" x2="32" y2="47" stroke="#0284C7" strokeWidth="1.2" strokeDasharray="2 2" />
+          <path d="M18 28 H46 M14 38 H50" stroke="#7DD3FC" strokeWidth="1" strokeDasharray="2 2" />
+        </>
+      );
+    case 'home-kettle':
+      return (
+        <>
+          {/* Gentle steam puffs */}
+          <path d="M51 20 C50 16 54 15 53 11" stroke="#94A3B8" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          <path d="M56 22 C56 18 59 17 58 14" stroke="#CBD5E1" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+          {/* Curved arching dark handle */}
+          <path d="M18 32 C17 15 41 15 41 30" stroke="#334155" strokeWidth="3.8" strokeLinecap="round" fill="none" />
+          {/* Curved spout with whistle cap */}
+          <path d="M44 37 L54 26 L56 29 L47 44 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="55.5" cy="27" r="2.2" fill="#475569" />
+          {/* Glossy round kettle body */}
+          <path d="M12 46 C12 31 20 27 30 27 C40 27 48 31 48 46 C48 50 45 52 40 52 L20 52 C15 52 12 50 12 46 Z" fill="#F87171" stroke="#991B1B" strokeWidth="2" />
+          {/* Steel lid & knob */}
+          <ellipse cx="30" cy="27.5" rx="9" ry="2.8" fill="#E2E8F0" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="30" cy="24" r="2.2" fill="#334155" />
+          {/* Shine highlight & steel bottom band */}
+          <path d="M17 42 C18 35 22 32 26 32" stroke="#FECACA" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          <rect x="14" y="48.5" width="32" height="3.5" rx="1.5" fill="#CBD5E1" stroke="#64748B" strokeWidth="1.2" />
+        </>
+      );
+    case 'home-pressure-cooker':
+      return (
+        <>
+          {/* Little steam puff from whistle */}
+          <path d="M31 15 C29 11 33 9 31 6" stroke="#94A3B8" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          <path d="M36 16 C36 12 39 11 38 8" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+          {/* Long sturdy heat-proof handle */}
+          <path d="M44 26 L58 24 L58 31 L44 33 Z" fill="#334155" stroke="#0F172A" strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="54.5" cy="27.5" r="1.4" fill="#94A3B8" />
+          {/* Small opposite helper handle */}
+          <path d="M13 29 L8 29 C7 29 7 34 8 34 L13 34 Z" fill="#334155" stroke="#0F172A" strokeWidth="1.4" />
+          {/* Shiny stainless-steel cooker body */}
+          <path d="M13 26 L45 26 L44 48 C44 52 40 54 29 54 C18 54 14 52 14 48 Z" fill="#E2E8F0" stroke="#475569" strokeWidth="2" strokeLinejoin="round" />
+          {/* Vertical metallic gleam */}
+          <line x1="20" y1="30" x2="20" y2="50" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+          {/* Gasket rim & domed lid */}
+          <rect x="12" y="24" width="34" height="3.5" rx="1.5" fill="#1E293B" />
+          <path d="M14 24 C16 19 42 19 44 24 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="1.6" />
+          {/* Pressure weight whistle & safety valve */}
+          <rect x="26.5" y="16" width="5.5" height="6" rx="1.5" fill="#F59E0B" stroke="#92400E" strokeWidth="1.4" />
+          <circle cx="37" cy="21" r="1.6" fill="#EF4444" />
+        </>
+      );
+    case 'home-rolling-pin':
+      return (
+        <>
+          {/* Round wooden chakla (roti board) */}
+          <circle cx="29" cy="36" r="18.5" fill="#FDE68A" stroke="#92400E" strokeWidth="2" />
+          <circle cx="29" cy="36" r="15" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.2" />
+          {/* Flat round dough roti in the centre */}
+          <circle cx="29" cy="36" r="10.5" fill="#FFFBEB" stroke="#D6D3D1" strokeWidth="1.5" />
+          {/* Diagonal wooden rolling pin (belan) across the board */}
+          <g transform="rotate(-34 34 32)">
+            {/* Left & right handles */}
+            <rect x="7" y="29" width="9" height="5" rx="2.5" fill="#B45309" stroke="#78350F" strokeWidth="1.4" />
+            <rect x="50" y="29" width="9" height="5" rx="2.5" fill="#B45309" stroke="#78350F" strokeWidth="1.4" />
+            {/* Thick wooden roller cylinder */}
+            <rect x="15" y="26.5" width="36" height="10" rx="4" fill="#D97706" stroke="#78350F" strokeWidth="1.8" />
+            <line x1="19" y1="29.5" x2="47" y2="29.5" stroke="#FDE68A" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+          </g>
+        </>
+      );
+    case 'home-mirror':
+      return (
+        <>
+          {/* Hanging cord & wall nail */}
+          <path d="M24 14 L32 7 L40 14" stroke="#B45309" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          <circle cx="32" cy="7" r="2" fill="#78350F" />
+          {/* Warm golden-peach oval frame */}
+          <ellipse cx="32" cy="35" rx="18" ry="22" fill="#FDBA74" stroke="#C2410C" strokeWidth="2.2" />
+          {/* Sparkling sky-blue mirror glass */}
+          <ellipse cx="32" cy="35" rx="13.5" ry="17.5" fill="#E0F2FE" stroke="#38BDF8" strokeWidth="1.6" />
+          {/* Diagonal glossy reflections */}
+          <path d="M24 26 L34 19" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M22 35 L39 23" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.85" />
+          <path d="M26 46 L39 37" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.75" />
+          {/* Cute sparkle glint */}
+          <path d="M41 25 L41 30 M38.5 27.5 L43.5 27.5" stroke="#F59E0B" strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      );
+    case 'home-comb':
+      return (
+        <>
+          {/* Angled pastel-violet rounded hair comb */}
+          <g transform="rotate(-24 32 32)">
+            {/* Smooth spine handle */}
+            <rect x="9" y="20" width="46" height="9" rx="4.5" fill="#A78BFA" stroke="#5B21B6" strokeWidth="2" />
+            <line x1="15" y1="24.5" x2="49" y2="24.5" stroke="#EDE9FE" strokeWidth="2" strokeLinecap="round" />
+            {/* Evenly spaced gentle comb teeth */}
+            <line x1="14" y1="29" x2="14" y2="45" stroke="#6D28D9" strokeWidth="2.6" strokeLinecap="round" />
+            <line x1="19" y1="29" x2="19" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="24" y1="29" x2="24" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="29" y1="29" x2="29" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="34" y1="29" x2="34" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="39" y1="29" x2="39" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="44" y1="29" x2="44" y2="45" stroke="#7C3AED" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="49" y1="29" x2="49" y2="45" stroke="#6D28D9" strokeWidth="2.6" strokeLinecap="round" />
+          </g>
+        </>
+      );
+    case 'home-lunchbox':
+      return (
+        <>
+          {/* Curved top carrying handle */}
+          <path d="M23 15 C23 9 41 9 41 15" stroke="#0F766E" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+          {/* Three stacked pastel Indian tiffin tiers */}
+          <rect x="17" y="16" width="30" height="11" rx="3" fill="#5EEAD4" stroke="#0F766E" strokeWidth="1.8" />
+          <rect x="17" y="27" width="30" height="12" rx="2.5" fill="#FDE68A" stroke="#0F766E" strokeWidth="1.8" />
+          <rect x="17" y="39" width="30" height="13" rx="3" fill="#FDA4AF" stroke="#0F766E" strokeWidth="1.8" />
+          {/* Vertical stainless side lock bars & clasp */}
+          <path d="M17 17 L13.5 17 L13.5 50 L17 50" stroke="#475569" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+          <path d="M47 17 L50.5 17 L50.5 50 L47 50" stroke="#475569" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+          {/* Cute smile emblem on front tier */}
+          <circle cx="28" cy="32.5" r="1.3" fill="#0F766E" />
+          <circle cx="36" cy="32.5" r="1.3" fill="#0F766E" />
+          <path d="M29 35.5 Q32 37.8 35 35.5" stroke="#0F766E" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        </>
+      );
+
+    // ------------------------------------------------------------------
+    // Phase 2B Batch 5: Seasons, Weather & Natural Phenomena (10 bespoke SVGs)
+    // ------------------------------------------------------------------
+    case 'weather-drizzle':
+      return (
+        <>
+          {/* Soft light-grey raincloud */}
+          <path d="M16 32 C11 32 9 26 13 22 C13 15 21 12 27 15 C31 10 41 11 43 17 C50 17 54 23 51 29 C50 31 47 32 45 32 Z" fill="#E2E8F0" stroke="#64748B" strokeWidth="2" strokeLinejoin="round" />
+          {/* Fine gentle diagonal drizzle droplets */}
+          <line x1="20" y1="37" x2="18" y2="42" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="28" y1="38" x2="26" y2="43" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="36" y1="37" x2="34" y2="42" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="44" y1="38" x2="42" y2="43" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="24" y1="46" x2="22" y2="51" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="33" y1="47" x2="31" y2="52" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="41" y1="46" x2="39" y2="51" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Little happy leaf refreshed by drizzle */}
+          <path d="M11 56 Q32 53 53 56" stroke="#4ADE80" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'weather-hail':
+      return (
+        <>
+          {/* Dark slate hailstorm cloud */}
+          <path d="M15 31 C10 31 8 25 12 21 C13 14 21 11 27 14 C31 9 42 10 44 16 C51 16 55 22 52 28 C50 30 48 31 45 31 Z" fill="#94A3B8" stroke="#334155" strokeWidth="2" strokeLinejoin="round" />
+          {/* Icy white & light-blue hailstone pellets falling & bouncing */}
+          <circle cx="19" cy="39" r="3.4" fill="#F0F9FF" stroke="#0284C7" strokeWidth="1.6" />
+          <circle cx="31" cy="38" r="3.8" fill="#FFFFFF" stroke="#0369A1" strokeWidth="1.6" />
+          <circle cx="44" cy="40" r="3.3" fill="#F0F9FF" stroke="#0284C7" strokeWidth="1.6" />
+          <circle cx="24" cy="50" r="3.2" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.6" />
+          <circle cx="38" cy="51" r="3.5" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.6" />
+          {/* Bounce lines at bottom */}
+          <path d="M16 55 Q20 52 24 55 M35 56 Q38 53 41 56" stroke="#38BDF8" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'weather-humid':
+      return (
+        <>
+          {/* Warm hazy sun */}
+          <circle cx="23" cy="21" r="9.5" fill="#FDE047" stroke="#EA580C" strokeWidth="1.8" />
+          {/* Muggy soft warm cloud */}
+          <path d="M18 39 C13 39 11 33 15 30 C16 24 23 22 28 24 C32 20 42 21 44 27 C50 27 53 33 50 37 C48 39 46 39 43 39 Z" fill="#FED7AA" stroke="#C2410C" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Floating heavy moisture droplets in humid air */}
+          <path d="M19 45 C19 45 15.5 50 15.5 52.5 C15.5 54.5 17 56 19 56 C21 56 22.5 54.5 22.5 52.5 C22.5 50 19 45 19 45 Z" fill="#38BDF8" stroke="#0369A1" strokeWidth="1.4" />
+          <path d="M32 43 C32 43 28.5 48 28.5 50.5 C28.5 52.5 30 54 32 54 C34 54 35.5 52.5 35.5 50.5 C35.5 48 32 43 32 43 Z" fill="#7DD3FC" stroke="#0284C7" strokeWidth="1.4" />
+          <path d="M45 45 C45 45 41.5 50 41.5 52.5 C41.5 54.5 43 56 45 56 C47 56 48.5 54.5 48.5 52.5 C48.5 50 45 45 45 45 Z" fill="#38BDF8" stroke="#0369A1" strokeWidth="1.4" />
+        </>
+      );
+    case 'weather-heatwave':
+      return (
+        <>
+          {/* Blazing summer sun */}
+          <circle cx="32" cy="23" r="10.5" fill="#F97316" stroke="#B91C1C" strokeWidth="2" />
+          <circle cx="32" cy="23" r="6.5" fill="#FDE047" />
+          {/* Sharp hot sun rays */}
+          <path d="M32 7 V10 M32 36 V38 M16 23 H19 M45 23 H48 M20 12 L22.5 14.5 M44 12 L41.5 14.5 M20 34 L22.5 31.5 M44 34 L41.5 31.5" stroke="#EA580C" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Rising shimmering wavy heat lines (Loo) */}
+          <path d="M15 53 C18 49 12 45 15 41" stroke="#EF4444" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <path d="M32 54 C35 50 29 46 32 42" stroke="#F97316" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <path d="M49 53 C52 49 46 45 49 41" stroke="#EF4444" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          {/* Warm golden dry earth */}
+          <path d="M8 56 Q32 52 56 56" stroke="#D97706" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'weather-kalboishakhi':
+      return (
+        <>
+          {/* Dramatic dark-indigo Nor'wester (Bordoichila) squall cloud */}
+          <path d="M13 28 C8 28 7 22 11 18 C12 11 20 8 27 11 C32 6 43 8 45 14 C52 14 56 20 53 26 C51 28 48 28 46 28 Z" fill="#475569" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          {/* Fast swirling wind gusts */}
+          <path d="M9 36 H34 C38 36 39 32 35 31" stroke="#0EA5E9" strokeWidth="2.3" strokeLinecap="round" fill="none" />
+          <path d="M14 43 H39 C43 43 44 47 40 48" stroke="#38BDF8" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          {/* Slanted crisp spring rain streaks */}
+          <line x1="20" y1="30" x2="16" y2="34" stroke="#7DD3FC" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="30" y1="30" x2="26" y2="34" stroke="#7DD3FC" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Bending green Assam/Bengal palm fronds in the wind */}
+          <path d="M49 56 Q48 45 53 38" stroke="#78350F" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+          <path d="M53 38 Q44 35 41 39 M53 38 Q46 41 44 45 M53 38 Q56 32 60 35" stroke="#16A34A" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'phenom-morning-dew':
+      return (
+        <>
+          {/* Fresh emerald morning leaf */}
+          <path d="M11 46 C14 23 33 13 53 17 C50 38 37 51 15 51 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="2" strokeLinejoin="round" />
+          {/* Leaf central vein & stem */}
+          <path d="M8 53 L15 47 C24 38 35 29 48 21" stroke="#166534" strokeWidth="2" strokeLinecap="round" fill="none" />
+          {/* Sparkling crystal-clear dew droplets */}
+          <circle cx="29" cy="31" r="6" fill="#BAE6FD" stroke="#0284C7" strokeWidth="1.6" />
+          <circle cx="27" cy="29" r="1.8" fill="#FFFFFF" />
+          <circle cx="40" cy="36" r="4.2" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.4" />
+          <circle cx="38.8" cy="34.8" r="1.2" fill="#FFFFFF" />
+          <circle cx="22" cy="42" r="3" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.3" />
+          {/* Morning sunlight sparkle */}
+          <path d="M17 16 V22 M14 19 H20" stroke="#FACC15" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      );
+    case 'phenom-frost':
+      return (
+        <>
+          {/* Icy pastel sky backdrop */}
+          <circle cx="32" cy="32" r="24" fill="#EFF6FF" />
+          {/* Chilly winter grass blades coated with frost */}
+          <path d="M16 54 Q20 34 15 22 M32 54 Q32 30 33 16 M48 54 Q44 35 49 23" stroke="#0D9488" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+          {/* Delicate sparkling white-blue frost crystals on the blades */}
+          <path d="M15 22 L11 19 M15 22 L19 19 M17 31 L12 29 M17 31 L22 30" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M33 16 L28 13 M33 16 L38 13 M32 25 L26 23 M32 25 L38 23 M32 35 L27 33 M32 35 L37 33" stroke="#0284C7" strokeWidth="2" strokeLinecap="round" />
+          <path d="M49 23 L45 20 M49 23 L53 20 M47 32 L42 30 M47 32 L52 31" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Crisp ice crystal star highlights */}
+          <circle cx="33" cy="16" r="2.2" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.2" />
+          <circle cx="15" cy="22" r="1.8" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.1" />
+          <circle cx="49" cy="23" r="1.8" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.1" />
+        </>
+      );
+    case 'phenom-sunrise':
+      return (
+        <>
+          {/* Soft morning dawn sky dome */}
+          <path d="M8 44 A24 24 0 0 1 56 44 Z" fill="#FEF3C7" />
+          {/* Rising golden morning sun */}
+          <path d="M19 44 A13 13 0 0 1 45 44 Z" fill="#FDE047" stroke="#F59E0B" strokeWidth="2" />
+          {/* Gentle spreading dawn rays */}
+          <path d="M32 14 V22 M17 22 L22 27 M47 22 L42 27 M10 34 L16 36 M54 34 L48 36" stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Rolling green morning hills */}
+          <path d="M6 48 Q20 38 35 46 Q47 39 58 47 L58 56 L6 56 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Tiny waking bird silhouette */}
+          <path d="M44 18 Q46 16 48 18 Q50 16 52 18" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'phenom-sunset':
+      return (
+        <>
+          {/* Warm coral-violet evening sky */}
+          <rect x="8" y="10" width="48" height="30" rx="6" fill="#FED7AA" />
+          <path d="M8 22 H56 V40 H8 Z" fill="#FDA4AF" opacity="0.65" />
+          {/* Setting orange-red sun dipping on the horizon */}
+          <path d="M21 40 A11 11 0 0 1 43 40 Z" fill="#F97316" stroke="#C2410C" strokeWidth="1.8" />
+          {/* Calm twilight water below */}
+          <rect x="8" y="40" width="48" height="14" rx="4" fill="#6366F1" stroke="#3730A3" strokeWidth="1.6" />
+          {/* Golden sunset ripples on the water */}
+          <line x1="22" y1="44" x2="42" y2="44" stroke="#FDE047" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="25" y1="48" x2="39" y2="48" stroke="#FDBA74" strokeWidth="2" strokeLinecap="round" />
+          <line x1="28" y1="51.5" x2="36" y2="51.5" stroke="#FED7AA" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Distant indigo twilight hill */}
+          <path d="M8 40 Q17 34 25 40 M39 40 Q48 35 56 40" stroke="#4338CA" strokeWidth="2" fill="#4338CA" />
+        </>
+      );
+    case 'phenom-lightning-thunder':
+      return (
+        <>
+          {/* Deep indigo storm cloud */}
+          <path d="M14 31 C9 31 7 25 11 21 C12 14 20 11 26 14 C30 9 41 10 43 16 C50 16 54 22 51 28 C49 30 47 31 44 31 Z" fill="#64748B" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          {/* Bright zigzag golden lightning bolt */}
+          <polygon points="34,26 24,41 32,41 27,57 42,37 33,37" fill="#FDE047" stroke="#B45309" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Thunder sound-wave arcs */}
+          <path d="M16 40 C13 43 13 47 16 50" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M48 40 C51 43 51 47 48 50" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M12 42 C10 44 10 46 12 48" stroke="#93C5FD" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+          <path d="M52 42 C54 44 54 46 52 48" stroke="#93C5FD" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+        </>
+      );
+
+    // ------------------------------------------------------------------
+    // Phase 2B Batch 5: Opposites (10 bespoke SVGs — Side A illustrated cleanly)
+    // ------------------------------------------------------------------
+    case 'opp-flat-bumpy':
+      return (
+        <>
+          {/* Calm flat horizontal ground & smooth board (Side A: Flat) */}
+          <rect x="8" y="34" width="48" height="10" rx="3" fill="#86EFAC" stroke="#15803D" strokeWidth="2" />
+          <line x1="12" y1="39" x2="52" y2="39" stroke="#DCFCE7" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Level balance bar hovering straight & flat above */}
+          <line x1="12" y1="24" x2="52" y2="24" stroke="#0284C7" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M16 20 L11 24 L16 28 M48 20 L53 24 L48 28" stroke="#0284C7" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </>
+      );
+    case 'opp-pointed-round':
+      return (
+        <>
+          {/* Crisp pointed golden-coral pyramid/cone tip (Side A: Pointed) */}
+          <polygon points="32,10 52,52 12,52" fill="#FB923C" stroke="#9A3412" strokeWidth="2.2" strokeLinejoin="round" />
+          <polygon points="32,10 38,24 26,24" fill="#FDE047" stroke="#9A3412" strokeWidth="1.6" strokeLinejoin="round" />
+          {/* Sparkle highlighting the sharp pointed tip */}
+          <path d="M32 4 V8 M25 8 L28 10 M39 8 L36 10" stroke="#EA580C" strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case 'opp-fresh-stale':
+      return (
+        <>
+          {/* Crisp radiant fresh green apple with dewy leaf & sparkles (Side A: Fresh) */}
+          <path d="M32 22 C22 18 14 26 15 38 C16 49 23 55 32 52 C41 55 48 49 49 38 C50 26 42 18 32 22 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
+          <path d="M32 22 C32 16 35 12 38 10" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          <path d="M34 16 C40 11 47 13 46 19 C41 21 36 19 34 16 Z" fill="#22C55E" stroke="#166534" strokeWidth="1.5" />
+          {/* Freshness gleam & sparkles */}
+          <path d="M21 31 C21 27 24 25 27 25" stroke="#DCFCE7" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+          <path d="M13 18 V24 M10 21 H16 M52 24 V29 M49.5 26.5 H54.5" stroke="#FACC15" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      );
+    case 'opp-melt-freeze':
+      return (
+        <>
+          {/* Warm sun ray causing a cute ice-cream scoop to melt (Side A: Melt) */}
+          <circle cx="51" cy="14" r="5.5" fill="#FDE047" stroke="#EA580C" strokeWidth="1.5" />
+          {/* Melting puddle at the bottom */}
+          <ellipse cx="32" cy="53" rx="20" ry="5" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.6" />
+          {/* Soft drooping melting ice-cream mound */}
+          <path d="M17 44 C17 28 23 20 32 20 C41 20 47 28 47 44 C47 48 43 48 41 44 C39 48 35 51 33 45 C30 50 25 49 24 44 C22 48 17 48 17 44 Z" fill="#FECDD3" stroke="#BE123C" strokeWidth="2" strokeLinejoin="round" />
+          {/* Dripping droplet */}
+          <path d="M40 46 C40 46 38 49 38 50.5 C38 51.6 39 52.5 40 52.5 C41 52.5 42 51.6 42 50.5 C42 49 40 46 40 46 Z" fill="#FB7185" />
+          {/* Cute eyes */}
+          <circle cx="27" cy="33" r="1.8" fill="#1E293B" />
+          <circle cx="37" cy="33" r="1.8" fill="#1E293B" />
+          <path d="M29 38 Q32 36 35 38" stroke="#1E293B" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+        </>
+      );
+    case 'opp-bloom-wilt':
+      return (
+        <>
+          {/* Upright leafy stem */}
+          <path d="M32 34 V56" stroke="#15803D" strokeWidth="3" strokeLinecap="round" />
+          <path d="M32 48 C24 46 19 41 19 36 C25 36 30 41 32 48 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="1.6" />
+          <path d="M32 46 C40 44 45 39 45 34 C39 34 34 39 32 46 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="1.6" />
+          {/* Full open radiant blooming pink petals (Side A: Bloom) */}
+          <circle cx="32" cy="16" r="7" fill="#F472B6" stroke="#BE185D" strokeWidth="1.6" />
+          <circle cx="42" cy="22" r="7" fill="#F472B6" stroke="#BE185D" strokeWidth="1.6" />
+          <circle cx="39" cy="32" r="7" fill="#F472B6" stroke="#BE185D" strokeWidth="1.6" />
+          <circle cx="25" cy="32" r="7" fill="#F472B6" stroke="#BE185D" strokeWidth="1.6" />
+          <circle cx="22" cy="22" r="7" fill="#F472B6" stroke="#BE185D" strokeWidth="1.6" />
+          {/* Bright sunny flower centre */}
+          <circle cx="32" cy="25" r="6.5" fill="#FDE047" stroke="#CA8A04" strokeWidth="1.6" />
+        </>
+      );
+    case 'opp-throw-catch':
+      return (
+        <>
+          {/* Curved motion arc showing a ball being thrown forward (Side A: Throw) */}
+          <path d="M13 45 Q28 16 46 21" stroke="#38BDF8" strokeWidth="2.4" strokeDasharray="4 3" strokeLinecap="round" fill="none" />
+          <path d="M41 16 L47 21 L41 25" stroke="#0284C7" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          {/* Open throwing hand at bottom-left */}
+          <path d="M8 52 L14 45 C16 43 19 45 18 48 L15 54 Z" fill="#FDBA74" stroke="#9A3412" strokeWidth="1.6" strokeLinejoin="round" />
+          {/* Cheerful red-and-yellow soaring play ball */}
+          <circle cx="49" cy="23" r="9" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+          <path d="M43 17 Q49 23 43 29 M55 17 Q49 23 55 29" stroke="#FEF08A" strokeWidth="2" fill="none" />
+        </>
+      );
+    case 'opp-whisper-shout':
+      return (
+        <>
+          {/* Cute friendly character profile softly whispering (Side A: Whisper) */}
+          <circle cx="23" cy="32" r="13" fill="#FDE68A" stroke="#B45309" strokeWidth="2" />
+          <circle cx="27" cy="29" r="1.8" fill="#1E293B" />
+          <circle cx="31" cy="36" r="2.2" fill="#FB7185" />
+          {/* Cupped hand gently beside mouth */}
+          <path d="M31 44 C34 40 36 37 36 33 C39 34 39 40 36 45 Z" fill="#FDBA74" stroke="#9A3412" strokeWidth="1.5" />
+          {/* Tiny soft pastel whisper waves & dots */}
+          <path d="M42 33 Q44 36 42 39" stroke="#6366F1" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          <circle cx="48" cy="34" r="1.6" fill="#818CF8" />
+          <circle cx="53" cy="36" r="1.3" fill="#A5B4FC" />
+          <circle cx="49" cy="39" r="1.2" fill="#A5B4FC" />
+        </>
+      );
+    case 'opp-brave-scared':
+      return (
+        <>
+          {/* Flowing red hero cape behind shield (Side A: Brave) */}
+          <path d="M16 18 L9 48 L22 44 M48 18 L55 48 L42 44" fill="#EF4444" stroke="#991B1B" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Proud bright sky-and-gold courage shield */}
+          <path d="M32 10 L50 18 V32 C50 44 41 51 32 55 C23 51 14 44 14 32 V18 Z" fill="#38BDF8" stroke="#0369A1" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M32 15 L45 21 V32 C45 41 38 46.5 32 50 C26 46.5 19 41 19 32 V21 Z" fill="#BAE6FD" />
+          {/* Shining golden star of bravery */}
+          <polygon points="32,20 35,28 43,28 36.5,33 39,41 32,36 25,41 27.5,33 21,28 29,28" fill="#FACC15" stroke="#B45309" strokeWidth="1.5" strokeLinejoin="round" />
+        </>
+      );
+    case 'opp-sharp-blunt':
+      return (
+        <>
+          {/* Freshly sharpened golden pencil with crisp pointed tip (Side A: Sharp) */}
+          <g transform="rotate(-40 32 32)">
+            {/* Pink eraser & silver ferrule */}
+            <rect x="6" y="25" width="7" height="14" rx="2.5" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.6" />
+            <rect x="13" y="25" width="5" height="14" fill="#CBD5E1" stroke="#475569" strokeWidth="1.6" />
+            {/* Yellow wooden barrel */}
+            <rect x="18" y="25" width="26" height="14" fill="#FACC15" stroke="#B45309" strokeWidth="1.8" />
+            <line x1="18" y1="30" x2="44" y2="30" stroke="#FEF08A" strokeWidth="2" />
+            {/* Freshly shaved wooden cone & needle-sharp graphite tip */}
+            <polygon points="44,25 58,32 44,39" fill="#FED7AA" stroke="#9A3412" strokeWidth="1.8" strokeLinejoin="round" />
+            <polygon points="52,29 58,32 52,35" fill="#1E293B" />
+          </g>
+          {/* Crisp sharpness sparkle at tip */}
+          <path d="M53 11 V16 M50.5 13.5 H55.5" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      );
+    case 'opp-enter-exit':
+      return (
+        <>
+          {/* Welcoming open wooden doorway (Side A: Enter) */}
+          <rect x="24" y="10" width="28" height="44" rx="3" fill="#FEF3C7" stroke="#92400E" strokeWidth="2" />
+          {/* Swung-open inner door panel */}
+          <polygon points="24,10 38,15 38,49 24,54" fill="#D97706" stroke="#78350F" strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="34" cy="33" r="1.8" fill="#FDE047" />
+          {/* Bright emerald directional arrow stepping inward */}
+          <path d="M10 32 H30" stroke="#16A34A" strokeWidth="4" strokeLinecap="round" />
+          <path d="M23 25 L31 32 L23 39" stroke="#16A34A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </>
+      );
     default:
       return null;
   }

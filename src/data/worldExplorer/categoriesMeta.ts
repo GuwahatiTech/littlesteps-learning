@@ -1,6 +1,6 @@
 import { WorldCategoryMeta } from '../../types/worldExplorer';
 
-export const WORLD_TOTAL_ITEMS_COUNT = 367;
+export const WORLD_TOTAL_ITEMS_COUNT = 392;
 
 export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
   {
@@ -248,23 +248,24 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'যানবাহন',
     },
     description: {
-      en: 'Discover 28 land, water, air, space, public, personal and emergency vehicles with road safety.',
-      hi: 'थल, जल, वायु, अंतरिक्ष, सार्वजनिक और आपातकालीन 28 वाहनों व सड़क सुरक्षा को जानें।',
-      as: 'স্থল, জল, বায়ু, মহাকাশ, ৰাজহুৱা আৰু জৰুৰীকালীন ২৮বিধ বাহন আৰু পথ সুৰক্ষা শিকক।',
-      bn: 'স্থল, জল, আকাশ, মহাকাশ, গণপরিবহন ও জরুরি ২৮টি যানবাহন এবং সড়ক নিরাপত্তা জানো।',
+      en: 'Discover 53 road, rail, water, air, space, public, personal and special emergency vehicles with movement and road safety.',
+      hi: 'सड़क, रेल, जल, वायु, अंतरिक्ष, सार्वजनिक और विशेष आपातकालीन 53 वाहनों व सड़क सुरक्षा को जानें।',
+      as: 'পথ, ৰে’ল, জল, বায়ু, মহাকাশ, ৰাজহুৱা আৰু বিশেষ জৰুৰীকালীন ৫৩বিধ বাহন আৰু পথ সুৰক্ষা শিকক।',
+      bn: 'সড়ক, রেল, জল, আকাশ, মহাকাশ, গণপরিবহন ও বিশেষ জরুরি ৫৩টি যানবাহন এবং সড়ক নিরাপত্তা জানো।',
     },
     badgeEmoji: '🚀',
     bgClass: 'bg-teal-50/90',
     borderClass: 'border-teal-200',
     accentHex: '#0D9488',
     subgroups: [
-      { id: 'land', emoji: '🚚', label: { en: 'Land', hi: 'थल परिवहन', as: 'স্থলপথ', bn: 'স্থলপথ' } },
+      { id: 'land', emoji: '🚚', label: { en: 'Road & Land', hi: 'सड़क व थल', as: 'পথ আৰু স্থল', bn: 'সড়ক ও স্থলপথ' } },
+      { id: 'rail', emoji: '🚆', label: { en: 'Rail', hi: 'रेल परिवहन', as: 'ৰে’লপথ', bn: 'রেলপথ' } },
       { id: 'water', emoji: '🚢', label: { en: 'Water', hi: 'जल परिवहन', as: 'জলপথ', bn: 'জলপথ' } },
       { id: 'air', emoji: '✈️', label: { en: 'Air', hi: 'वायु परिवहन', as: 'আকাশপথ', bn: 'আকাশপথ' } },
       { id: 'space', emoji: '🚀', label: { en: 'Space', hi: 'अंतरिक्ष यान', as: 'মহাকাশ যান', bn: 'মহাকাশ যান' } },
       { id: 'public', emoji: '🚌', label: { en: 'Public', hi: 'सार्वजनिक', as: 'ৰাজহুৱা', bn: 'গণপরিবহন' } },
       { id: 'personal', emoji: '🚲', label: { en: 'Personal', hi: 'निजी वाहन', as: 'ব্যক্তিগত', bn: 'ব্যক্তিগত' } },
-      { id: 'emergency', emoji: '🚑', label: { en: 'Emergency', hi: 'आपातकालीन', as: 'জৰুৰীকালীন', bn: 'জরুরি যান' } },
+      { id: 'emergency', emoji: '🚑', label: { en: 'Special & Emergency', hi: 'विशेष व आपातकालीन', as: 'বিশেষ আৰু জৰুৰীকালীন', bn: 'বিশেষ ও জরুরি' } },
     ],
   },
 ];

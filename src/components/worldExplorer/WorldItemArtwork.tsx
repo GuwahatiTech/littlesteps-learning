@@ -1913,6 +1913,566 @@ function renderCustomSvg(itemId: string): React.ReactNode {
           <polygon points="28.5,23.5 35.5,23.5 32,28" fill="#F97316" stroke="#C2410C" strokeWidth="1.2" strokeLinejoin="round" />
         </>
       );
+    case 'tr-cycle-rickshaw':
+      return (
+        <>
+          <line x1="8" y1="54" x2="56" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Folding colourful canopy */}
+          <path d="M12 34 C12 18 22 14 33 16 L31 34 Z" fill="#16A34A" stroke="#166534" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M16 34 C17 22 23 18 32 19 L31 34 Z" fill="#FACC15" opacity="0.9" />
+          <path d="M12 34 C13 26 17 21 23 19 L22 34 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.4" />
+          {/* Passenger seat & frame */}
+          <path d="M13 34 L34 34 L36 42 L15 42 Z" fill="#FCA5A5" stroke="#991B1B" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M34 42 L46 42 L48 29 M46 42 L42 32" stroke="#334155" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          {/* Rider saddle & handlebars */}
+          <line x1="39" y1="31" x2="45" y2="31" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M46 29 L52 27" stroke="#0F172A" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="51" cy="26.5" r="2" fill="#F59E0B" stroke="#B45309" strokeWidth="1" />
+          {/* Spoked wheels */}
+          <circle cx="21" cy="46" r="7.5" fill="#FEF9C3" stroke="#1E293B" strokeWidth="2.4" />
+          <circle cx="21" cy="46" r="2.2" fill="#1E293B" />
+          <path d="M21 39 V53 M14 46 H28" stroke="#64748B" strokeWidth="1.1" />
+          <circle cx="49" cy="47" r="6.5" fill="#FEF9C3" stroke="#1E293B" strokeWidth="2.4" />
+          <circle cx="49" cy="47" r="2" fill="#1E293B" />
+          <path d="M49 41 V53 M43 47 H55" stroke="#64748B" strokeWidth="1.1" />
+        </>
+      );
+    case 'tr-tonga':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Festive red canopy roof */}
+          <path d="M9 22 Q20 14 32 22 L30 26 L11 26 Z" fill="#DC2626" stroke="#7F1D1D" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M11 26 Q14 28.5 17 26 Q20 28.5 23 26 Q26 28.5 29 26" stroke="#FACC15" strokeWidth="1.8" fill="none" />
+          {/* Canopy poles & wooden carriage */}
+          <line x1="12" y1="26" x2="12" y2="39" stroke="#78350F" strokeWidth="1.8" />
+          <line x1="29" y1="26" x2="29" y2="39" stroke="#78350F" strokeWidth="1.8" />
+          <rect x="10" y="34" width="21" height="9" rx="2.5" fill="#B45309" stroke="#78350F" strokeWidth="1.8" />
+          {/* Wooden shafts to horse */}
+          <line x1="31" y1="39" x2="43" y2="37" stroke="#78350F" strokeWidth="2" strokeLinecap="round" />
+          {/* Friendly horse */}
+          <path d="M39 40 C39 34 45 33 50 33 L52 24 L57 27 L55 32 L52 38 L53 52 M49 41 L49 52 M42 41 L41 52 M44 41 L45 52" stroke="#78350F" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <ellipse cx="46" cy="38" rx="6.5" ry="4.2" fill="#D97706" stroke="#78350F" strokeWidth="1.7" />
+          <path d="M50 35 L52 24 L57 27 L54 33 Z" fill="#D97706" stroke="#78350F" strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="53.5" cy="27.2" r="0.9" fill="#0F172A" />
+          <path d="M39 37 Q35 39 36 44" stroke="#451A03" strokeWidth="2" fill="none" strokeLinecap="round" />
+          {/* Tall spoked wooden wheel */}
+          <circle cx="20" cy="45" r="8.5" fill="#FEF3C7" stroke="#78350F" strokeWidth="2.4" />
+          <circle cx="20" cy="45" r="2.2" fill="#78350F" />
+          <path d="M20 37 V53 M12 45 H28 M14.5 39.5 L25.5 50.5 M25.5 39.5 L14.5 50.5" stroke="#B45309" strokeWidth="1.2" />
+        </>
+      );
+    case 'tr-e-rickshaw':
+      return (
+        <>
+          <line x1="8" y1="54" x2="56" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Sunny white roof */}
+          <path d="M13 19 Q31 15 47 19 L49 23 L11 23 Z" fill="#F8FAFC" stroke="#0369A1" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Support pillars & open sides */}
+          <line x1="15" y1="23" x2="15" y2="39" stroke="#0284C7" strokeWidth="2" />
+          <line x1="33" y1="23" x2="33" y2="39" stroke="#0284C7" strokeWidth="2" />
+          <line x1="46" y1="23" x2="50" y2="37" stroke="#0284C7" strokeWidth="2.2" />
+          {/* Windshield */}
+          <path d="M46 23 L50 35 L43 35 L42 23 Z" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.4" />
+          {/* Passenger seat */}
+          <rect x="17" y="33" width="14" height="5" rx="2" fill="#38BDF8" stroke="#0369A1" strokeWidth="1.4" />
+          {/* Sky-blue lower body */}
+          <path d="M11 38 L52 38 L54 46 L11 46 Z" fill="#0EA5E9" stroke="#075985" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Electric lightning badge & headlight */}
+          <polygon points="39,39.5 36.5,43 38.8,43 37.5,45.5 41.5,41.8 39.2,41.8" fill="#FDE047" />
+          <circle cx="53.5" cy="40.5" r="2.2" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.2" />
+          {/* Wheels */}
+          <circle cx="19" cy="48" r="5.8" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="19" cy="48" r="2.3" fill="#E2E8F0" />
+          <circle cx="48" cy="48" r="5.8" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="48" cy="48" r="2.3" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-camper-van':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Roof luggage rack */}
+          <rect x="16" y="16" width="20" height="4" rx="1.5" fill="#F59E0B" stroke="#B45309" strokeWidth="1.4" />
+          <line x1="14" y1="21" x2="40" y2="21" stroke="#475569" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Rounded van body */}
+          <path d="M10 46 L10 26 C10 22 13 21 17 21 L44 21 C49 21 53 26 55 34 L56 46 Z" fill="#14B8A6" stroke="#115E59" strokeWidth="2" strokeLinejoin="round" />
+          {/* Warm cream centre band */}
+          <path d="M10 35 L55 35 L56 41 L10 41 Z" fill="#FEF3C7" />
+          {/* Windows & cosy curtain */}
+          <rect x="14" y="25" width="12" height="8.5" rx="2" fill="#E0F2FE" stroke="#0F766E" strokeWidth="1.5" />
+          <path d="M14 25 L18 25 L16 33.5 L14 33.5 Z" fill="#FDA4AF" />
+          <rect x="29" y="25" width="10" height="8.5" rx="2" fill="#E0F2FE" stroke="#0F766E" strokeWidth="1.5" />
+          <path d="M42 25 L49 25 L52 33.5 L42 33.5 Z" fill="#BAE6FD" stroke="#0F766E" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Headlight & bumper */}
+          <circle cx="54.5" cy="40" r="2.2" fill="#FDE047" stroke="#CA8A04" strokeWidth="1.2" />
+          <rect x="8" y="45" width="49" height="3.2" rx="1.5" fill="#CBD5E1" stroke="#475569" strokeWidth="1.2" />
+          {/* Wheels */}
+          <circle cx="20" cy="48.5" r="5.6" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="20" cy="48.5" r="2.4" fill="#F8FAFC" />
+          <circle cx="46" cy="48.5" r="5.6" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="46" cy="48.5" r="2.4" fill="#F8FAFC" />
+        </>
+      );
+    case 'tr-milk-tanker':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Shiny silver barrel milk tank */}
+          <rect x="8" y="22" width="33" height="20" rx="9" fill="#E2E8F0" stroke="#475569" strokeWidth="2" />
+          <line x1="15" y1="26" x2="34" y2="26" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Top fill hatch */}
+          <rect x="21" y="18.5" width="7" height="3.5" rx="1.5" fill="#94A3B8" stroke="#475569" strokeWidth="1.4" />
+          {/* Cute milk drop emblem */}
+          <path d="M24.5 28.5 C24.5 28.5 29 33.5 29 36.2 A4.5 4.5 0 1 1 20 36.2 C20 33.5 24.5 28.5 24.5 28.5 Z" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.5" />
+          {/* Blue cab */}
+          <path d="M41 44 L41 26 L50 26 L55 34 L55 44 Z" fill="#0EA5E9" stroke="#075985" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M44 29 L49.5 29 L52.5 34.5 L44 34.5 Z" fill="#E0F2FE" stroke="#075985" strokeWidth="1.3" />
+          {/* Chassis bar */}
+          <rect x="9" y="42" width="46" height="4.2" rx="1.5" fill="#334155" />
+          <circle cx="54.2" cy="40" r="1.8" fill="#FEF08A" />
+          {/* Wheels */}
+          <circle cx="16" cy="48.5" r="5.3" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+          <circle cx="16" cy="48.5" r="2.2" fill="#E2E8F0" />
+          <circle cx="29" cy="48.5" r="5.3" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+          <circle cx="29" cy="48.5" r="2.2" fill="#E2E8F0" />
+          <circle cx="48" cy="48.5" r="5.3" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+          <circle cx="48" cy="48.5" r="2.2" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-tram':
+      return (
+        <>
+          {/* Overhead electric wire & pantograph */}
+          <line x1="6" y1="11" x2="58" y2="11" stroke="#475569" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M26 22 L32 14 L38 22" stroke="#475569" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+          <line x1="27" y1="13" x2="37" y2="13" stroke="#1E293B" strokeWidth="2" strokeLinecap="round" />
+          {/* Heritage sky-blue & cream tram body */}
+          <rect x="9" y="22" width="46" height="26" rx="6" fill="#2563EB" stroke="#1E3A8A" strokeWidth="2" />
+          <rect x="10" y="24" width="44" height="12" rx="3" fill="#FEFCE8" />
+          {/* Windows */}
+          <rect x="13" y="26" width="7.5" height="8" rx="1.6" fill="#BAE6FD" stroke="#1E40AF" strokeWidth="1.3" />
+          <rect x="23" y="26" width="7.5" height="8" rx="1.6" fill="#BAE6FD" stroke="#1E40AF" strokeWidth="1.3" />
+          <rect x="33.5" y="26" width="7.5" height="8" rx="1.6" fill="#BAE6FD" stroke="#1E40AF" strokeWidth="1.3" />
+          <rect x="43.5" y="26" width="7.5" height="8" rx="1.6" fill="#BAE6FD" stroke="#1E40AF" strokeWidth="1.3" />
+          {/* Cream stripe & brass headlamp */}
+          <line x1="10" y1="41" x2="54" y2="41" stroke="#FDE047" strokeWidth="2" />
+          <circle cx="53.5" cy="44" r="2.2" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.2" />
+          {/* Steel street tracks & small rail wheels */}
+          <circle cx="19" cy="49.5" r="3.6" fill="#1E293B" />
+          <circle cx="45" cy="49.5" r="3.6" fill="#1E293B" />
+          <line x1="6" y1="53.5" x2="58" y2="53.5" stroke="#64748B" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-toy-train':
+      return (
+        <>
+          {/* Misty green hill backdrop */}
+          <path d="M6 48 L22 20 L37 40 L48 24 L59 48 Z" fill="#BBF7D0" opacity="0.7" />
+          {/* Puffing white steam clouds */}
+          <circle cx="48" cy="17" r="3.2" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          <circle cx="43" cy="14" r="4" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          {/* Cute cream hill coach */}
+          <rect x="8" y="31" width="21" height="15" rx="3" fill="#FEF3C7" stroke="#0369A1" strokeWidth="1.8" />
+          <rect x="8" y="29" width="21" height="3.2" rx="1.5" fill="#0284C7" />
+          <rect x="11" y="34" width="6" height="5.5" rx="1" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.2" />
+          <rect x="20" y="34" width="6" height="5.5" rx="1" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.2" />
+          {/* Coupler */}
+          <line x1="29" y1="42" x2="33" y2="42" stroke="#334155" strokeWidth="2.2" />
+          {/* Cheerful Darjeeling blue mini engine */}
+          <rect x="33" y="27" width="11" height="19" rx="2.2" fill="#0284C7" stroke="#0C4A6E" strokeWidth="1.8" />
+          <rect x="35.5" y="30" width="6" height="5.5" rx="1" fill="#E0F2FE" />
+          <rect x="44" y="33" width="10" height="13" rx="2" fill="#38BDF8" stroke="#0C4A6E" strokeWidth="1.8" />
+          <rect x="48" y="24" width="4.2" height="9" rx="1" fill="#0F172A" />
+          <polygon points="54,40 58,46 54,46" fill="#EF4444" stroke="#991B1B" strokeWidth="1.2" />
+          {/* Narrow-gauge wheels & track */}
+          <circle cx="14" cy="48.5" r="3.6" fill="#1E293B" />
+          <circle cx="24" cy="48.5" r="3.6" fill="#1E293B" />
+          <circle cx="38" cy="48.5" r="4" fill="#DC2626" stroke="#1E293B" strokeWidth="1.6" />
+          <circle cx="49" cy="48.5" r="4" fill="#DC2626" stroke="#1E293B" strokeWidth="1.6" />
+          <line x1="6" y1="53" x2="58" y2="53" stroke="#64748B" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-bullet-train':
+      return (
+        <>
+          {/* Speed lines */}
+          <line x1="6" y1="24" x2="17" y2="24" stroke="#7DD3FC" strokeWidth="2" strokeLinecap="round" />
+          <line x1="9" y1="29" x2="18" y2="29" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Elevated high-speed viaduct rail */}
+          <rect x="6" y="45" width="52" height="4.5" rx="1.5" fill="#94A3B8" stroke="#475569" strokeWidth="1.4" />
+          <line x1="16" y1="49.5" x2="16" y2="56" stroke="#64748B" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="48" y1="49.5" x2="48" y2="56" stroke="#64748B" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Sleek aerodynamic kingfisher-nose body */}
+          <path d="M8 44 L8 30 C8 27 11 26 15 26 L36 26 C44 26 52 33 58 40 C59 42 57 44 54 44 Z" fill="#F8FAFC" stroke="#1E3A8A" strokeWidth="2" strokeLinejoin="round" />
+          {/* Bold cobalt blue stripe */}
+          <path d="M8 38.5 L56.5 38.5 L55 41.5 L8 41.5 Z" fill="#0284C7" />
+          {/* Cockpit glass & passenger windows */}
+          <path d="M38 28.5 C43 28.5 47.5 31.5 50 35 L38 35 Z" fill="#1E293B" />
+          <rect x="12" y="30" width="6.5" height="4.8" rx="1.6" fill="#38BDF8" />
+          <rect x="21" y="30" width="6.5" height="4.8" rx="1.6" fill="#38BDF8" />
+          <rect x="30" y="30" width="6" height="4.8" rx="1.6" fill="#38BDF8" />
+        </>
+      );
+    case 'tr-monorail':
+      return (
+        <>
+          {/* Single raised concrete beam & tall pillars */}
+          <rect x="15" y="43" width="6" height="14" rx="1.5" fill="#94A3B8" stroke="#475569" strokeWidth="1.5" />
+          <rect x="43" y="43" width="6" height="14" rx="1.5" fill="#94A3B8" stroke="#475569" strokeWidth="1.5" />
+          <rect x="6" y="39" width="52" height="6" rx="2" fill="#CBD5E1" stroke="#475569" strokeWidth="1.8" />
+          {/* Straddling coral-pink, lime & white monorail car */}
+          <path d="M10 38 L10 24 C10 20 14 19 18 19 L46 19 C51 19 54 22 55 27 L55 38 L49 42 L15 42 Z" fill="#F8FAFC" stroke="#9D174D" strokeWidth="2" strokeLinejoin="round" />
+          {/* Coral pink top stripe & lime accent */}
+          <path d="M12 22 L52 22 L53.5 25.5 L10.5 25.5 Z" fill="#EC4899" />
+          <line x1="12" y1="36.5" x2="53" y2="36.5" stroke="#84CC16" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Sleek windows */}
+          <rect x="14" y="27.5" width="9" height="6.5" rx="2" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.3" />
+          <rect x="26" y="27.5" width="9" height="6.5" rx="2" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.3" />
+          <rect x="38" y="27.5" width="12" height="6.5" rx="2" fill="#1E293B" />
+        </>
+      );
+    case 'tr-steam-engine':
+      return (
+        <>
+          {/* Fluffy white steam clouds */}
+          <circle cx="47" cy="14" r="3.4" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          <circle cx="41" cy="11.5" r="4.2" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          <circle cx="34" cy="12" r="3" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          {/* Cab */}
+          <rect x="11" y="21" width="15" height="23" rx="2" fill="#1E293B" stroke="#0F172A" strokeWidth="1.8" />
+          <rect x="9" y="19" width="19" height="3.5" rx="1.5" fill="#DC2626" stroke="#7F1D1D" strokeWidth="1.3" />
+          <rect x="14" y="25" width="8.5" height="7.5" rx="1.5" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.2" />
+          {/* Round iron boiler & brass dome */}
+          <rect x="26" y="28" width="25" height="16" rx="3" fill="#334155" stroke="#0F172A" strokeWidth="1.8" />
+          <path d="M32 28 C32 23 39 23 39 28 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="1.4" />
+          {/* Tall chimney */}
+          <path d="M44 28 L43 18 L50 18 L49 28 Z" fill="#0F172A" />
+          {/* Red cowcatcher */}
+          <polygon points="51,38 58,47 51,47" fill="#DC2626" stroke="#7F1D1D" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Big spoked crimson wheels + connecting rod */}
+          <circle cx="19" cy="46.5" r="6.5" fill="#DC2626" stroke="#0F172A" strokeWidth="2" />
+          <circle cx="19" cy="46.5" r="2.2" fill="#FACC15" />
+          <circle cx="34" cy="47.5" r="5.5" fill="#DC2626" stroke="#0F172A" strokeWidth="2" />
+          <circle cx="34" cy="47.5" r="2" fill="#FACC15" />
+          <circle cx="46" cy="48.5" r="4.5" fill="#DC2626" stroke="#0F172A" strokeWidth="2" />
+          <line x1="19" y1="47" x2="46" y2="48.5" stroke="#E2E8F0" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="6" y1="54" x2="58" y2="54" stroke="#64748B" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-sailboat':
+      return (
+        <>
+          {/* Mast & tiny red pennant */}
+          <line x1="31" y1="10" x2="31" y2="43" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" />
+          <polygon points="31,10 39,12.5 31,15" fill="#F43F5E" />
+          {/* Snowy white main triangle sail */}
+          <polygon points="30,15 12,39 30,39" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.6" strokeLinejoin="round" />
+          {/* Coral-striped front jib sail */}
+          <polygon points="33,16 51,39 33,39" fill="#FFF1F2" stroke="#E11D48" strokeWidth="1.6" strokeLinejoin="round" />
+          <line x1="33" y1="24" x2="40" y2="24" stroke="#F43F5E" strokeWidth="2.4" />
+          <line x1="33" y1="31" x2="45" y2="31" stroke="#F43F5E" strokeWidth="2.4" />
+          {/* Curved wooden boat hull */}
+          <path d="M11 41 L53 41 L46 50 L18 50 Z" fill="#B45309" stroke="#78350F" strokeWidth="2" strokeLinejoin="round" />
+          <line x1="15" y1="45" x2="49" y2="45" stroke="#FDE68A" strokeWidth="1.6" />
+          {/* Gentle blue waves */}
+          <path d="M7 52 Q15 48 23 52 Q31 56 39 52 Q47 48 57 52" stroke="#0EA5E9" strokeWidth="3" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-houseboat':
+      return (
+        <>
+          {/* Curved golden woven bamboo arched cabin */}
+          <path d="M16 40 C17 22 25 19 35 19 C43 19 48 24 49 40 Z" fill="#F59E0B" stroke="#92400E" strokeWidth="2" />
+          {/* Woven roof ribs */}
+          <path d="M24 21 Q24 30 24 40 M33 19 Q33 30 33 40 M42 21 Q42 30 42 40" stroke="#B45309" strokeWidth="1.3" fill="none" />
+          {/* Cosy arched windows */}
+          <path d="M26 36 L26 30 A3 3 0 0 1 32 30 L32 36 Z" fill="#FEF9C3" stroke="#78350F" strokeWidth="1.4" />
+          <path d="M36 36 L36 30 A3 3 0 0 1 42 30 L42 36 Z" fill="#FEF9C3" stroke="#78350F" strokeWidth="1.4" />
+          {/* Long upturned Kerala teak boat hull */}
+          <path d="M7 35 C11 42 15 41 18 41 L48 41 C51 41 55 40 58 34 C56 44 51 49 46 49 L18 49 C12 49 8 44 7 35 Z" fill="#78350F" stroke="#451A03" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Calm turquoise backwater waves */}
+          <path d="M7 52 Q17 48.5 27 52 Q37 55.5 47 52 Q53 50 58 52" stroke="#06B6D4" strokeWidth="3" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-kayak':
+      return (
+        <>
+          {/* Double-bladed orange paddle crossing behind/over */}
+          <line x1="15" y1="22" x2="49" y2="40" stroke="#475569" strokeWidth="2.2" strokeLinecap="round" />
+          <ellipse cx="13" cy="21" rx="5.5" ry="2.6" transform="rotate(28 13 21)" fill="#F97316" stroke="#C2410C" strokeWidth="1.4" />
+          <ellipse cx="51" cy="41" rx="5.5" ry="2.6" transform="rotate(28 51 41)" fill="#F97316" stroke="#C2410C" strokeWidth="1.4" />
+          {/* Slim double-ended yellow kayak */}
+          <path d="M6 39 C16 32 48 32 58 39 C51 47 13 47 6 39 Z" fill="#FACC15" stroke="#A16207" strokeWidth="2" strokeLinejoin="round" />
+          {/* Teal side stripe */}
+          <path d="M12 40.5 Q32 44 52 40.5" stroke="#0D9488" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          {/* Cockpit opening */}
+          <ellipse cx="32" cy="36.2" rx="8" ry="3" fill="#0F172A" stroke="#CA8A04" strokeWidth="1.4" />
+          {/* Water ripples */}
+          <path d="M8 50 Q20 47 32 50 Q44 53 56 50" stroke="#38BDF8" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-hovercraft':
+      return (
+        <>
+          {/* Rear circular propeller fan duct */}
+          <rect x="9" y="19" width="11" height="17" rx="3" fill="#0369A1" stroke="#0C4A6E" strokeWidth="1.8" />
+          <ellipse cx="14.5" cy="27.5" rx="3" ry="6.5" fill="#E0F2FE" stroke="#0C4A6E" strokeWidth="1.2" />
+          <line x1="14.5" y1="22" x2="14.5" y2="33" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Ocean blue cabin */}
+          <path d="M19 37 L22 25 L43 25 L53 37 Z" fill="#0284C7" stroke="#0C4A6E" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M26 28 L41 28 L46 34 L25 34 Z" fill="#BAE6FD" stroke="#0C4A6E" strokeWidth="1.3" />
+          {/* Bright orange stripe */}
+          <rect x="11" y="36" width="43" height="4.5" rx="2" fill="#F97316" stroke="#C2410C" strokeWidth="1.3" />
+          {/* Puffy black rubber air-cushion skirt */}
+          <rect x="9" y="40.5" width="46" height="8" rx="4" fill="#1E293B" stroke="#0F172A" strokeWidth="1.8" />
+          <path d="M16 41 V48 M25 41 V48 M34 41 V48 M43 41 V48" stroke="#475569" strokeWidth="1.3" />
+          {/* Air-cushion spray waves */}
+          <path d="M6 52 Q19 49 32 52 Q45 55 58 52" stroke="#38BDF8" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-bamboo-raft':
+      return (
+        <>
+          {/* Long punting bamboo pole */}
+          <line x1="42" y1="14" x2="54" y2="52" stroke="#65A30D" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="44.5" y1="22" x2="46.5" y2="21.5" stroke="#3F6212" strokeWidth="1.6" />
+          <line x1="48" y1="33" x2="50" y2="32.5" stroke="#3F6212" strokeWidth="1.6" />
+          {/* Bundled bamboo poles forming floating platform */}
+          <rect x="9" y="33" width="38" height="4.5" rx="2.2" fill="#A3E635" stroke="#3F6212" strokeWidth="1.5" />
+          <rect x="8" y="37.5" width="40" height="4.8" rx="2.3" fill="#84CC16" stroke="#3F6212" strokeWidth="1.5" />
+          <rect x="10" y="42.2" width="36" height="4.6" rx="2.2" fill="#65A30D" stroke="#3F6212" strokeWidth="1.5" />
+          {/* Bamboo joint rings & warm rope ties */}
+          <rect x="16" y="32.2" width="3.5" height="15.2" rx="1" fill="#D97706" stroke="#78350F" strokeWidth="1.2" />
+          <rect x="36" y="32.2" width="3.5" height="15.2" rx="1" fill="#D97706" stroke="#78350F" strokeWidth="1.2" />
+          {/* Small woven basket on raft */}
+          <path d="M23 33 L24.5 26 L31.5 26 L33 33 Z" fill="#FDE68A" stroke="#92400E" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Stream ripples */}
+          <path d="M6 51 Q18 47.5 30 51 Q42 54.5 56 51" stroke="#0EA5E9" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-glider':
+      return (
+        <>
+          {/* Soft wind current swirl */}
+          <path d="M9 48 Q22 44 33 48 Q45 52 55 46" stroke="#BAE6FD" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          {/* Extra-long slender white wings with sky-blue tips */}
+          <path d="M6 27 L58 21 L57 26 L7 32 Z" fill="#FFFFFF" stroke="#0369A1" strokeWidth="1.8" strokeLinejoin="round" />
+          <polygon points="6,27 13,26.2 13.5,31.2 7,32" fill="#0EA5E9" />
+          <polygon points="51,21.8 58,21 57,26 50.5,26.8" fill="#0EA5E9" />
+          {/* Ultra-slim fuselage & T-tail */}
+          <path d="M19 36 C25 32 39 30 48 33 C51 34 51 36 47 37 C38 39 26 39 19 36 Z" fill="#F8FAFC" stroke="#0369A1" strokeWidth="1.8" />
+          <path d="M18 36 L14 25 L19 25 L22 35 Z" fill="#FFFFFF" stroke="#0369A1" strokeWidth="1.5" strokeLinejoin="round" />
+          <line x1="11" y1="25" x2="22" y2="24" stroke="#0EA5E9" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Clear bubble canopy */}
+          <ellipse cx="40" cy="33" rx="5.5" ry="2.6" fill="#7DD3FC" stroke="#0369A1" strokeWidth="1.3" />
+        </>
+      );
+    case 'tr-blimp':
+      return (
+        <>
+          {/* Fluffy sky clouds */}
+          <ellipse cx="14" cy="50" rx="7" ry="3.2" fill="#E0F2FE" />
+          <ellipse cx="51" cy="14" rx="6.5" ry="3" fill="#E0F2FE" />
+          {/* Tail stabiliser fins */}
+          <polygon points="10,20 19,23 13,28" fill="#4F46E5" stroke="#312E81" strokeWidth="1.4" strokeLinejoin="round" />
+          <polygon points="10,41 19,38 13,33" fill="#4F46E5" stroke="#312E81" strokeWidth="1.4" strokeLinejoin="round" />
+          {/* Giant floating oval envelope */}
+          <ellipse cx="34" cy="30" rx="22" ry="13.5" fill="#6366F1" stroke="#312E81" strokeWidth="2" />
+          {/* Sunny gold & white centre band */}
+          <path d="M13 30 Q34 25 55 30 Q34 35 13 30 Z" fill="#FDE047" />
+          <path d="M18 23 Q34 19 49 23" stroke="#E0E7FF" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          {/* Suspended passenger gondola */}
+          <rect x="28" y="43" width="13" height="6.5" rx="2.5" fill="#F8FAFC" stroke="#312E81" strokeWidth="1.6" />
+          <rect x="30.5" y="44.8" width="3.2" height="2.6" rx="0.8" fill="#38BDF8" />
+          <rect x="35.2" y="44.8" width="3.2" height="2.6" rx="0.8" fill="#38BDF8" />
+        </>
+      );
+    case 'tr-biplane':
+      return (
+        <>
+          {/* Spinning front propeller */}
+          <ellipse cx="54" cy="34" rx="2.4" ry="9" fill="#CBD5E1" stroke="#475569" strokeWidth="1.4" opacity="0.85" />
+          {/* Tail fin */}
+          <path d="M10 32 L14 23 L19 25 L19 35 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.6" strokeLinejoin="round" />
+          {/* Vintage cherry-red fuselage */}
+          <path d="M11 33 L49 30 C52 30 53 32 53 34 C53 36 52 38 49 38 L11 36 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Lower cream-yellow wing */}
+          <rect x="26" y="36" width="19" height="4.5" rx="2" fill="#FEF08A" stroke="#B45309" strokeWidth="1.6" />
+          {/* Upper stacked cream-yellow wing & wing struts */}
+          <line x1="30" y1="24" x2="30" y2="36" stroke="#78350F" strokeWidth="1.8" />
+          <line x1="41" y1="24" x2="41" y2="36" stroke="#78350F" strokeWidth="1.8" />
+          <rect x="24" y="20" width="22" height="5" rx="2.2" fill="#FEF08A" stroke="#B45309" strokeWidth="1.6" />
+          {/* Open cockpit windshield */}
+          <path d="M23 31 L27 28 L29 31 Z" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.2" />
+          {/* Small landing gear wheel */}
+          <line x1="38" y1="40" x2="41" y2="47" stroke="#475569" strokeWidth="1.8" />
+          <circle cx="41" cy="48.5" r="3.4" fill="#1E293B" />
+          <circle cx="41" cy="48.5" r="1.2" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-delivery-drone':
+      return (
+        <>
+          {/* 4 spinning rotor discs */}
+          <ellipse cx="14" cy="18" rx="8.5" ry="2.4" fill="#CCFBF1" stroke="#0F766E" strokeWidth="1.5" />
+          <ellipse cx="50" cy="18" rx="8.5" ry="2.4" fill="#CCFBF1" stroke="#0F766E" strokeWidth="1.5" />
+          <ellipse cx="22" cy="13" rx="6" ry="1.8" fill="#E2E8F0" stroke="#0F766E" strokeWidth="1.2" />
+          <ellipse cx="42" cy="13" rx="6" ry="1.8" fill="#E2E8F0" stroke="#0F766E" strokeWidth="1.2" />
+          {/* Drone arms & central white/teal body */}
+          <path d="M14 19 L24 27 M50 19 L40 27 M22 14 L27 24 M42 14 L37 24" stroke="#0F766E" strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="22" y="23" width="20" height="9" rx="4.5" fill="#F8FAFC" stroke="#0F766E" strokeWidth="2" />
+          <circle cx="32" cy="27.5" r="2.6" fill="#14B8A6" />
+          {/* Parcel straps & bright orange medical/parcel box */}
+          <line x1="26" y1="32" x2="26" y2="37" stroke="#475569" strokeWidth="1.8" />
+          <line x1="38" y1="32" x2="38" y2="37" stroke="#475569" strokeWidth="1.8" />
+          <rect x="21" y="36.5" width="22" height="16" rx="3" fill="#F97316" stroke="#C2410C" strokeWidth="1.8" />
+          {/* Medical cross / parcel ribbon */}
+          <rect x="30" y="40" width="4" height="9" rx="1" fill="#FFFFFF" />
+          <rect x="27.5" y="42.5" width="9" height="4" rx="1" fill="#FFFFFF" />
+        </>
+      );
+    case 'tr-ropeway':
+      return (
+        <>
+          {/* Diagonal overhead steel cable */}
+          <line x1="5" y1="18" x2="59" y2="10" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Pulley wheels & hanger arm */}
+          <circle cx="28" cy="14.5" r="2.6" fill="#94A3B8" stroke="#1E293B" strokeWidth="1.3" />
+          <circle cx="36" cy="13.4" r="2.6" fill="#94A3B8" stroke="#1E293B" strokeWidth="1.3" />
+          <line x1="32" y1="14" x2="32" y2="24" stroke="#475569" strokeWidth="2.4" />
+          {/* Sunny yellow & red sky cabin */}
+          <rect x="17" y="24" width="30" height="23" rx="6" fill="#FACC15" stroke="#B45309" strokeWidth="2" />
+          <path d="M17 39 L47 39 L47 42 C47 45 44 47 41 47 L23 47 C20 47 17 45 17 42 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.6" />
+          {/* Panoramic glass windows */}
+          <rect x="20.5" y="27.5" width="10" height="9" rx="2" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.4" />
+          <rect x="33.5" y="27.5" width="10" height="9" rx="2" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.4" />
+          {/* River waves far below */}
+          <path d="M9 54 Q20 51 32 54 Q44 57 55 54" stroke="#38BDF8" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'tr-garbage-truck':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Enclosed white & green compactor body */}
+          <path d="M9 44 L9 24 C9 22 11 21 13 21 L39 21 L39 44 Z" fill="#F8FAFC" stroke="#166534" strokeWidth="2" strokeLinejoin="round" />
+          <rect x="9" y="34" width="30" height="10" fill="#22C55E" />
+          {/* Green recycling leaf/emblem */}
+          <circle cx="24" cy="28" r="5" fill="#DCFCE7" stroke="#16A34A" strokeWidth="1.5" />
+          <path d="M22 29 Q24 24 27 26 Q26 30 22 29 Z" fill="#16A34A" />
+          {/* Rear hopper slant */}
+          <path d="M9 28 L5.5 34 L9 42 Z" fill="#16A34A" stroke="#166534" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Fresh green front cab */}
+          <path d="M40 44 L40 26 L50 26 L55 34 L55 44 Z" fill="#16A34A" stroke="#166534" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M43 29 L49 29 L52.5 34.5 L43 34.5 Z" fill="#BAE6FD" stroke="#166534" strokeWidth="1.3" />
+          {/* Flashing amber roof beacon */}
+          <rect x="43.5" y="22.5" width="4" height="3.5" rx="1.2" fill="#FACC15" stroke="#B45309" strokeWidth="1.1" />
+          {/* Wheels */}
+          <circle cx="17" cy="48" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="17" cy="48" r="2.2" fill="#E2E8F0" />
+          <circle cx="30" cy="48" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="30" cy="48" r="2.2" fill="#E2E8F0" />
+          <circle cx="48" cy="48" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="48" cy="48" r="2.2" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-excavator':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Hinged yellow digging boom arm */}
+          <path d="M27 36 L39 18 L51 28 L47 39" stroke="#EAB308" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d="M27 36 L39 18 L51 28 L47 39" stroke="#A16207" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          {/* Toothed steel digging bucket */}
+          <path d="M46 37 L56 38 L55 47 C50 48 45 45 46 37 Z" fill="#64748B" stroke="#1E293B" strokeWidth="1.8" strokeLinejoin="round" />
+          <line x1="55" y1="40" x2="58" y2="41" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="54.5" y1="44" x2="57.5" y2="45" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Yellow rotating cab */}
+          <rect x="11" y="25" width="20" height="17" rx="3" fill="#FACC15" stroke="#A16207" strokeWidth="2" />
+          <rect x="19" y="28" width="9.5" height="8" rx="1.6" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.3" />
+          <rect x="11" y="34" width="6" height="8" rx="1" fill="#F59E0B" />
+          {/* Rugged charcoal caterpillar tracks */}
+          <rect x="9" y="43" width="27" height="9.5" rx="4.7" fill="#1E293B" stroke="#0F172A" strokeWidth="1.8" />
+          <circle cx="14.5" cy="47.8" r="2.6" fill="#94A3B8" />
+          <circle cx="22.5" cy="47.8" r="2.6" fill="#94A3B8" />
+          <circle cx="30.5" cy="47.8" r="2.6" fill="#94A3B8" />
+        </>
+      );
+    case 'tr-crane-truck':
+      return (
+        <>
+          <line x1="6" y1="54" x2="58" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Long extending striped lifting boom */}
+          <line x1="25" y1="36" x2="51" y2="12" stroke="#FACC15" strokeWidth="6" strokeLinecap="round" />
+          <line x1="25" y1="36" x2="51" y2="12" stroke="#B45309" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Cable & hook */}
+          <line x1="51" y1="13" x2="51" y2="27" stroke="#334155" strokeWidth="1.8" />
+          <path d="M51 27 C54 27 54 32 50.5 32 C48.5 32 48 30.5 49 29.5" stroke="#1E293B" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          {/* Crane turret base */}
+          <rect x="15" y="29" width="14" height="11" rx="2" fill="#F59E0B" stroke="#B45309" strokeWidth="1.7" />
+          {/* Heavy orange front cab */}
+          <path d="M35 42 L35 28 L43 28 L47 34 L47 42 Z" fill="#F97316" stroke="#C2410C" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M37.5 30.5 L42 30.5 L44.8 34.8 L37.5 34.8 Z" fill="#E0F2FE" stroke="#C2410C" strokeWidth="1.2" />
+          {/* Flat chassis & outrigger stabiliser leg */}
+          <rect x="9" y="40" width="40" height="5" rx="1.5" fill="#64748B" stroke="#334155" strokeWidth="1.5" />
+          <line x1="12" y1="45" x2="10" y2="53" stroke="#F59E0B" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Wheels */}
+          <circle cx="19" cy="48.5" r="5" fill="#1E293B" />
+          <circle cx="19" cy="48.5" r="2" fill="#E2E8F0" />
+          <circle cx="31" cy="48.5" r="5" fill="#1E293B" />
+          <circle cx="31" cy="48.5" r="2" fill="#E2E8F0" />
+          <circle cx="43" cy="48.5" r="5" fill="#1E293B" />
+          <circle cx="43" cy="48.5" r="2" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-tow-truck':
+      return (
+        <>
+          <line x1="7" y1="54" x2="57" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Angled rear towing boom & dangling hook */}
+          <path d="M29 41 L14 21 L22 41" stroke="#DC2626" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <line x1="14" y1="22" x2="14" y2="34" stroke="#475569" strokeWidth="1.8" />
+          <path d="M14 34 C17 34 17 39 13.5 39 C11.5 39 11 37.5 12 36.5" stroke="#1E293B" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          {/* Flashing yellow roof beacon */}
+          <rect x="38" y="21" width="5.5" height="4" rx="1.5" fill="#FDE047" stroke="#CA8A04" strokeWidth="1.3" />
+          <path d="M35 20 L33 18 M41 18 L41 16 M46.5 20 L48.5 18" stroke="#F59E0B" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Amber-orange cab & rear deck */}
+          <rect x="11" y="38" width="23" height="8" rx="2" fill="#F59E0B" stroke="#B45309" strokeWidth="1.8" />
+          <path d="M34 46 L34 25 L46 25 L54 34 L54 46 Z" fill="#F97316" stroke="#C2410C" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M37.5 28.5 L45 28.5 L50.5 34.5 L37.5 34.5 Z" fill="#E0F2FE" stroke="#C2410C" strokeWidth="1.3" />
+          <circle cx="53" cy="40.5" r="2" fill="#FEF08A" />
+          {/* Wheels */}
+          <circle cx="20" cy="48.2" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+          <circle cx="20" cy="48.2" r="2.2" fill="#E2E8F0" />
+          <circle cx="46" cy="48.2" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+          <circle cx="46" cy="48.2" r="2.2" fill="#E2E8F0" />
+        </>
+      );
+    case 'tr-snowplow':
+      return (
+        <>
+          <line x1="6" y1="54" x2="58" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
+          {/* Cute pushed white snow pile in front */}
+          <path d="M48 53 C49 44 55 43 58 47 C60 50 59 53 56 53 Z" fill="#E0F2FE" stroke="#38BDF8" strokeWidth="1.6" />
+          {/* Curved icy-steel front snowplow scoop blade */}
+          <path d="M46 31 C52 34 54 42 52 51 L46 49 C47 43 46 37 43 34 Z" fill="#CBD5E1" stroke="#334155" strokeWidth="2" strokeLinejoin="round" />
+          <line x1="42" y1="42" x2="47" y2="42" stroke="#475569" strokeWidth="2.8" />
+          {/* Rear salt/sand hopper */}
+          <path d="M9 44 L9 27 L25 27 L25 44 Z" fill="#F8FAFC" stroke="#991B1B" strokeWidth="1.8" strokeLinejoin="round" />
+          <line x1="9" y1="35" x2="25" y2="35" stroke="#EF4444" strokeWidth="3" />
+          {/* Bright rescue-red truck cab */}
+          <path d="M25 44 L25 23 L38 23 L43 32 L43 44 Z" fill="#DC2626" stroke="#7F1D1D" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M28.5 26.5 L36.5 26.5 L40 32.5 L28.5 32.5 Z" fill="#BAE6FD" stroke="#7F1D1D" strokeWidth="1.3" />
+          {/* Roof warning beacon */}
+          <rect x="30" y="19.5" width="5" height="3.5" rx="1.3" fill="#FACC15" stroke="#B45309" strokeWidth="1.2" />
+          {/* Heavy chained winter tyres */}
+          <circle cx="17" cy="48.2" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="17" cy="48.2" r="2.2" fill="#E2E8F0" />
+          <circle cx="35" cy="48.2" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.6" />
+          <circle cx="35" cy="48.2" r="2.2" fill="#E2E8F0" />
+        </>
+      );
     default:
       return null;
   }

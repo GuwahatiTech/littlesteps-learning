@@ -165,6 +165,33 @@ export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
   'animal-crab',
   'animal-seal',
   'animal-penguin',
+
+  // Transport (25)
+  'tr-cycle-rickshaw',
+  'tr-tonga',
+  'tr-e-rickshaw',
+  'tr-camper-van',
+  'tr-milk-tanker',
+  'tr-tram',
+  'tr-toy-train',
+  'tr-bullet-train',
+  'tr-monorail',
+  'tr-steam-engine',
+  'tr-sailboat',
+  'tr-houseboat',
+  'tr-kayak',
+  'tr-hovercraft',
+  'tr-bamboo-raft',
+  'tr-glider',
+  'tr-blimp',
+  'tr-biplane',
+  'tr-delivery-drone',
+  'tr-ropeway',
+  'tr-garbage-truck',
+  'tr-excavator',
+  'tr-crane-truck',
+  'tr-tow-truck',
+  'tr-snowplow',
 ]);
 
 export function hasCustomWorldArtwork(itemId?: string): boolean {

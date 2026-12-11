@@ -69,6 +69,7 @@ export interface WorldLearningItem {
   baby?: WorldLanguageText;
   food?: WorldLanguageText;
   useInfo?: WorldLanguageText;
+  movement?: WorldLanguageText;
   objectType?: 'furniture' | 'appliance' | 'utensil' | 'toy' | 'clothing' | 'everyday';
   safetyLevel?: SafetyLevel;
   safetyNote?: WorldLanguageText;

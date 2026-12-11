@@ -148,6 +148,7 @@ test('All My World Explorer categories, activities, age labels and items have au
     if (item.home) assertNativeFourLanguages(item.home, `${item.id}.home`);
     if (item.baby) assertNativeFourLanguages(item.baby, `${item.id}.baby`);
     if (item.food) assertNativeFourLanguages(item.food, `${item.id}.food`);
+    if (item.movement) assertNativeFourLanguages(item.movement, `${item.id}.movement`);
     if (item.useInfo) assertNativeFourLanguages(item.useInfo, `${item.id}.useInfo`);
     if (item.safetyNote) assertNativeFourLanguages(item.safetyNote, `${item.id}.safetyNote`);
     if (item.roadSafety) assertNativeFourLanguages(item.roadSafety, `${item.id}.roadSafety`);
@@ -257,7 +258,7 @@ test('Local progress helpers update stars, explored items and completed activiti
 
 test('Phase 2A regression: lightweight WORLD_TOTAL_ITEMS_COUNT stays in sync with ALL_WORLD_ITEMS', () => {
   assert.equal(WORLD_TOTAL_ITEMS_COUNT, ALL_WORLD_ITEMS.length);
-  assert.equal(ALL_WORLD_ITEMS.length, 367);
+  assert.equal(ALL_WORLD_ITEMS.length, 392);
 });
 
 test('Phase 2A regression: zero generic placeholder emojis and zero duplicate visual keys inside any World Explorer category', () => {
@@ -425,6 +426,7 @@ test('Phase 2A regression: Assamese script uses ৰ (U+09F0) instead of Bengali 
     checkAssameseText(item.activities, `${item.id}.activities`);
     checkAssameseText(item.clothing, `${item.id}.clothing`);
     checkAssameseText(item.natureChange, `${item.id}.natureChange`);
+    checkAssameseText(item.movement, `${item.id}.movement`);
     checkAssameseText(item.safetyNote, `${item.id}.safetyNote`);
     checkAssameseText(item.roadSafety, `${item.id}.roadSafety`);
   }
@@ -490,8 +492,8 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   assert.equal(fruits.length, 55, `Expected 55 fruits after Batch 1, found ${fruits.length}`);
   assert.equal(veggies.length, 54, `Expected 54 vegetables after Batch 1, found ${veggies.length}`);
   assert.equal(produce.length, 109, `Expected 109 total Fruits & Vegetables, found ${produce.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 367);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
+  assert.equal(ALL_WORLD_ITEMS.length, 392);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
 
   const BENGALI_RA = '\u09B0';
   const produceById = new Map(produce.map((i) => [i.id, i]));
@@ -525,7 +527,7 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   const caseMatches = [...artworkSource.matchAll(/case\s+'([^']+)':/g)].map((m) => m[1]);
   const caseSet = new Set(caseMatches);
   assert.equal(caseSet.size, caseMatches.length, 'Duplicate SVG case branch detected in WorldItemArtwork.tsx');
-  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 150, 'Expected 150 custom artwork IDs after Batch 3');
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 175, 'Expected 175 custom artwork IDs after Batch 4');
   assert.equal(caseSet.size, CUSTOM_WORLD_ARTWORK_IDS.size, 'WorldItemArtwork.tsx cases must match CUSTOM_WORLD_ARTWORK_IDS count');
   for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
     assert.ok(caseSet.has(id), `WorldItemArtwork.tsx is missing SVG case for "${id}"`);
@@ -575,8 +577,8 @@ test('Phase 2B Batch 2 regression: 25 new Insects & Small Creatures have unique 
 
   const creatures = WORLD_ITEMS_BY_CATEGORY.insects;
   assert.equal(creatures.length, 53, `Expected 53 Insects & Small Creatures after Batch 2, found ${creatures.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 367);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
+  assert.equal(ALL_WORLD_ITEMS.length, 392);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
 
   const BENGALI_RA = '\u09B0';
   const byId = new Map(creatures.map((i) => [i.id, i]));
@@ -696,8 +698,8 @@ test('Phase 2B Batch 3 regression: 30 new Animals span domestic, farm, wild & aq
 
   const animals = WORLD_ITEMS_BY_CATEGORY.animals;
   assert.equal(animals.length, 66, `Expected 66 total animals after Batch 3, found ${animals.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 367);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
+  assert.equal(ALL_WORLD_ITEMS.length, 392);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
 
   // Verify subgroup totals (preserving existing 6 pet & 5 birds)
   assert.equal(animals.filter((a) => a.subgroup === 'domestic').length, 12);
@@ -792,6 +794,150 @@ test('Phase 2B Batch 3 regression: 30 new Animals span domestic, farm, wild & aq
       const puzzle = buildPicturePuzzle('animals', ageLevel, lang, 157);
       assert.equal(puzzle.initialOrder.length, puzzle.gridSize * puzzle.gridSize);
       const revision = buildRevisionTest('animals', ageLevel, lang, 191);
+      assert.ok(revision.length >= 6);
+    }
+  }
+});
+
+test('Phase 2B Batch 4 regression: 25 new Transport items span road, rail, water, air & special/emergency groups with unique visuals, 4-language accuracy, and full 10-activity integration', () => {
+  const BATCH_4_SPEC: Record<string, 'land' | 'rail' | 'water' | 'air' | 'emergency'> = {
+    // Road transport (+5)
+    'tr-cycle-rickshaw': 'land',
+    'tr-tonga': 'land',
+    'tr-e-rickshaw': 'land',
+    'tr-camper-van': 'land',
+    'tr-milk-tanker': 'land',
+    // Rail transport (+5)
+    'tr-tram': 'rail',
+    'tr-toy-train': 'rail',
+    'tr-bullet-train': 'rail',
+    'tr-monorail': 'rail',
+    'tr-steam-engine': 'rail',
+    // Water transport (+5)
+    'tr-sailboat': 'water',
+    'tr-houseboat': 'water',
+    'tr-kayak': 'water',
+    'tr-hovercraft': 'water',
+    'tr-bamboo-raft': 'water',
+    // Air transport (+5)
+    'tr-glider': 'air',
+    'tr-blimp': 'air',
+    'tr-biplane': 'air',
+    'tr-delivery-drone': 'air',
+    'tr-ropeway': 'air',
+    // Special & emergency vehicles (+5)
+    'tr-garbage-truck': 'emergency',
+    'tr-excavator': 'emergency',
+    'tr-crane-truck': 'emergency',
+    'tr-tow-truck': 'emergency',
+    'tr-snowplow': 'emergency',
+  };
+
+  const batchIds = Object.keys(BATCH_4_SPEC);
+  assert.equal(batchIds.length, 25, 'Expected exactly 25 new transport items in Batch 4');
+
+  const transport = WORLD_ITEMS_BY_CATEGORY.transport;
+  assert.equal(transport.length, 53, `Expected 53 total transport items after Batch 4, found ${transport.length}`);
+  assert.equal(ALL_WORLD_ITEMS.length, 392);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 392);
+
+  // Verify subgroup totals (preserving all 7 original subgroups + adding rail)
+  assert.equal(transport.filter((t) => t.subgroup === 'land').length, 9);
+  assert.equal(transport.filter((t) => t.subgroup === 'rail').length, 5);
+  assert.equal(transport.filter((t) => t.subgroup === 'water').length, 9);
+  assert.equal(transport.filter((t) => t.subgroup === 'air').length, 9);
+  assert.equal(transport.filter((t) => t.subgroup === 'emergency').length, 9);
+  assert.equal(transport.filter((t) => t.subgroup === 'space').length, 4);
+  assert.equal(transport.filter((t) => t.subgroup === 'public').length, 4);
+  assert.equal(transport.filter((t) => t.subgroup === 'personal').length, 4);
+
+  // Verify existing trains also surface under the Rail filter via transportTags
+  const railVisible = transport.filter(
+    (t) => t.subgroup === 'rail' || (t.transportTags && t.transportTags.includes('rail'))
+  );
+  assert.equal(railVisible.length, 8, 'Expected 8 rail vehicles visible in the Rail filter (5 new + 3 existing)');
+
+  const BENGALI_RA = '\u09B0';
+  const ASSAMESE_RA = '\u09F0';
+  const byId = new Map(transport.map((t) => [t.id, t]));
+  const batchVisualKeys = new Set<string>();
+
+  for (const [id, expectedGroup] of Object.entries(BATCH_4_SPEC)) {
+    const item = byId.get(id);
+    assert.ok(item, `Missing Batch 4 transport item "${id}"`);
+    assert.equal(item.subgroup, expectedGroup, `Transport item "${id}" must belong to subgroup "${expectedGroup}"`);
+    assert.ok(hasCustomWorldArtwork(id), `Batch 4 transport item "${id}" must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+
+    assert.ok(item.colorName, `${id} must define colorName`);
+    assert.ok(item.shapeName, `${id} must define shapeName`);
+    assert.ok(item.movement, `${id} must define movement`);
+    assert.ok(item.useInfo, `${id} must define useInfo`);
+    assert.ok(item.sound, `${id} must define sound`);
+    assert.ok(item.roadSafety, `${id} must define roadSafety`);
+
+    for (const [fieldName, fieldVal] of [
+      ['name', item.name],
+      ['fact', item.fact],
+      ['colorName', item.colorName],
+      ['shapeName', item.shapeName],
+      ['movement', item.movement],
+      ['useInfo', item.useInfo],
+      ['sound', item.sound],
+      ['roadSafety', item.roadSafety],
+    ] as const) {
+      assertNativeFourLanguages(fieldVal, `${id}.${fieldName}`);
+      assert.ok(
+        !fieldVal.as.includes(BENGALI_RA),
+        `${id}.${fieldName}.as contains Bengali ra (র): "${fieldVal.as}"`
+      );
+      assert.ok(
+        !fieldVal.bn.includes(ASSAMESE_RA),
+        `${id}.${fieldName}.bn contains Assamese ra (ৰ): "${fieldVal.bn}"`
+      );
+    }
+
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+  assert.equal(batchVisualKeys.size, 25, 'All 25 Batch 4 transport items must have distinct visual keys');
+
+  // Verify no duplicate names across all 53 transport items in English, Hindi, Assamese and Bengali
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    const names = transport.map((t) => t.name[lang].trim().toLowerCase());
+    assert.equal(
+      new Set(names).size,
+      transport.length,
+      `Duplicate ${lang} transport name detected inside Transport category`
+    );
+  }
+
+  // Verify all 10 interactive activities run cleanly with the expanded 53-item pool across all 4 languages
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    for (const ageLevel of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+      const flashcards = buildFlashcards('transport', ageLevel, 11);
+      assert.ok(flashcards.length >= 12);
+      if (ageLevel === '7-8') assert.equal(flashcards.length, 53);
+
+      const listen = buildListenIdentifyRounds('transport', ageLevel, lang, 23);
+      assert.ok(listen.length >= 5);
+      const match = buildMatchWordRounds('transport', ageLevel, lang, 37);
+      assert.ok(match.length >= 5);
+      const find = buildFindPictureRounds('transport', ageLevel, lang, 53);
+      assert.ok(find.length >= 5);
+      const quiz = buildQuizRounds('transport', ageLevel, lang, 71);
+      assert.ok(quiz.length >= 5);
+      const sorting = buildSortingRound('transport', ageLevel, lang, 89);
+      assert.ok(sorting.buckets.length >= 2);
+      assert.ok(sorting.cards.length >= 6);
+      const memory = buildMemoryDeck('transport', ageLevel, lang, 101);
+      assert.equal(memory.length % 2, 0);
+      assert.ok(memory.length >= 8);
+      const odd = buildOddOneOutRounds('transport', ageLevel, lang, 131);
+      assert.ok(odd.length >= 4);
+      const puzzle = buildPicturePuzzle('transport', ageLevel, lang, 157);
+      assert.equal(puzzle.initialOrder.length, puzzle.gridSize * puzzle.gridSize);
+      const revision = buildRevisionTest('transport', ageLevel, lang, 191);
       assert.ok(revision.length >= 6);
     }
   }

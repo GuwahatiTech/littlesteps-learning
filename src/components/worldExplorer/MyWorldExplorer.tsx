@@ -103,6 +103,7 @@ const COPY: Record<string, WorldLanguageText> = {
   babyLabel: { en: 'Baby Name', hi: 'बच्चे का नाम', as: 'পোৱালিৰ নাম', bn: 'ছানার নাম' },
   foodLabel: { en: 'Favourite Food', hi: 'भोजन', as: 'খাদ্য', bn: 'খাবার' },
   useLabel: { en: 'How It Is Used', hi: 'उपयोग', as: 'ব্যৱহাৰ', bn: 'ব্যবহার' },
+  movementLabel: { en: 'How It Moves', hi: 'कैसे चलता है', as: 'কেনেকৈ চলে', bn: 'কীভাবে চলে' },
   safetyHeading: { en: 'Safety Rule', hi: 'सुरक्षा नियम', as: 'সুৰক্ষা নিয়ম', bn: 'নিরাপত্তার নিয়ম' },
   roadSafetyHeading: { en: 'Travel & Road Safety', hi: 'सड़क सुरक्षा नियम', as: 'পথ সুৰক্ষা নিয়ম', bn: 'সড়ক নিরাপত্তা' },
   adultOnlyBadge: {
@@ -752,6 +753,12 @@ export function MyWorldExplorer({
                     <DetailRow
                       label={pickWorldText(COPY.useLabel, language)}
                       value={pickWorldText(selectedItem.useInfo, language)}
+                    />
+                  )}
+                  {selectedItem.movement && (
+                    <DetailRow
+                      label={pickWorldText(COPY.movementLabel, language)}
+                      value={pickWorldText(selectedItem.movement, language)}
                     />
                   )}
                 </div>

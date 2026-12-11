@@ -1,6 +1,7 @@
 import { WorldCategoryMeta } from '../../types/worldExplorer';
 
 export const WORLD_TOTAL_ITEMS_COUNT = 422;
+export const WORLD_TOTAL_ACTIVITIES_COUNT = 15;
 
 export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
   {

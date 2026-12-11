@@ -8,9 +8,12 @@ import {
   WORLD_ACTIVITY_LIST,
   WORLD_CATEGORIES,
   WORLD_ITEMS_BY_CATEGORY,
+  WORLD_TOTAL_ACTIVITIES_COUNT,
   WORLD_TOTAL_ITEMS_COUNT,
 } from '../data/worldExplorer';
+import { WORLD_SEQUENCE_STORIES } from '../data/worldExplorer/sequencesData';
 import {
+  buildConceptConnectRounds,
   buildFindPictureRounds,
   buildFlashcards,
   buildListenIdentifyRounds,
@@ -18,9 +21,14 @@ import {
   buildMemoryDeck,
   buildOddOneOutRounds,
   buildPicturePuzzle,
+  buildPictureSequenceRounds,
   buildQuizRounds,
   buildRevisionTest,
   buildSortingRound,
+  buildSoundClueRounds,
+  buildTrueFalseRounds,
+  buildWordBuilderRounds,
+  segmentWordIntoTiles,
 } from './worldExplorerActivities';
 import {
   makeActivityProgressKey,
@@ -120,10 +128,12 @@ test('All My World Explorer categories, activities, age labels and items have au
     }
   }
 
-  assert.equal(WORLD_ACTIVITY_LIST.length, 10);
+  assert.equal(WORLD_ACTIVITY_LIST.length, 15);
+  assert.equal(WORLD_TOTAL_ACTIVITIES_COUNT, WORLD_ACTIVITY_LIST.length);
   for (const act of WORLD_ACTIVITY_LIST) {
     assertNativeFourLanguages(act.title, `activity.${act.type}.title`);
     assertNativeFourLanguages(act.shortDesc, `activity.${act.type}.shortDesc`);
+    assertNativeFourLanguages(act.instructions, `activity.${act.type}.instructions`);
   }
 
   for (const level of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
@@ -1177,6 +1187,242 @@ test('Phase 2B Batch 5 regression: 30 new items across Things at Home (+10), Sea
     }
   }
 });
+
+test('Phase 2B Batch 6 regression: 5 new interactive activities (total 15) work across all 7 categories, 3 age groups, and 4 languages without spoilers or collisions', () => {
+  const BENGALI_RA = '\u09B0';
+  const ASSAMESE_RA = '\u09F0';
+  const checkScriptPurity = (val: WorldLanguageText, label: string) => {
+    assertNativeFourLanguages(val, label);
+    assert.ok(!val.as.includes(BENGALI_RA), `${label}.as contains Bengali ra (র): "${val.as}"`);
+    assert.ok(!val.bn.includes(ASSAMESE_RA), `${label}.bn contains Assamese ra (ৰ): "${val.bn}"`);
+  };
+
+  // 1. Verify 15 registered activities + authentic 4-language instructions & age labels
+  assert.equal(WORLD_ACTIVITY_LIST.length, 15);
+  assert.equal(WORLD_TOTAL_ACTIVITIES_COUNT, 15);
+  const newTypes = [
+    'sound-clue',
+    'picture-sequence',
+    'build-word',
+    'concept-connect',
+    'true-false-explorer',
+  ] as const;
+  for (const t of newTypes) {
+    const meta = WORLD_ACTIVITY_LIST.find((a) => a.type === t);
+    assert.ok(meta, `Missing new Batch 6 activity metadata for "${t}"`);
+    checkScriptPurity(meta.title, `activity.${t}.title`);
+    checkScriptPurity(meta.shortDesc, `activity.${t}.shortDesc`);
+    checkScriptPurity(meta.instructions, `activity.${t}.instructions`);
+  }
+
+  // Verify the 3 displayed age groups: Ages 4–5, Ages 6–7, Age 8
+  assert.equal(AGE_LEVEL_META['4-5'].label.en, 'Ages 4–5');
+  assert.equal(AGE_LEVEL_META['5-6'].label.en, 'Ages 6–7');
+  assert.equal(AGE_LEVEL_META['7-8'].label.en, 'Age 8');
+  for (const lvl of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+    checkScriptPurity(AGE_LEVEL_META[lvl].label, `age.${lvl}.label`);
+    checkScriptPurity(AGE_LEVEL_META[lvl].focus, `age.${lvl}.focus`);
+  }
+
+  // 2. Verify all 14 curated Picture Sequence stories (2 per category x 7 categories = 70 steps)
+  const itemIds = new Set(ALL_WORLD_ITEMS.map((i) => i.id));
+  const categories = WORLD_CATEGORIES.map((c) => c.id) as WorldCategoryId[];
+  let totalStoryCount = 0;
+  let totalStepCount = 0;
+  for (const catId of categories) {
+    const stories = WORLD_SEQUENCE_STORIES[catId];
+    assert.ok(stories && stories.length >= 2, `Category "${catId}" must have at least 2 sequence stories`);
+    for (const story of stories) {
+      totalStoryCount++;
+      checkScriptPurity(story.title, `seq.${story.id}.title`);
+      checkScriptPurity(story.prompt, `seq.${story.id}.prompt`);
+      checkScriptPurity(story.explanation, `seq.${story.id}.explanation`);
+      assert.equal(story.steps.length, 5, `Sequence story "${story.id}" must have 5 ordered steps`);
+      for (const step of story.steps) {
+        totalStepCount++;
+        checkScriptPurity(step.label, `seq.${story.id}.${step.id}.label`);
+        checkScriptPurity(step.caption, `seq.${story.id}.${step.id}.caption`);
+        if (step.itemId) {
+          assert.ok(itemIds.has(step.itemId), `Sequence step "${step.id}" references unknown itemId "${step.itemId}"`);
+        }
+      }
+    }
+  }
+  assert.equal(totalStoryCount, 14);
+  assert.equal(totalStepCount, 70);
+
+  // 3. Verify segmentWordIntoTiles preserves English letters and Indic matra/virama clusters
+  assert.deepEqual(segmentWordIntoTiles('Mango', 'en'), ['M', 'A', 'N', 'G', 'O']);
+  assert.deepEqual(segmentWordIntoTiles('आम', 'hi'), ['आ', 'म']);
+  assert.deepEqual(segmentWordIntoTiles('গাড়ি', 'bn'), ['গা', 'ড়ি']);
+  assert.deepEqual(segmentWordIntoTiles('প্ৰজাপতি', 'as'), ['প্ৰ', 'জা', 'প', 'তি']);
+
+  // 4. Exercise ALL 5 new generators across ALL 7 categories x 3 age levels x 4 languages
+  const levels: WorldAgeLevel[] = ['4-5', '5-6', '7-8'];
+  const languages: Language[] = ['en', 'hi', 'as', 'bn'];
+
+  for (const categoryId of categories) {
+    for (const ageLevel of levels) {
+      for (const lang of languages) {
+        // 4A. Listen & Choose (Sound Clue)
+        const soundRounds = buildSoundClueRounds(categoryId, ageLevel, lang, 211);
+        const expectedMinRounds = ageLevel === '4-5' ? 5 : ageLevel === '5-6' ? 6 : 7;
+        const expectedOpts = ageLevel === '4-5' ? 3 : 4;
+        assert.equal(soundRounds.length, expectedMinRounds, `SoundClue count mismatch in ${categoryId}/${ageLevel}/${lang}`);
+        for (const r of soundRounds) {
+          assert.equal(r.options.length, expectedOpts, `SoundClue options count mismatch in ${categoryId}/${ageLevel}/${lang}`);
+          assert.equal(r.options.filter((o) => o.isCorrect).length, 1);
+          assert.ok(r.clueText.trim().length > 0);
+          const vKeys = r.options.map((o) => getWorldItemVisualKey(o.itemId, o.emoji));
+          assert.equal(new Set(vKeys).size, vKeys.length, `SoundClue duplicate visual in ${categoryId}/${ageLevel}/${lang}`);
+          const correct = r.options.find((o) => o.isCorrect)!;
+          const correctItem = WORLD_ITEMS_BY_CATEGORY[categoryId].find((i) => i.id === correct.itemId)!;
+          const cleanName = correctItem.name[lang].split('(')[0].split('/')[0].trim().toLowerCase();
+          if (cleanName.length >= 2) {
+            assert.ok(
+              !r.clueText.toLowerCase().includes(cleanName),
+              `SoundClue spoiler "${cleanName}" leaked in "${r.clueText}" (${categoryId}/${ageLevel}/${lang})`
+            );
+          }
+        }
+
+        // 4B. Picture Sequence Story
+        const seqRounds = buildPictureSequenceRounds(categoryId, ageLevel, lang, 223);
+        const expectedSteps = ageLevel === '4-5' ? 3 : ageLevel === '5-6' ? 4 : 5;
+        assert.equal(seqRounds.length, 2);
+        for (const r of seqRounds) {
+          assert.equal(r.correctSteps.length, expectedSteps);
+          assert.equal(r.shuffledSteps.length, expectedSteps);
+          assert.ok(
+            !r.shuffledSteps.every((s, idx) => s.id === r.correctSteps[idx].id),
+            `PictureSequence started already solved in ${categoryId}/${ageLevel}/${lang}`
+          );
+        }
+
+        // 4C. Build the Word
+        const wordRounds = buildWordBuilderRounds(categoryId, ageLevel, lang, 239);
+        const expectedWordRounds = ageLevel === '4-5' ? 4 : ageLevel === '5-6' ? 5 : 6;
+        const expectedDistractors = ageLevel === '4-5' ? 0 : ageLevel === '5-6' ? 2 : 3;
+        assert.equal(wordRounds.length, expectedWordRounds);
+        for (const r of wordRounds) {
+          assert.ok(r.targetTiles.length >= 2);
+          assert.equal(r.tileBank.filter((t) => t.isDistractor).length, expectedDistractors);
+          assert.equal(r.tileBank.filter((t) => !t.isDistractor).length, r.targetTiles.length);
+          if (lang === 'as') {
+            for (const tile of r.tileBank) {
+              assert.ok(!tile.text.includes(BENGALI_RA), `BuildWord Assamese tile uses Bengali ra: "${tile.text}"`);
+            }
+          }
+          if (lang === 'bn') {
+            for (const tile of r.tileBank) {
+              assert.ok(!tile.text.includes(ASSAMESE_RA), `BuildWord Bengali tile uses Assamese ra: "${tile.text}"`);
+            }
+          }
+        }
+
+        // 4D. Concept Connector
+        const connectRounds = buildConceptConnectRounds(categoryId, ageLevel, lang, 251);
+        const expectedPairs = ageLevel === '4-5' ? 3 : ageLevel === '5-6' ? 4 : 5;
+        assert.equal(connectRounds.length, 2);
+        for (const r of connectRounds) {
+          assert.equal(r.leftItems.length, expectedPairs);
+          assert.equal(r.rightConcepts.length, expectedPairs);
+          const rightLabels = r.rightConcepts.map((c) => c.label.trim().toLowerCase());
+          assert.equal(new Set(rightLabels).size, rightLabels.length, `ConceptConnect duplicate right label in ${categoryId}/${ageLevel}/${lang}`);
+          const leftIds = new Set(r.leftItems.map((i) => i.pairId));
+          for (const rc of r.rightConcepts) {
+            assert.ok(leftIds.has(rc.pairId), `ConceptConnect unmatched pairId in ${categoryId}/${ageLevel}/${lang}`);
+          }
+        }
+
+        // 4E. True or False Explorer
+        const tfRounds = buildTrueFalseRounds(categoryId, ageLevel, lang, 263);
+        const expectedTfCount = ageLevel === '4-5' ? 5 : ageLevel === '5-6' ? 6 : 8;
+        assert.equal(tfRounds.length, expectedTfCount);
+        assert.ok(tfRounds.some((r) => r.isTrue), `TrueFalse must include true items in ${categoryId}/${ageLevel}/${lang}`);
+        assert.ok(tfRounds.some((r) => !r.isTrue), `TrueFalse must include false items in ${categoryId}/${ageLevel}/${lang}`);
+        for (const r of tfRounds) {
+          assert.ok(r.statement.trim().length > 0 && r.explanation.trim().length > 0);
+        }
+      }
+    }
+  }
+
+  // 5. Local progress tracking works for all 5 new activity types without PII
+  let state = {
+    stars: 0,
+    exploredItemIds: [] as string[],
+    completedActivities: [] as string[],
+    preferredAgeLevel: '4-5' as WorldAgeLevel,
+  };
+  for (const actType of newTypes) {
+    state = recordCompletedActivity(state, 'animals', actType, '5-6', 3);
+    assert.ok(state.completedActivities.includes(makeActivityProgressKey('animals', actType, '5-6')));
+  }
+  assert.equal(state.stars, 15);
+  assert.equal(state.completedActivities.length, 5);
+});
+
+test('Phase 2B Final Content Audit: all 422 items across 7 categories have exact counts, 205 SVGs 1-to-1 parity, and 100% Assamese/Bengali script purity', () => {
+  const expectedCounts: Record<WorldCategoryId, number> = {
+    'fruits-vegetables': 109,
+    insects: 53,
+    'seasons-weather': 30,
+    opposites: 66,
+    animals: 66,
+    'things-at-home': 45,
+    transport: 53,
+  };
+
+  let sum = 0;
+  for (const [catId, expected] of Object.entries(expectedCounts) as [WorldCategoryId, number][]) {
+    const actual = WORLD_ITEMS_BY_CATEGORY[catId].length;
+    assert.equal(actual, expected, `Category "${catId}" expected ${expected} items, found ${actual}`);
+    sum += actual;
+  }
+  assert.equal(sum, 422);
+  assert.equal(ALL_WORLD_ITEMS.length, 422);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 422);
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 205);
+
+  const BENGALI_RA = '\u09B0';
+  const ASSAMESE_RA = '\u09F0';
+  const optionalFields = [
+    'colorName',
+    'shapeName',
+    'bodyParts',
+    'habitat',
+    'lifeCycle',
+    'weatherType',
+    'clothing',
+    'activities',
+    'natureChange',
+    'oppositeWord',
+    'sound',
+    'home',
+    'baby',
+    'food',
+    'movement',
+    'useInfo',
+    'safetyNote',
+    'roadSafety',
+  ] as const;
+
+  for (const item of ALL_WORLD_ITEMS) {
+    for (const [fName, fVal] of [['name', item.name], ['fact', item.fact]] as const) {
+      assert.ok(!fVal.as.includes(BENGALI_RA), `${item.id}.${fName}.as contains Bengali ra (র)`);
+      assert.ok(!fVal.bn.includes(ASSAMESE_RA), `${item.id}.${fName}.bn contains Assamese ra (ৰ)`);
+    }
+    for (const key of optionalFields) {
+      const fVal = item[key];
+      if (fVal) {
+        assert.ok(!fVal.as.includes(BENGALI_RA), `${item.id}.${key}.as contains Bengali ra (র)`);
+        assert.ok(!fVal.bn.includes(ASSAMESE_RA), `${item.id}.${key}.bn contains Assamese ra (ৰ)`);
+      }
+    }
+  }
+});
+
 
 
 

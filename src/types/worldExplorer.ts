@@ -29,7 +29,12 @@ export type WorldActivityType =
   | 'memory'
   | 'odd-one-out'
   | 'puzzle'
-  | 'revision-test';
+  | 'revision-test'
+  | 'sound-clue'
+  | 'picture-sequence'
+  | 'build-word'
+  | 'concept-connect'
+  | 'true-false-explorer';
 
 export type SafetyLevel = 'safe' | 'adult-only';
 

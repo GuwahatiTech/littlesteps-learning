@@ -83,7 +83,8 @@ const COPY: Record<string, WorldLanguageText> = {
   itemsLabel: { en: 'items', hi: 'विषय', as: 'বিষয়', bn: 'টি বিষয়' },
   exploreNow: { en: 'Explore', hi: 'खोजें', as: 'চাওক', bn: 'ঘুরে দেখো' },
   tabDiscover: { en: 'Discover Cards', hi: 'चित्र और तथ्य', as: 'ছবি আৰু তথ্য', bn: 'ছবি ও তথ্য' },
-  tabActivities: { en: '10 Play Activities', hi: '10 मजेदार गतिविधियाँ', as: '১০টা খেলা কাৰ্য', bn: '১০টি মজার অ্যাক্টিভিটি' },
+  tabActivities: { en: '15 Play Activities', hi: '15 मजेदार गतिविधियाँ', as: '১৫টা খেলা কাৰ্য', bn: '১৫টি মজার অ্যাক্টিভিটি' },
+  activitiesShort: { en: 'Play Activities', hi: 'मजेदार गतिविधियाँ', as: 'খেলা কাৰ্য', bn: 'মজার অ্যাক্টিভিটি' },
   allSubgroups: { en: 'All', hi: 'सभी', as: 'সকলো', bn: 'সব' },
   listen: { en: 'Listen', hi: 'सुनें', as: 'শুনক', bn: 'শোনো' },
   play: { en: 'Play', hi: 'खेलें', as: 'খেলক', bn: 'খেলো' },
@@ -195,6 +196,17 @@ export function MyWorldExplorer({
     }
   }, [initialCategoryId]);
 
+  useEffect(() => {
+    if (!selectedItem) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedItem(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedItem]);
+
   const ageLevel = progress.preferredAgeLevel;
 
   const handleAgeChange = (nextAge: WorldAgeLevel) => {
@@ -287,7 +299,7 @@ export function MyWorldExplorer({
               <button
                 type="button"
                 onClick={onGoHome}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 transition-colors cursor-pointer"
               >
                 <Home className="w-4 h-4" aria-hidden="true" />
                 <span>{pickWorldText(COPY.home, language)}</span>
@@ -297,7 +309,7 @@ export function MyWorldExplorer({
             <button
               type="button"
               onClick={openNextCategory}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-sm shadow-xs transition-colors cursor-pointer"
             >
               <span>{pickWorldText(COPY.nextWorld, language)}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -332,7 +344,7 @@ export function MyWorldExplorer({
                     type="button"
                     onClick={() => handleAgeChange(lvl)}
                     aria-pressed={ageLevel === lvl}
-                    className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
                       ageLevel === lvl
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-white/90 text-slate-700 border-amber-200 hover:bg-white'
@@ -620,7 +632,7 @@ export function MyWorldExplorer({
                     type="button"
                     onClick={() => setSelectedItem(null)}
                     aria-label={pickWorldText(COPY.close, language)}
-                    className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-amber-50 flex items-center justify-center text-slate-700"
+                    className="min-w-[44px] min-h-[44px] rounded-xl bg-white border border-slate-200 hover:bg-amber-50 flex items-center justify-center text-slate-700 cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -850,9 +862,9 @@ export function MyWorldExplorer({
               <p className="inline-flex items-center gap-2 text-sm font-extrabold text-[#D94A2B] tracking-wide uppercase">
                 <Compass className="w-4 h-4" aria-hidden="true" />
                 <span>
-                  7 {pickWorldText(COPY.allWorlds, language)} · {ALL_WORLD_ITEMS.length}+{' '}
-                  {pickWorldText(COPY.itemsLabel, language)} · 10{' '}
-                  {pickWorldText(COPY.tabActivities, language)}
+                  7 {pickWorldText(COPY.allWorlds, language)} · {ALL_WORLD_ITEMS.length}{' '}
+                  {pickWorldText(COPY.itemsLabel, language)} · {WORLD_ACTIVITY_LIST.length}{' '}
+                  {pickWorldText(COPY.activitiesShort, language)}
                 </span>
               </p>
 

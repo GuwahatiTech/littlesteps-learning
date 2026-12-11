@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Home,
+  Info,
   RotateCcw,
   Sparkles,
   Star,
@@ -18,7 +19,7 @@ import {
   WorldCategoryId,
   WorldLanguageText,
 } from '../../types/worldExplorer';
-import { getCategoryMeta, WORLD_ACTIVITY_LIST } from '../../data/worldExplorer';
+import { AGE_LEVEL_META, getCategoryMeta, WORLD_ACTIVITY_LIST } from '../../data/worldExplorer';
 import {
   buildFindPictureRounds,
   buildFlashcards,
@@ -39,6 +40,13 @@ import {
   speakText,
 } from '../../utils/speechAndAudio';
 import { WorldItemPicture } from './WorldItemArtwork';
+import {
+  BuildWordActivity,
+  ConceptConnectActivity,
+  PictureSequenceActivity,
+  SoundClueActivity,
+  TrueFalseExplorerActivity,
+} from './WorldExplorerNewActivities';
 
 interface WorldExplorerActivityRunnerProps {
   categoryId: WorldCategoryId;
@@ -107,6 +115,29 @@ const UI_TEXT: Record<string, WorldLanguageText> = {
     as: 'শিশুৰ বাবে নিৰাপদ',
     bn: 'ছোটদের জন্য নিরাপদ',
   },
+  retryNow: { en: 'Retry', hi: 'फिर प्रयास', as: 'পুনৰ চেষ্টা', bn: 'আবার চেষ্টা' },
+  howToPlay: { en: 'How to play', hi: 'कैसे खेलें', as: 'কেনেকৈ খেলিব', bn: 'কীভাবে খেলবে' },
+  encourage45: {
+    en: 'Super exploring, little star! Your eyes and ears worked together wonderfully!',
+    hi: 'शाबाश नन्हे सितारे! आपने बहुत ध्यान से चित्र और शब्द पहचाने!',
+    as: 'চাব্বাছ কণমানি তৰা! তুমি বৰ ধুনীয়াকৈ ছবি আৰু শব্দ চিনি পালা!',
+    bn: 'শাবাশ ছোট্ট তারা! তুমি খুব মন দিয়ে ছবি আর শব্দ চিনেছ!',
+  },
+  encourage56: {
+    en: 'Brilliant focus! Every activity helps you remember new words and ideas!',
+    hi: 'बहुत बढ़िया एकाग्रता! हर अभ्यास से नए शब्द और ज्ञान मजबूत होते हैं!',
+    as: 'বৰ ভাল মনোযোগ! প্ৰতিটো অনুশীলনে নতুন শব্দ আৰু ধাৰণা মনত ৰখাত সহায় কৰে!',
+    bn: 'দারুণ মনোযোগ! প্রতিটি অনুশীলনে তোমার নতুন শব্দ ও ধারণা আরও মজবুত হচ্ছে!',
+  },
+  encourage78: {
+    en: 'Smart thinking, Explorer! You solved the challenge with skill and curiosity!',
+    hi: 'स्मार्ट सोच, खोजकर्ता! आपने समझदारी और जिज्ञासा से यह चुनौती पूरी की!',
+    as: 'বুদ্ধিমান এক্সপ্ল’ৰাৰ! তুমি সুন্দৰকৈ চিন্তা কৰি এই প্ৰত্যাহ্বান সম্পূৰ্ণ কৰিলা!',
+    bn: 'চমৎকার বুদ্ধিমত্তা, অভিযাত্রী! তুমি সুন্দরভাবে চিন্তা করে চ্যালেঞ্জটি জিতেছ!',
+  },
+  firstTryLabel: { en: 'First-try score', hi: 'पहली बार में सही', as: 'প্ৰথম চেষ্টাত শুদ্ধ', bn: 'প্রথম চেষ্টায় সঠিক' },
+  cardsExploredLabel: { en: 'Cards explored', hi: 'कार्ड देखे', as: 'কাৰ্ড চালে', bn: 'কার্ড দেখা হয়েছে' },
+  cardsSortedLabel: { en: 'Cards sorted', hi: 'कार्ड छाँटे', as: 'কাৰ্ড সজাইছে', bn: 'কার্ড সাজানো হয়েছে' },
 };
 
 export function WorldExplorerActivityRunner({
@@ -122,7 +153,14 @@ export function WorldExplorerActivityRunner({
   const [seed, setSeed] = useState(17);
   const [completed, setCompleted] = useState(false);
   const [earnedStars, setEarnedStars] = useState(3);
+  const [scoreSummary, setScoreSummary] = useState<string>('');
   const [audioFallbackShown, setAudioFallbackShown] = useState(false);
+
+  useEffect(() => {
+    setCompleted(false);
+    setScoreSummary('');
+    setAudioFallbackShown(false);
+  }, [categoryId, activityType, ageLevel]);
 
   const categoryMeta = getCategoryMeta(categoryId);
   const activityMeta =
@@ -140,8 +178,9 @@ export function WorldExplorerActivityRunner({
     }
   };
 
-  const finishActivity = (stars = 3) => {
+  const finishActivity = (stars = 3, summary = '') => {
     setEarnedStars(stars);
+    setScoreSummary(summary);
     setCompleted(true);
     playCelebrationChime();
     onComplete(stars);
@@ -150,18 +189,26 @@ export function WorldExplorerActivityRunner({
   const restartActivity = () => {
     setSeed((prev) => prev + 13);
     setCompleted(false);
+    setScoreSummary('');
     setAudioFallbackShown(false);
   };
 
+  const encouragementText =
+    ageLevel === '4-5'
+      ? UI_TEXT.encourage45
+      : ageLevel === '5-6'
+      ? UI_TEXT.encourage56
+      : UI_TEXT.encourage78;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-amber-200/80 rounded-2xl px-4 py-3 shadow-xs">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-slate-800 text-sm font-bold border border-amber-200 transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-slate-800 text-sm font-bold border border-amber-200 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{pickWorldText(UI_TEXT.backToCategory, language)}</span>
@@ -169,14 +216,14 @@ export function WorldExplorerActivityRunner({
           <button
             type="button"
             onClick={onGoHome}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 transition-colors cursor-pointer"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>{pickWorldText(UI_TEXT.home, language)}</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-800">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-800">
           <span className="text-xl" aria-hidden="true">
             {activityMeta.emoji}
           </span>
@@ -185,21 +232,50 @@ export function WorldExplorerActivityRunner({
           <span className="text-slate-600 font-semibold">
             {pickWorldText(categoryMeta.shortTitle, language)}
           </span>
+          <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-extrabold">
+            {pickWorldText(AGE_LEVEL_META[ageLevel].label, language)}
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onNextActivity}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-sm font-bold transition-colors"
-        >
-          <span>{pickWorldText(UI_TEXT.nextActivity, language)}</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-2">
+          {!completed && (
+            <button
+              type="button"
+              onClick={restartActivity}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-sm font-bold border border-amber-200 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <span>{pickWorldText(UI_TEXT.retryNow, language)}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onNextActivity}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white text-sm font-bold transition-colors cursor-pointer"
+          >
+            <span>{pickWorldText(UI_TEXT.nextActivity, language)}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
+
+      {/* Clear Pre-Activity Instruction Strip */}
+      {!completed && (
+        <div className="max-w-4xl mx-auto rounded-2xl bg-amber-50/90 border border-amber-200 px-4 py-3 flex items-start gap-2.5 text-sm text-amber-950">
+          <Info className="w-4 h-4 text-[#D94A2B] shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="leading-snug">
+            <span className="font-extrabold">{pickWorldText(UI_TEXT.howToPlay, language)}: </span>
+            <span className="font-medium">{pickWorldText(activityMeta.instructions, language)}</span>
+          </p>
+        </div>
+      )}
 
       {/* Completion Celebration Screen */}
       {completed ? (
-        <div className="bg-white border-2 border-amber-200 rounded-3xl p-8 sm:p-10 text-center space-y-5 shadow-sm">
+        <div
+          aria-live="polite"
+          className="bg-white border-2 border-amber-200 rounded-3xl p-8 sm:p-10 text-center space-y-5 shadow-sm"
+        >
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 text-5xl">
             🎉
           </div>
@@ -216,15 +292,24 @@ export function WorldExplorerActivityRunner({
               />
             ))}
           </div>
-          <p className="text-slate-600 max-w-md mx-auto">
+          {scoreSummary && (
+            <p className="inline-block px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-extrabold text-sm sm:text-base">
+              {scoreSummary}
+            </p>
+          )}
+          <p className="text-slate-700 font-semibold max-w-lg mx-auto">
+            {pickWorldText(encouragementText, language)}
+          </p>
+          <p className="text-sm text-slate-500 max-w-md mx-auto">
             {pickWorldText(activityMeta.title, language)} —{' '}
-            {pickWorldText(categoryMeta.title, language)}
+            {pickWorldText(categoryMeta.title, language)} (
+            {pickWorldText(AGE_LEVEL_META[ageLevel].label, language)})
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={restartActivity}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold text-base transition-colors"
+              className="min-h-[48px] inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 font-bold text-base transition-colors cursor-pointer"
             >
               <RotateCcw className="w-5 h-5" aria-hidden="true" />
               <span>{pickWorldText(UI_TEXT.playAgain, language)}</span>
@@ -232,7 +317,7 @@ export function WorldExplorerActivityRunner({
             <button
               type="button"
               onClick={onNextActivity}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-base shadow-sm transition-colors"
+              className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#D94A2B] hover:bg-[#BE3D21] text-white font-bold text-base shadow-sm transition-colors cursor-pointer"
             >
               <span>{pickWorldText(UI_TEXT.nextActivity, language)}</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -240,7 +325,7 @@ export function WorldExplorerActivityRunner({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-base transition-colors"
+              className="min-h-[48px] inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-base transition-colors cursor-pointer"
             >
               <span>{pickWorldText(UI_TEXT.backToCategory, language)}</span>
             </button>
@@ -255,7 +340,9 @@ export function WorldExplorerActivityRunner({
               language={language}
               seed={seed}
               onSpeak={handleSpeak}
-              onFinish={() => finishActivity(3)}
+              onFinish={(count) =>
+                finishActivity(3, `${pickWorldText(UI_TEXT.cardsExploredLabel, language)}: ${count}`)
+              }
             />
           )}
 
@@ -272,7 +359,7 @@ export function WorldExplorerActivityRunner({
               seed={seed}
               audioFallbackShown={audioFallbackShown}
               onSpeak={handleSpeak}
-              onFinish={finishActivity}
+              onFinish={(stars, summary) => finishActivity(stars, summary)}
             />
           )}
 
@@ -282,7 +369,9 @@ export function WorldExplorerActivityRunner({
               ageLevel={ageLevel}
               language={language}
               seed={seed}
-              onFinish={() => finishActivity(3)}
+              onFinish={(count) =>
+                finishActivity(3, `${pickWorldText(UI_TEXT.cardsSortedLabel, language)}: ${count}`)
+              }
             />
           )}
 
@@ -292,7 +381,12 @@ export function WorldExplorerActivityRunner({
               ageLevel={ageLevel}
               language={language}
               seed={seed}
-              onFinish={() => finishActivity(3)}
+              onFinish={(pairs, moves) =>
+                finishActivity(
+                  moves <= pairs * 2 ? 3 : moves <= pairs * 3 ? 2 : 1,
+                  `${pickWorldText(UI_TEXT.pairsFound, language)}: ${pairs} · ${pickWorldText(UI_TEXT.movesLabel, language)}: ${moves}`
+                )
+              }
             />
           )}
 
@@ -302,7 +396,7 @@ export function WorldExplorerActivityRunner({
               ageLevel={ageLevel}
               language={language}
               seed={seed}
-              onFinish={finishActivity}
+              onFinish={(stars, summary) => finishActivity(stars, summary)}
             />
           )}
 
@@ -312,7 +406,63 @@ export function WorldExplorerActivityRunner({
               ageLevel={ageLevel}
               language={language}
               seed={seed}
-              onFinish={() => finishActivity(3)}
+              onFinish={(swaps) =>
+                finishActivity(3, `${pickWorldText(UI_TEXT.swapsLabel, language)}: ${swaps}`)
+              }
+            />
+          )}
+
+          {activityType === 'sound-clue' && (
+            <SoundClueActivity
+              categoryId={categoryId}
+              ageLevel={ageLevel}
+              language={language}
+              seed={seed}
+              audioFallbackShown={audioFallbackShown}
+              onSpeak={handleSpeak}
+              onFinish={(res) => finishActivity(res.stars, res.scoreSummary)}
+            />
+          )}
+
+          {activityType === 'picture-sequence' && (
+            <PictureSequenceActivity
+              categoryId={categoryId}
+              ageLevel={ageLevel}
+              language={language}
+              seed={seed}
+              onFinish={(res) => finishActivity(res.stars, res.scoreSummary)}
+            />
+          )}
+
+          {activityType === 'build-word' && (
+            <BuildWordActivity
+              categoryId={categoryId}
+              ageLevel={ageLevel}
+              language={language}
+              seed={seed}
+              onSpeak={handleSpeak}
+              onFinish={(res) => finishActivity(res.stars, res.scoreSummary)}
+            />
+          )}
+
+          {activityType === 'concept-connect' && (
+            <ConceptConnectActivity
+              categoryId={categoryId}
+              ageLevel={ageLevel}
+              language={language}
+              seed={seed}
+              onFinish={(res) => finishActivity(res.stars, res.scoreSummary)}
+            />
+          )}
+
+          {activityType === 'true-false-explorer' && (
+            <TrueFalseExplorerActivity
+              categoryId={categoryId}
+              ageLevel={ageLevel}
+              language={language}
+              seed={seed}
+              onSpeak={handleSpeak}
+              onFinish={(res) => finishActivity(res.stars, res.scoreSummary)}
             />
           )}
         </div>
@@ -335,7 +485,7 @@ function FlashcardsActivity({
   language: Language;
   seed: number;
   onSpeak: (text: string) => void;
-  onFinish: () => void;
+  onFinish: (cardsCount: number) => void;
 }) {
   const cards = useMemo(() => buildFlashcards(categoryId, ageLevel, seed), [categoryId, ageLevel, seed]);
   const [index, setIndex] = useState(0);
@@ -457,8 +607,8 @@ function FlashcardsActivity({
         ) : (
           <button
             type="button"
-            onClick={onFinish}
-            className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition-colors"
+            onClick={() => onFinish(cards.length)}
+            className="min-h-[44px] px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition-colors cursor-pointer"
           >
             {pickWorldText(UI_TEXT.finish, language)}
           </button>
@@ -486,7 +636,7 @@ function MultipleChoiceActivity({
   seed: number;
   audioFallbackShown: boolean;
   onSpeak: (text: string) => void;
-  onFinish: (stars: number) => void;
+  onFinish: (stars: number, scoreSummary: string) => void;
 }) {
   const rounds: MultipleChoiceRound[] = useMemo(() => {
     switch (activityType) {
@@ -539,7 +689,10 @@ function MultipleChoiceActivity({
     } else {
       const ratio = firstTryHits / Math.max(1, rounds.length);
       const stars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
-      onFinish(stars);
+      onFinish(
+        stars,
+        `${pickWorldText(UI_TEXT.firstTryLabel, language)}: ${firstTryHits} / ${rounds.length}`
+      );
     }
   };
 
@@ -646,35 +799,37 @@ function MultipleChoiceActivity({
       </div>
 
       {/* Encouraging Feedback */}
-      {feedback === 'retry' && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 font-semibold text-center">
-          💛 {pickWorldText(UI_TEXT.tryAgainGentle, language)}
-        </div>
-      )}
-
-      {feedback === 'correct' && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left space-y-1">
-            <p className="font-extrabold text-emerald-900 flex items-center justify-center sm:justify-start gap-1.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-hidden="true" />
-              <span>{pickWorldText(UI_TEXT.correctGentle, language)}</span>
-            </p>
-            <p className="text-sm text-emerald-900/90">{round.explanation}</p>
+      <div aria-live="polite" className="min-h-[24px]">
+        {feedback === 'retry' && (
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 font-semibold text-center">
+            💛 {pickWorldText(UI_TEXT.tryAgainGentle, language)}
           </div>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition-colors"
-          >
-            <span>
-              {roundIdx + 1 < rounds.length
-                ? pickWorldText(UI_TEXT.nextCard, language)
-                : pickWorldText(UI_TEXT.finish, language)}
-            </span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+        )}
+
+        {feedback === 'correct' && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-center sm:text-left space-y-1">
+              <p className="font-extrabold text-emerald-900 flex items-center justify-center sm:justify-start gap-1.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-hidden="true" />
+                <span>{pickWorldText(UI_TEXT.correctGentle, language)}</span>
+              </p>
+              <p className="text-sm text-emerald-900/90">{round.explanation}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="shrink-0 min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              <span>
+                {roundIdx + 1 < rounds.length
+                  ? pickWorldText(UI_TEXT.nextCard, language)
+                  : pickWorldText(UI_TEXT.finish, language)}
+              </span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -691,7 +846,7 @@ function SortingActivity({
   ageLevel: WorldAgeLevel;
   language: Language;
   seed: number;
-  onFinish: () => void;
+  onFinish: (cardsCount: number) => void;
 }) {
   const data = useMemo(
     () => buildSortingRound(categoryId, ageLevel, language, seed),
@@ -718,13 +873,13 @@ function SortingActivity({
       }));
       setSelectedCardId(null);
       setFeedbackMsg(pickWorldText(UI_TEXT.correctGentle, language));
-      playGentleTone(660, 0.12);
+      playGentleTone(660, 120);
       if (nextRemaining.length === 0) {
-        setTimeout(() => onFinish(), 500);
+        setTimeout(() => onFinish(data.cards.length), 500);
       }
     } else {
       setFeedbackMsg(pickWorldText(UI_TEXT.tryAgainGentle, language));
-      playGentleTone(320, 0.1);
+      playGentleTone(320, 100);
     }
   };
 
@@ -798,11 +953,13 @@ function SortingActivity({
       </div>
 
       {/* Feedback Banner */}
-      {feedbackMsg && (
-        <div className="text-center text-sm font-bold text-slate-800 bg-amber-50 border border-amber-200 rounded-xl py-2.5 px-4">
-          {feedbackMsg}
-        </div>
-      )}
+      <div aria-live="polite">
+        {feedbackMsg && (
+          <div className="text-center text-sm font-bold text-slate-800 bg-amber-50 border border-amber-200 rounded-xl py-2.5 px-4">
+            {feedbackMsg}
+          </div>
+        )}
+      </div>
 
       {/* Draggable / Tappable Unsorted Cards */}
       {remainingCards.length > 0 ? (
@@ -854,7 +1011,7 @@ function MemoryActivity({
   ageLevel: WorldAgeLevel;
   language: Language;
   seed: number;
-  onFinish: () => void;
+  onFinish: (pairs: number, moves: number) => void;
 }) {
   const deck = useMemo(
     () => buildMemoryDeck(categoryId, ageLevel, language, seed),
@@ -875,19 +1032,20 @@ function MemoryActivity({
 
     const nextFlipped = [...flippedIds, cardId];
     setFlippedIds(nextFlipped);
-    playGentleTone(500, 0.06);
+    playGentleTone(500, 60);
 
     if (nextFlipped.length === 2) {
-      setMoves((m) => m + 1);
+      const nextMoves = moves + 1;
+      setMoves(nextMoves);
       const first = deck.find((c) => c.cardId === nextFlipped[0]);
       const second = deck.find((c) => c.cardId === nextFlipped[1]);
       if (first && second && first.pairId === second.pairId) {
         const nextMatched = [...matchedPairs, first.pairId];
         setMatchedPairs(nextMatched);
         setFlippedIds([]);
-        playGentleTone(720, 0.14);
+        playGentleTone(720, 140);
         if (nextMatched.length === totalPairs) {
-          setTimeout(() => onFinish(), 500);
+          setTimeout(() => onFinish(totalPairs, nextMoves), 500);
         }
       } else {
         setLocked(true);
@@ -965,7 +1123,7 @@ function OddOneOutActivity({
   ageLevel: WorldAgeLevel;
   language: Language;
   seed: number;
-  onFinish: (stars: number) => void;
+  onFinish: (stars: number, scoreSummary: string) => void;
 }) {
   const rounds = useMemo(
     () => buildOddOneOutRounds(categoryId, ageLevel, language, seed),
@@ -974,6 +1132,8 @@ function OddOneOutActivity({
   const [roundIdx, setRoundIdx] = useState(0);
   const [feedback, setFeedback] = useState<'idle' | 'correct' | 'retry'>('idle');
   const [pickedId, setPickedId] = useState<string | null>(null);
+  const [firstTryHits, setFirstTryHits] = useState(0);
+  const [triedWrong, setTriedWrong] = useState(false);
 
   const round = rounds[roundIdx];
   if (!round) return null;
@@ -983,6 +1143,9 @@ function OddOneOutActivity({
       <div className="flex items-center justify-between text-sm font-bold text-slate-600">
         <span>
           {roundIdx + 1} / {rounds.length}
+        </span>
+        <span className="text-emerald-700">
+          ✓ {firstTryHits} / {rounds.length}
         </span>
       </div>
 
@@ -1003,10 +1166,12 @@ function OddOneOutActivity({
                 setPickedId(opt.id);
                 if (opt.isOdd) {
                   setFeedback('correct');
-                  playGentleTone(660, 0.14);
+                  if (!triedWrong) setFirstTryHits((prev) => prev + 1);
+                  playGentleTone(660, 140);
                 } else {
                   setFeedback('retry');
-                  playGentleTone(320, 0.1);
+                  setTriedWrong(true);
+                  playGentleTone(320, 100);
                 }
               }}
               className={`min-h-[116px] p-4 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
@@ -1024,36 +1189,44 @@ function OddOneOutActivity({
         })}
       </div>
 
-      {feedback === 'retry' && (
-        <p className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center font-semibold text-amber-950">
-          💛 {pickWorldText(UI_TEXT.tryAgainGentle, language)}
-        </p>
-      )}
-
-      {feedback === 'correct' && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm sm:text-base font-bold text-emerald-950 text-center sm:text-left">
-            ✅ {round.explanation}
+      <div aria-live="polite" className="min-h-[24px]">
+        {feedback === 'retry' && (
+          <p className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center font-semibold text-amber-950">
+            💛 {pickWorldText(UI_TEXT.tryAgainGentle, language)}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              if (roundIdx + 1 < rounds.length) {
-                setRoundIdx((i) => i + 1);
-                setFeedback('idle');
-                setPickedId(null);
-              } else {
-                onFinish(3);
-              }
-            }}
-            className="shrink-0 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
-          >
-            {roundIdx + 1 < rounds.length
-              ? pickWorldText(UI_TEXT.nextCard, language)
-              : pickWorldText(UI_TEXT.finish, language)}
-          </button>
-        </div>
-      )}
+        )}
+
+        {feedback === 'correct' && (
+          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm sm:text-base font-bold text-emerald-950 text-center sm:text-left">
+              ✅ {round.explanation}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                if (roundIdx + 1 < rounds.length) {
+                  setRoundIdx((i) => i + 1);
+                  setFeedback('idle');
+                  setPickedId(null);
+                  setTriedWrong(false);
+                } else {
+                  const ratio = firstTryHits / Math.max(1, rounds.length);
+                  const stars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
+                  onFinish(
+                    stars,
+                    `${pickWorldText(UI_TEXT.firstTryLabel, language)}: ${firstTryHits} / ${rounds.length}`
+                  );
+                }
+              }}
+              className="shrink-0 min-h-[44px] px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors cursor-pointer"
+            >
+              {roundIdx + 1 < rounds.length
+                ? pickWorldText(UI_TEXT.nextCard, language)
+                : pickWorldText(UI_TEXT.finish, language)}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -1070,7 +1243,7 @@ function PicturePuzzleActivity({
   ageLevel: WorldAgeLevel;
   language: Language;
   seed: number;
-  onFinish: () => void;
+  onFinish: (swaps: number) => void;
 }) {
   const puzzle = useMemo(
     () => buildPicturePuzzle(categoryId, ageLevel, language, seed),
@@ -1084,7 +1257,7 @@ function PicturePuzzleActivity({
   const handleTileTap = (pos: number) => {
     if (selectedPos === null) {
       setSelectedPos(pos);
-      playGentleTone(480, 0.06);
+      playGentleTone(480, 60);
       return;
     }
     if (selectedPos === pos) {
@@ -1095,13 +1268,14 @@ function PicturePuzzleActivity({
     const tmp = next[selectedPos];
     next[selectedPos] = next[pos];
     next[pos] = tmp;
+    const nextSwaps = swaps + 1;
     setOrder(next);
     setSelectedPos(null);
-    setSwaps((s) => s + 1);
-    playGentleTone(600, 0.09);
+    setSwaps(nextSwaps);
+    playGentleTone(600, 90);
 
     if (next.every((tileIdx, idx) => tileIdx === idx)) {
-      setTimeout(() => onFinish(), 450);
+      setTimeout(() => onFinish(nextSwaps), 450);
     }
   };
 

@@ -4,7 +4,7 @@
  * generators and unit tests can verify visual uniqueness directly.
  */
 export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
-  // Fruits (23)
+  // Fruits (36)
   'fruit-guava',
   'fruit-papaya',
   'fruit-pomegranate',
@@ -28,8 +28,21 @@ export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
   'fruit-passionfruit',
   'fruit-tamarind',
   'fruit-pomelo',
+  'fruit-rambutan',
+  'fruit-mangosteen',
+  'fruit-persimmon',
+  'fruit-cranberry',
+  'fruit-grapefruit',
+  'fruit-tangerine',
+  'fruit-rose-apple',
+  'fruit-water-apple',
+  'fruit-elephant-apple',
+  'fruit-karonda',
+  'fruit-phalsa',
+  'fruit-longan',
+  'fruit-honeydew',
 
-  // Vegetables (24)
+  // Vegetables (36)
   'veg-cauliflower',
   'veg-spinach',
   'veg-okra',
@@ -54,8 +67,20 @@ export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
   'veg-snake-gourd',
   'veg-ivy-gourd',
   'veg-amaranth',
+  'veg-asparagus',
+  'veg-artichoke',
+  'veg-leek',
+  'veg-yam',
+  'veg-lotus-stem',
+  'veg-spiny-gourd',
+  'veg-bamboo-shoot',
+  'veg-brussels-sprouts',
+  'veg-broad-beans',
+  'veg-bok-choy',
+  'veg-parsnip',
+  'veg-malabar-spinach',
 
-  // Insects (17)
+  // Insects & Small Creatures (42)
   'insect-dragonfly',
   'insect-cricket',
   'insect-firefly',
@@ -73,6 +98,31 @@ export const CUSTOM_WORLD_ARTWORK_IDS: ReadonlySet<string> = new Set([
   'insect-stag-beetle',
   'insect-silverfish',
   'insect-stick-insect',
+  'insect-monarch-butterfly',
+  'insect-swallowtail-butterfly',
+  'insect-blue-morpho',
+  'insect-atlas-moth',
+  'insect-luna-moth',
+  'insect-carpenter-bee',
+  'insect-weaver-ant',
+  'insect-leafcutter-ant',
+  'insect-hornet',
+  'insect-damselfly',
+  'insect-crimson-dragonfly',
+  'insect-green-darner',
+  'insect-rhinoceros-beetle',
+  'insect-jewel-beetle',
+  'insect-yellow-ladybird',
+  'insect-tortoise-beetle',
+  'insect-katydid',
+  'insect-mole-cricket',
+  'insect-leaf-insect',
+  'insect-woolly-bear',
+  'arachnid-garden-spider',
+  'arachnid-jumping-spider',
+  'creature-garden-snail',
+  'creature-earthworm',
+  'creature-millipede',
 
   // Seasons & Weather (2)
   'season-varsha',

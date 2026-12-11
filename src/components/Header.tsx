@@ -2,6 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Globe, Menu, User, X } from 'lucide-react';
 import { Language, LocalizedText, tText, ViewId } from '../types/learning';
 import { TRANSLATIONS } from '../i18n/translations';
+import { WORLD_TOTAL_ITEMS_COUNT } from '../data/worldExplorer/categoriesMeta';
+
+const EASTERN_NAGARI_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+const WORLD_TOTAL_EASTERN_NAGARI = String(WORLD_TOTAL_ITEMS_COUNT).replace(
+  /[0-9]/g,
+  (d) => EASTERN_NAGARI_DIGITS[Number(d)]
+);
 
 interface HeaderProps {
   currentView: ViewId;
@@ -75,10 +82,10 @@ const STUDIO_NAV_ITEMS: {
       bn: 'আমার জগৎ এক্সপ্লোরার',
     },
     shortDesc: {
-      en: '7 worlds, 287 items & 10 activities',
-      hi: '7 विषय, 287 शब्द व 10 गतिविधियाँ',
-      as: '৭টা জগত, ২৮৭টা বিষয় আৰু ১০টা খেল',
-      bn: '৭টি জগৎ, ২৮৭টি বিষয় ও ১০টি অ্যাক্টিভিটি',
+      en: `7 worlds, ${WORLD_TOTAL_ITEMS_COUNT} items & 10 activities`,
+      hi: `7 विषय, ${WORLD_TOTAL_ITEMS_COUNT} शब्द व 10 गतिविधियाँ`,
+      as: `৭টা জগত, ${WORLD_TOTAL_EASTERN_NAGARI}টা বিষয় আৰু ১০টা খেল`,
+      bn: `৭টি জগৎ, ${WORLD_TOTAL_EASTERN_NAGARI}টি বিষয় ও ১০টি অ্যাক্টিভিটি`,
     },
   },
   {

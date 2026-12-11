@@ -416,9 +416,9 @@ export function buildQuizRounds(
     } else if (categoryId === 'insects' && target.habitat) {
       const q: WorldLanguageText = {
         en: `Which creature matches this clue? "${pickWorldText(target.fact, language)}"`,
-        hi: `यह किस कीट के बारे में सही है? "${pickWorldText(target.fact, language)}"`,
-        as: `এই তথ্য কোনটো পোক-পতংগৰ? "${pickWorldText(target.fact, language)}"`,
-        bn: `এই তথ্যটি কোন পোকার? "${pickWorldText(target.fact, language)}"`,
+        hi: `यह संकेत किस छोटे जीव के बारे में सही है? "${pickWorldText(target.fact, language)}"`,
+        as: `এই তথ্য কোনটো সৰু জীৱৰ বিষয়ে শুদ্ধ? "${pickWorldText(target.fact, language)}"`,
+        bn: `এই তথ্যটি কোন ছোট জীবের সম্পর্কে সঠিক? "${pickWorldText(target.fact, language)}"`,
       };
       prompt = pickWorldText(q, language);
       options = seededShuffle([target, ...distractors], seed + idx * 13).map((o) => ({

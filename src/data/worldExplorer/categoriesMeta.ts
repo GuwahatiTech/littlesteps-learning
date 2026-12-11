@@ -1,6 +1,6 @@
 import { WorldCategoryMeta } from '../../types/worldExplorer';
 
-export const WORLD_TOTAL_ITEMS_COUNT = 287;
+export const WORLD_TOTAL_ITEMS_COUNT = 337;
 
 export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
   {
@@ -18,10 +18,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'ফল ও সবজি',
     },
     description: {
-      en: 'Explore 42 fruits and 42 vegetables with colours, shapes, sorting and tasty facts.',
-      hi: '42 फलों और 42 सब्जियों के रंग, आकार और मजेदार तथ्य जानें।',
-      as: '৪২টা ফল আৰু ৪২টা পাচলিৰ ৰং, আকৃতি আৰু আমোদজনক তথ্য শিকক।',
-      bn: '৪২টি ফল ও ৪২টি সবজির রঙ, আকার, বাছাই ও মজার তথ্য জানো।',
+      en: 'Explore 55 fruits and 54 vegetables with colours, shapes, sorting and tasty facts.',
+      hi: '55 फलों और 54 सब्जियों के रंग, आकार और मजेदार तथ्य जानें।',
+      as: '৫৫টা ফল আৰু ৫৪টা পাচলিৰ ৰং, আকৃতি আৰু আমোদজনক তথ্য শিকক।',
+      bn: '৫৫টি ফল ও ৫৪টি সবজির রঙ, আকার, বাছাই ও মজার তথ্য জানো।',
     },
     badgeEmoji: '🥭',
     bgClass: 'bg-amber-50/90',
@@ -55,10 +55,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'পোকামাকড়',
     },
     description: {
-      en: 'Discover 28 insects, body parts, habitats, life cycles and helpful vs harmful roles.',
-      hi: '28 कीटों के शरीर के अंग, आवास, जीवन चक्र और उपयोगी-हानिकारक भूमिका जानें।',
-      as: '২৮টা পোক-পতংগৰ অংগ, বাসস্থান, জীৱন চক্ৰ আৰু উপকাৰী-অপকাৰী দিশ শিকক।',
-      bn: '২৮টি পোকামাকড়ের অঙ্গ, বাসস্থান, জীবনচক্র ও উপকারী-ক্ষতিকর দিক জানো।',
+      en: 'Discover 53 insects, arachnids & small creatures with colours, body parts, habitats, life cycles and roles.',
+      hi: '53 कीट, अरैक्निड और छोटे जीवों के रंग, शरीर के अंग, आवास, जीवन चक्र और भूमिका जानें।',
+      as: '৫৩টা পোক-পতংগ, এৰেকনিড আৰু সৰু জীৱৰ ৰং, অংগ, বাসস্থান, জীৱন চক্ৰ আৰু ভূমিকা শিকক।',
+      bn: '৫৩টি পোকামাকড়, অ্যারাকনিড ও ছোট জীবের রঙ, অঙ্গ, বাসস্থান, জীবনচক্র ও ভূমিকা জানো।',
     },
     badgeEmoji: '🦋',
     bgClass: 'bg-emerald-50/90',
@@ -68,7 +68,7 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       {
         id: 'helpful',
         emoji: '🐝',
-        label: { en: 'Helpful Insects', hi: 'उपयोगी कीट', as: 'উপকাৰী পোক', bn: 'উপকারী পোকা' },
+        label: { en: 'Helpful Creatures', hi: 'उपयोगी जीव', as: 'উপকাৰী জীৱ', bn: 'উপকারী জীব' },
       },
       {
         id: 'harmful',

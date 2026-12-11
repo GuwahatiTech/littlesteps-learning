@@ -119,6 +119,42 @@ const COPY: Record<string, WorldLanguageText> = {
   },
   helpfulInsect: { en: 'Helpful Insect', hi: 'उपयोगी कीट', as: 'উপকাৰী পোক', bn: 'উপকারী পোকা' },
   harmfulInsect: { en: 'Harmful Insect', hi: 'हानिकारक कीट', as: 'অপকাৰী পোক', bn: 'ক্ষতিকর পোকা' },
+  helpfulArachnid: {
+    en: 'Arachnid (Not an Insect) · Helpful',
+    hi: 'अरैक्निड (कीट नहीं) · उपयोगी',
+    as: 'এৰেকনিড (পোক নহয়) · উপকাৰী',
+    bn: 'অ্যারাকনিড (পোকা নয়) · উপকারী',
+  },
+  helpfulSmallCreature: {
+    en: 'Small Creature · Helpful',
+    hi: 'छोटा जीव · उपयोगी',
+    as: 'সৰু জীৱ · উপকাৰী',
+    bn: 'ছোট জীব · উপকারী',
+  },
+  creatureGroupLabel: {
+    en: 'Creature Group',
+    hi: 'जीव वर्ग',
+    as: 'জীৱৰ শ্ৰেণী',
+    bn: 'জীবের শ্রেণি',
+  },
+  groupInsect: {
+    en: 'Insect (6 legs)',
+    hi: 'कीट (6 पैर)',
+    as: 'পোক-পতংগ (৬খন ঠেং)',
+    bn: 'পোকা / পতঙ্গ (৬টি পা)',
+  },
+  groupArachnid: {
+    en: 'Arachnid (8 legs — not an insect!)',
+    hi: 'अरैक्निड (8 पैर — यह कीट नहीं है!)',
+    as: 'এৰেকনিড (৮খন ঠেং — পোক নহয়!)',
+    bn: 'অ্যারাকনিড (৮টি পা — এটি পোকা নয়!)',
+  },
+  groupSmallCreature: {
+    en: 'Small Garden Creature (not an insect)',
+    hi: 'बगीचे का छोटा जीव (कीट नहीं)',
+    as: 'বাগিচাৰ সৰু জীৱ (পোক নহয়)',
+    bn: 'বাগানের ছোট জীব (পোকা নয়)',
+  },
   fourLanguagesHeading: {
     en: 'In All 4 Languages',
     hi: 'सभी 4 भाषाओं में नाम',
@@ -440,14 +476,20 @@ export function MyWorldExplorer({
                         {item.insectRole && (
                           <p
                             className={`text-xs font-bold ${
-                              item.insectRole === 'helpful'
-                                ? 'text-emerald-700'
-                                : 'text-rose-700'
+                              item.creatureClass === 'arachnid'
+                                ? 'text-violet-700'
+                                : item.insectRole === 'helpful'
+                                  ? 'text-emerald-700'
+                                  : 'text-rose-700'
                             }`}
                           >
-                            {item.insectRole === 'helpful'
-                              ? pickWorldText(COPY.helpfulInsect, language)
-                              : pickWorldText(COPY.harmfulInsect, language)}
+                            {item.creatureClass === 'arachnid'
+                              ? pickWorldText(COPY.helpfulArachnid, language)
+                              : item.creatureClass === 'small-creature'
+                                ? pickWorldText(COPY.helpfulSmallCreature, language)
+                                : item.insectRole === 'helpful'
+                                  ? pickWorldText(COPY.helpfulInsect, language)
+                                  : pickWorldText(COPY.harmfulInsect, language)}
                           </p>
                         )}
                         {item.safetyLevel && (
@@ -615,6 +657,19 @@ export function MyWorldExplorer({
 
                 {/* Category-Specific Educational Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  {selectedItem.creatureClass && (
+                    <DetailRow
+                      label={pickWorldText(COPY.creatureGroupLabel, language)}
+                      value={pickWorldText(
+                        selectedItem.creatureClass === 'arachnid'
+                          ? COPY.groupArachnid
+                          : selectedItem.creatureClass === 'small-creature'
+                            ? COPY.groupSmallCreature
+                            : COPY.groupInsect,
+                        language
+                      )}
+                    />
+                  )}
                   {selectedItem.colorName && (
                     <DetailRow
                       label={pickWorldText(COPY.colourLabel, language)}

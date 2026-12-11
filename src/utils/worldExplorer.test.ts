@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   AGE_LEVEL_META,
   ALL_WORLD_ITEMS,
@@ -255,11 +257,11 @@ test('Local progress helpers update stars, explored items and completed activiti
 
 test('Phase 2A regression: lightweight WORLD_TOTAL_ITEMS_COUNT stays in sync with ALL_WORLD_ITEMS', () => {
   assert.equal(WORLD_TOTAL_ITEMS_COUNT, ALL_WORLD_ITEMS.length);
-  assert.equal(ALL_WORLD_ITEMS.length, 287);
+  assert.equal(ALL_WORLD_ITEMS.length, 337);
 });
 
 test('Phase 2A regression: zero generic placeholder emojis and zero duplicate visual keys inside any World Explorer category', () => {
-  const genericPlaceholderEmojis = new Set(['🔴', '🟢', '🟣', '🟤', '🟠', '✨']);
+  const genericPlaceholderEmojis = new Set(['🔴', '🟢', '🟣', '🟤', '🟠', '🟡', '⚪', '✨']);
 
   for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
     assert.ok(
@@ -448,4 +450,208 @@ test('Phase 2A regression: Assamese script uses ৰ (U+09F0) instead of Bengali 
   const bnPuzzle78 = buildPicturePuzzle('animals', '7-8', 'bn');
   assert.ok(bnPuzzle78.clue.includes('৯') && !/[0-9]/.test(bnPuzzle78.clue));
 });
+
+test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique visuals, 1-to-1 SVG artwork, and authentic 4-language data', () => {
+  const BATCH_1_IDS = [
+    // 13 new fruits
+    'fruit-rambutan',
+    'fruit-mangosteen',
+    'fruit-persimmon',
+    'fruit-cranberry',
+    'fruit-grapefruit',
+    'fruit-tangerine',
+    'fruit-rose-apple',
+    'fruit-water-apple',
+    'fruit-elephant-apple',
+    'fruit-karonda',
+    'fruit-phalsa',
+    'fruit-longan',
+    'fruit-honeydew',
+    // 12 new vegetables
+    'veg-asparagus',
+    'veg-artichoke',
+    'veg-leek',
+    'veg-yam',
+    'veg-lotus-stem',
+    'veg-spiny-gourd',
+    'veg-bamboo-shoot',
+    'veg-brussels-sprouts',
+    'veg-broad-beans',
+    'veg-bok-choy',
+    'veg-parsnip',
+    'veg-malabar-spinach',
+  ];
+
+  assert.equal(BATCH_1_IDS.length, 25);
+
+  const produce = WORLD_ITEMS_BY_CATEGORY['fruits-vegetables'];
+  const fruits = produce.filter((i) => i.subgroup === 'fruit');
+  const veggies = produce.filter((i) => i.subgroup === 'vegetable');
+  assert.equal(fruits.length, 55, `Expected 55 fruits after Batch 1, found ${fruits.length}`);
+  assert.equal(veggies.length, 54, `Expected 54 vegetables after Batch 1, found ${veggies.length}`);
+  assert.equal(produce.length, 109, `Expected 109 total Fruits & Vegetables, found ${produce.length}`);
+  assert.equal(ALL_WORLD_ITEMS.length, 337);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 337);
+
+  const BENGALI_RA = '\u09B0';
+  const produceById = new Map(produce.map((i) => [i.id, i]));
+  const batchVisualKeys = new Set<string>();
+
+  for (const id of BATCH_1_IDS) {
+    const item = produceById.get(id);
+    assert.ok(item, `Missing Batch 1 item "${id}"`);
+    assert.ok(hasCustomWorldArtwork(id), `Batch 1 item "${id}" must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+    assertNativeFourLanguages(item.name, `${id}.name`);
+    assertNativeFourLanguages(item.fact, `${id}.fact`);
+    assert.ok(item.colorName, `${id} must define colorName`);
+    assert.ok(item.shapeName, `${id} must define shapeName`);
+    assertNativeFourLanguages(item.colorName, `${id}.colorName`);
+    assertNativeFourLanguages(item.shapeName, `${id}.shapeName`);
+    assert.ok(!item.name.as.includes(BENGALI_RA), `${id}.name.as contains Bengali ra (র)`);
+    assert.ok(!item.fact.as.includes(BENGALI_RA), `${id}.fact.as contains Bengali ra (র)`);
+    assert.ok(!item.colorName.as.includes(BENGALI_RA), `${id}.colorName.as contains Bengali ra (র)`);
+    assert.ok(!item.shapeName.as.includes(BENGALI_RA), `${id}.shapeName.as contains Bengali ra (র)`);
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+  assert.equal(batchVisualKeys.size, 25, 'All 25 Batch 1 items must have distinct visual keys');
+
+  // Verify 1-to-1 parity between CUSTOM_WORLD_ARTWORK_IDS and switch cases in WorldItemArtwork.tsx
+  const artworkSource = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/worldExplorer/WorldItemArtwork.tsx'),
+    'utf8'
+  );
+  const caseMatches = [...artworkSource.matchAll(/case\s+'([^']+)':/g)].map((m) => m[1]);
+  const caseSet = new Set(caseMatches);
+  assert.equal(caseSet.size, caseMatches.length, 'Duplicate SVG case branch detected in WorldItemArtwork.tsx');
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 120, 'Expected 120 custom artwork IDs after Batch 2');
+  assert.equal(caseSet.size, CUSTOM_WORLD_ARTWORK_IDS.size, 'WorldItemArtwork.tsx cases must match CUSTOM_WORLD_ARTWORK_IDS count');
+  for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
+    assert.ok(caseSet.has(id), `WorldItemArtwork.tsx is missing SVG case for "${id}"`);
+  }
+
+  // Verify no duplicate English names inside Fruits & Vegetables
+  const lowerEnNames = produce.map((i) => i.name.en.trim().toLowerCase());
+  assert.equal(new Set(lowerEnNames).size, produce.length, 'Duplicate English fruit/vegetable name detected');
+});
+
+test('Phase 2B Batch 2 regression: 25 new Insects & Small Creatures have unique visuals, arachnid accuracy, and authentic 4-language data', () => {
+  const BATCH_2_IDS = [
+    // Butterflies & Moths (5)
+    'insect-monarch-butterfly',
+    'insect-swallowtail-butterfly',
+    'insect-blue-morpho',
+    'insect-atlas-moth',
+    'insect-luna-moth',
+    // Bees, Ants & Wasps (4)
+    'insect-carpenter-bee',
+    'insect-weaver-ant',
+    'insect-leafcutter-ant',
+    'insect-hornet',
+    // Dragonflies & Damselflies (3)
+    'insect-damselfly',
+    'insect-crimson-dragonfly',
+    'insect-green-darner',
+    // Beetles & Ladybirds (4)
+    'insect-rhinoceros-beetle',
+    'insect-jewel-beetle',
+    'insect-yellow-ladybird',
+    'insect-tortoise-beetle',
+    // Grasshoppers, Crickets & Leaf Mimics (3)
+    'insect-katydid',
+    'insect-mole-cricket',
+    'insect-leaf-insect',
+    // Caterpillars, Arachnids & Small Creatures (6)
+    'insect-woolly-bear',
+    'arachnid-garden-spider',
+    'arachnid-jumping-spider',
+    'creature-garden-snail',
+    'creature-earthworm',
+    'creature-millipede',
+  ];
+
+  assert.equal(BATCH_2_IDS.length, 25);
+
+  const creatures = WORLD_ITEMS_BY_CATEGORY.insects;
+  assert.equal(creatures.length, 53, `Expected 53 Insects & Small Creatures after Batch 2, found ${creatures.length}`);
+  assert.equal(ALL_WORLD_ITEMS.length, 337);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 337);
+
+  const BENGALI_RA = '\u09B0';
+  const byId = new Map(creatures.map((i) => [i.id, i]));
+  const batchVisualKeys = new Set<string>();
+
+  for (const id of BATCH_2_IDS) {
+    const item = byId.get(id);
+    assert.ok(item, `Missing Batch 2 item "${id}"`);
+    assert.ok(hasCustomWorldArtwork(id), `Batch 2 item "${id}" must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+    assertNativeFourLanguages(item.name, `${id}.name`);
+    assertNativeFourLanguages(item.fact, `${id}.fact`);
+    assert.ok(item.colorName, `${id} must define colorName`);
+    assert.ok(item.shapeName, `${id} must define shapeName`);
+    assert.ok(item.bodyParts, `${id} must define bodyParts`);
+    assert.ok(item.habitat, `${id} must define habitat`);
+    assert.ok(item.lifeCycle, `${id} must define lifeCycle`);
+    assertNativeFourLanguages(item.colorName, `${id}.colorName`);
+    assertNativeFourLanguages(item.shapeName, `${id}.shapeName`);
+    assertNativeFourLanguages(item.bodyParts, `${id}.bodyParts`);
+    assertNativeFourLanguages(item.habitat, `${id}.habitat`);
+    assertNativeFourLanguages(item.lifeCycle, `${id}.lifeCycle`);
+
+    for (const [fieldName, fieldVal] of [
+      ['name', item.name],
+      ['fact', item.fact],
+      ['colorName', item.colorName],
+      ['shapeName', item.shapeName],
+      ['bodyParts', item.bodyParts],
+      ['habitat', item.habitat],
+      ['lifeCycle', item.lifeCycle],
+    ] as const) {
+      assert.ok(
+        !fieldVal.as.includes(BENGALI_RA),
+        `${id}.${fieldName}.as contains Bengali ra (র): "${fieldVal.as}"`
+      );
+    }
+
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+  assert.equal(batchVisualKeys.size, 25, 'All 25 Batch 2 items must have distinct visual keys');
+
+  // Verify spiders are strictly classified as arachnids (NEVER insects)
+  const spiders = creatures.filter((item) => item.name.en.toLowerCase().includes('spider'));
+  assert.equal(spiders.length, 2, 'Expected 2 spider arachnid entries');
+  for (const spider of spiders) {
+    assert.equal(spider.creatureClass, 'arachnid', `${spider.id} must be labelled as arachnid, never insect`);
+    assert.ok(
+      spider.fact.en.toLowerCase().includes('arachnid') && spider.fact.en.toLowerCase().includes('not insect'),
+      `${spider.id} fact must clearly explain that spiders are arachnids and not insects`
+    );
+  }
+
+  // Verify non-insect small creatures are properly classified
+  for (const scId of ['creature-garden-snail', 'creature-earthworm', 'creature-millipede']) {
+    const sc = byId.get(scId);
+    assert.equal(sc?.creatureClass, 'small-creature', `${scId} must be labelled as small-creature`);
+  }
+
+  // Verify no duplicate English names inside Insects & Small Creatures
+  const lowerEnNames = creatures.map((i) => i.name.en.trim().toLowerCase());
+  assert.equal(new Set(lowerEnNames).size, creatures.length, 'Duplicate English creature name detected');
+
+  // Verify 10 interactive activities run cleanly with the expanded 53-item pool across all 4 languages
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    const flashcards = buildFlashcards('insects', '7-8', 11);
+    assert.equal(flashcards.length, 53);
+    const quiz = buildQuizRounds('insects', '5-6', lang, 71);
+    assert.ok(quiz.length >= 6);
+    const sorting = buildSortingRound('insects', '5-6', lang, 89);
+    assert.equal(sorting.buckets.length, 2);
+    assert.ok(sorting.cards.length >= 8);
+  }
+});
+
+
 

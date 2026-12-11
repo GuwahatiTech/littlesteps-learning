@@ -55,6 +55,7 @@ export interface WorldLearningItem {
   habitat?: WorldLanguageText;
   lifeCycle?: WorldLanguageText;
   insectRole?: 'helpful' | 'harmful';
+  creatureClass?: 'insect' | 'arachnid' | 'small-creature';
   clothing?: WorldLanguageText;
   activities?: WorldLanguageText;
   natureChange?: WorldLanguageText;

@@ -1418,6 +1418,501 @@ function renderCustomSvg(itemId: string): React.ReactNode {
           <rect x="46.5" y="24" width="3" height="20" fill="#EF4444" />
         </>
       );
+
+    /* ========================== ANIMALS (30) ========================== */
+    case 'animal-yak':
+      return (
+        <>
+          <path d="M14 48 Q10 42 13 35" stroke="#57534E" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <ellipse cx="34" cy="37" rx="18" ry="13" fill="#57534E" stroke="#292524" strokeWidth="2" />
+          <path d="M17 44 Q22 52 27 46 Q32 52 37 46 Q42 52 47 45 L48 39 L17 39 Z" fill="#44403C" stroke="#292524" strokeWidth="1.6" />
+          <rect x="21" y="48" width="5" height="9" rx="2" fill="#292524" />
+          <rect x="39" y="48" width="5" height="9" rx="2" fill="#292524" />
+          <circle cx="45" cy="29" r="10" fill="#57534E" stroke="#292524" strokeWidth="2" />
+          <path d="M38 22 Q32 14 39 10" stroke="#FEF3C7" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+          <path d="M51 22 Q58 14 51 10" stroke="#FEF3C7" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+          <ellipse cx="47" cy="34" rx="6" ry="4.5" fill="#A8A29E" stroke="#292524" strokeWidth="1.5" />
+          <circle cx="42" cy="27" r="1.7" fill="#FFFBEB" />
+          <circle cx="49" cy="27" r="1.7" fill="#FFFBEB" />
+          <circle cx="45" cy="34" r="1.1" fill="#292524" />
+          <circle cx="49" cy="34" r="1.1" fill="#292524" />
+        </>
+      );
+    case 'animal-mithun':
+      return (
+        <>
+          <path d="M13 38 Q9 44 12 49" stroke="#292524" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          <ellipse cx="32" cy="35" rx="18" ry="12" fill="#292524" stroke="#0F172A" strokeWidth="2" />
+          <rect x="19" y="43" width="5" height="8" rx="1.5" fill="#292524" />
+          <rect x="27" y="43" width="5" height="8" rx="1.5" fill="#292524" />
+          <rect x="37" y="43" width="5" height="8" rx="1.5" fill="#292524" />
+          <rect x="43" y="43" width="5" height="8" rx="1.5" fill="#292524" />
+          <rect x="19" y="49" width="5" height="8" rx="1.5" fill="#F8FAFC" stroke="#475569" strokeWidth="1.2" />
+          <rect x="27" y="49" width="5" height="8" rx="1.5" fill="#F8FAFC" stroke="#475569" strokeWidth="1.2" />
+          <rect x="37" y="49" width="5" height="8" rx="1.5" fill="#F8FAFC" stroke="#475569" strokeWidth="1.2" />
+          <rect x="43" y="49" width="5" height="8" rx="1.5" fill="#F8FAFC" stroke="#475569" strokeWidth="1.2" />
+          <circle cx="47" cy="27" r="9.5" fill="#334155" stroke="#0F172A" strokeWidth="2" />
+          <path d="M40 20 Q34 11 43 10" stroke="#E2E8F0" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+          <path d="M52 20 Q60 12 52 10" stroke="#E2E8F0" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+          <ellipse cx="49" cy="32" rx="5.5" ry="3.8" fill="#94A3B8" stroke="#0F172A" strokeWidth="1.4" />
+          <circle cx="44" cy="25" r="1.6" fill="#FFFFFF" />
+          <circle cx="51" cy="25" r="1.6" fill="#FFFFFF" />
+        </>
+      );
+    case 'animal-mule':
+      return (
+        <>
+          <path d="M13 37 Q9 43 11 50" stroke="#451A03" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          <ellipse cx="30" cy="38" rx="16" ry="10" fill="#B45309" stroke="#78350F" strokeWidth="2" />
+          <path d="M38 33 L44 21 L50 24 L44 37 Z" fill="#B45309" stroke="#78350F" strokeWidth="1.8" />
+          <path d="M38 30 L42 20" stroke="#451A03" strokeWidth="3.2" strokeLinecap="round" />
+          <rect x="18" y="45" width="4.5" height="12" rx="2" fill="#92400E" stroke="#78350F" strokeWidth="1.4" />
+          <rect x="26" y="45" width="4.5" height="12" rx="2" fill="#92400E" stroke="#78350F" strokeWidth="1.4" />
+          <rect x="36" y="45" width="4.5" height="12" rx="2" fill="#92400E" stroke="#78350F" strokeWidth="1.4" />
+          <rect x="42" y="45" width="4.5" height="12" rx="2" fill="#92400E" stroke="#78350F" strokeWidth="1.4" />
+          <ellipse cx="43" cy="12" rx="2.6" ry="8" transform="rotate(-15 43 12)" fill="#B45309" stroke="#78350F" strokeWidth="1.8" />
+          <ellipse cx="50" cy="12" rx="2.6" ry="8" transform="rotate(14 50 12)" fill="#B45309" stroke="#78350F" strokeWidth="1.8" />
+          <ellipse cx="49" cy="23" rx="8" ry="6" fill="#B45309" stroke="#78350F" strokeWidth="1.8" />
+          <ellipse cx="55" cy="25" rx="4.2" ry="3.6" fill="#FEF3C7" stroke="#78350F" strokeWidth="1.4" />
+          <circle cx="48" cy="21" r="1.6" fill="#1E293B" />
+        </>
+      );
+    case 'animal-pigeon':
+      return (
+        <>
+          <path d="M12 43 L22 39 L19 47 Z" fill="#475569" stroke="#334155" strokeWidth="1.6" />
+          <ellipse cx="33" cy="39" rx="15" ry="11" fill="#94A3B8" stroke="#475569" strokeWidth="2" />
+          <path d="M23 37 Q33 31 44 38 Q35 45 23 41 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="1.6" />
+          <line x1="27" y1="38" x2="39" y2="39" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+          <path d="M39 24 Q46 25 45 34 Q38 35 37 28 Z" fill="#34D399" opacity="0.85" />
+          <circle cx="44" cy="22" r="7.5" fill="#94A3B8" stroke="#475569" strokeWidth="2" />
+          <polygon points="51,21 57,23 51,25" fill="#F59E0B" stroke="#B45309" strokeWidth="1.2" />
+          <circle cx="46" cy="21" r="1.7" fill="#1E293B" />
+          <path d="M30 49 L30 56 M27 56 L33 56 M38 49 L38 56 M35 56 L41 56" stroke="#F43F5E" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-canary':
+      return (
+        <>
+          <line x1="12" y1="52" x2="52" y2="52" stroke="#92400E" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M13 42 L24 37 L20 46 Z" fill="#EAB308" stroke="#A16207" strokeWidth="1.8" />
+          <ellipse cx="33" cy="36" rx="14" ry="12" fill="#FDE047" stroke="#CA8A04" strokeWidth="2" />
+          <ellipse cx="30" cy="37" rx="8.5" ry="5.5" transform="rotate(-12 30 37)" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.6" />
+          <circle cx="43" cy="24" r="8" fill="#FEF08A" stroke="#CA8A04" strokeWidth="2" />
+          <polygon points="50,23 57,25 50,27" fill="#F97316" stroke="#C2410C" strokeWidth="1.2" />
+          <circle cx="45" cy="22.5" r="1.8" fill="#1E293B" />
+          <circle cx="47" cy="26" r="2" fill="#FDA4AF" opacity="0.65" />
+          <path d="M30 47 L30 52 M37 47 L37 52" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M51 14 L51 18 M51 14 L56 12 L56 16" stroke="#0EA5E9" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          <circle cx="50" cy="18" r="1.5" fill="#0EA5E9" />
+          <circle cx="55" cy="16" r="1.5" fill="#0EA5E9" />
+        </>
+      );
+    case 'animal-guinea-pig':
+      return (
+        <>
+          <ellipse cx="33" cy="38" rx="20" ry="14" fill="#FEF3C7" stroke="#92400E" strokeWidth="2.2" />
+          <path d="M18 31 Q28 24 34 33 Q28 44 16 40 Z" fill="#F59E0B" />
+          <path d="M36 25 Q48 25 51 35 Q43 39 36 33 Z" fill="#92400E" />
+          <ellipse cx="42" cy="26" rx="4" ry="5.5" transform="rotate(20 42 26)" fill="#78350F" stroke="#451A03" strokeWidth="1.5" />
+          <circle cx="47" cy="35" r="2.1" fill="#1E293B" />
+          <circle cx="47.6" cy="34.3" r="0.7" fill="#FFFFFF" />
+          <ellipse cx="52" cy="39" rx="2.4" ry="1.8" fill="#FB7185" />
+          <ellipse cx="22" cy="51" rx="4" ry="2.5" fill="#FDA4AF" stroke="#92400E" strokeWidth="1.4" />
+          <ellipse cx="42" cy="51" rx="4" ry="2.5" fill="#FDA4AF" stroke="#92400E" strokeWidth="1.4" />
+        </>
+      );
+    case 'animal-goose':
+      return (
+        <>
+          <ellipse cx="30" cy="43" rx="17" ry="10.5" fill="#FFFFFF" stroke="#64748B" strokeWidth="2" />
+          <path d="M21 41 Q31 36 40 42 Q32 48 21 45 Z" fill="#F1F5F9" stroke="#94A3B8" strokeWidth="1.5" />
+          <path d="M42 40 C44 31 44 23 46 17" stroke="#FFFFFF" strokeWidth="8.5" fill="none" strokeLinecap="round" />
+          <path d="M42 40 C44 31 44 23 46 17" stroke="#64748B" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <circle cx="46" cy="16" r="6.5" fill="#FFFFFF" stroke="#64748B" strokeWidth="2" />
+          <path d="M51 15 L59 17 L51 19.5 Z" fill="#F97316" stroke="#C2410C" strokeWidth="1.3" />
+          <circle cx="48" cy="15" r="1.5" fill="#1E293B" />
+          <path d="M26 53 L26 58 M23 58 L30 58 M35 53 L35 58 M32 58 L39 58" stroke="#F97316" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-quail':
+      return (
+        <>
+          <ellipse cx="32" cy="39" rx="15" ry="12" fill="#B45309" stroke="#78350F" strokeWidth="2" />
+          <ellipse cx="29" cy="40" rx="9" ry="6.5" fill="#D97706" stroke="#78350F" strokeWidth="1.5" />
+          <circle cx="26" cy="38" r="1.5" fill="#FEF3C7" />
+          <circle cx="32" cy="39" r="1.5" fill="#FEF3C7" />
+          <circle cx="29" cy="43" r="1.5" fill="#FEF3C7" />
+          <circle cx="36" cy="44" r="1.5" fill="#FEF3C7" />
+          <circle cx="44" cy="27" r="7.5" fill="#92400E" stroke="#78350F" strokeWidth="2" />
+          <path d="M45 20 Q47 12 52 13" stroke="#451A03" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <circle cx="52" cy="13" r="2.2" fill="#451A03" />
+          <polygon points="51,26 57,28 51,30" fill="#F59E0B" stroke="#78350F" strokeWidth="1.2" />
+          <circle cx="46" cy="25.5" r="1.6" fill="#FFFFFF" />
+          <circle cx="46.4" cy="25.5" r="0.9" fill="#0F172A" />
+          <path d="M29 50 L29 56 M36 50 L36 56" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-guinea-fowl':
+      return (
+        <>
+          <ellipse cx="30" cy="40" rx="17" ry="12.5" fill="#334155" stroke="#0F172A" strokeWidth="2" />
+          <circle cx="22" cy="36" r="1.6" fill="#F8FAFC" />
+          <circle cx="28" cy="34" r="1.6" fill="#F8FAFC" />
+          <circle cx="35" cy="35" r="1.6" fill="#F8FAFC" />
+          <circle cx="25" cy="41" r="1.6" fill="#F8FAFC" />
+          <circle cx="32" cy="41" r="1.6" fill="#F8FAFC" />
+          <circle cx="39" cy="41" r="1.6" fill="#F8FAFC" />
+          <circle cx="28" cy="46" r="1.6" fill="#F8FAFC" />
+          <circle cx="36" cy="46" r="1.6" fill="#F8FAFC" />
+          <circle cx="46" cy="25" r="7" fill="#BAE6FD" stroke="#0F172A" strokeWidth="1.8" />
+          <path d="M43 18 L47 11 L50 18 Z" fill="#B45309" stroke="#78350F" strokeWidth="1.4" />
+          <polygon points="52,24 58,26 52,28" fill="#F59E0B" stroke="#78350F" strokeWidth="1.2" />
+          <ellipse cx="51" cy="30" rx="2.2" ry="3.2" fill="#EF4444" />
+          <circle cx="48" cy="24" r="1.5" fill="#0F172A" />
+          <path d="M27 52 L27 57 M35 52 L35 57" stroke="#475569" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-alpaca':
+      return (
+        <>
+          <rect x="20" y="45" width="4.5" height="12" rx="2" fill="#FDE68A" stroke="#B45309" strokeWidth="1.5" />
+          <rect x="35" y="45" width="4.5" height="12" rx="2" fill="#FDE68A" stroke="#B45309" strokeWidth="1.5" />
+          <path d="M16 40 C13 33 19 29 24 31 C28 27 36 28 39 32 C45 31 47 38 43 43 C42 48 34 49 29 47 C23 49 16 46 16 40 Z" fill="#FFFBEB" stroke="#B45309" strokeWidth="2" />
+          <rect x="36" y="18" width="9" height="18" rx="4.5" fill="#FFFBEB" stroke="#B45309" strokeWidth="2" />
+          <ellipse cx="38" cy="11" rx="2" ry="5" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+          <ellipse cx="44" cy="11" rx="2" ry="5" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+          <circle cx="43" cy="19" r="7" fill="#FFFBEB" stroke="#B45309" strokeWidth="2" />
+          <circle cx="41" cy="14" r="3.5" fill="#FFFBEB" />
+          <circle cx="45" cy="18" r="1.6" fill="#1E293B" />
+          <ellipse cx="48" cy="21" rx="3" ry="2.2" fill="#FDE68A" />
+        </>
+      );
+    case 'animal-llama':
+      return (
+        <>
+          <rect x="17" y="44" width="4.5" height="13" rx="2" fill="#D97706" stroke="#78350F" strokeWidth="1.5" />
+          <rect x="24" y="44" width="4.5" height="13" rx="2" fill="#D97706" stroke="#78350F" strokeWidth="1.5" />
+          <rect x="35" y="44" width="4.5" height="13" rx="2" fill="#D97706" stroke="#78350F" strokeWidth="1.5" />
+          <rect x="41" y="44" width="4.5" height="13" rx="2" fill="#D97706" stroke="#78350F" strokeWidth="1.5" />
+          <ellipse cx="30" cy="38" rx="16" ry="9.5" fill="#F59E0B" stroke="#78350F" strokeWidth="2" />
+          <rect x="22" y="30" width="14" height="12" rx="2" fill="#0D9488" stroke="#115E59" strokeWidth="1.5" />
+          <line x1="22" y1="35" x2="36" y2="35" stroke="#FB7185" strokeWidth="2.5" />
+          <line x1="22" y1="39" x2="36" y2="39" stroke="#FDE047" strokeWidth="2" />
+          <rect x="39" y="17" width="8" height="21" rx="4" fill="#F59E0B" stroke="#78350F" strokeWidth="2" />
+          <path d="M40 16 Q37 8 42 7 Q43 12 43 16 Z" fill="#F59E0B" stroke="#78350F" strokeWidth="1.5" />
+          <path d="M46 16 Q49 8 45 7 Q44 12 44 16 Z" fill="#F59E0B" stroke="#78350F" strokeWidth="1.5" />
+          <ellipse cx="46" cy="19" rx="7" ry="5" fill="#FDE68A" stroke="#78350F" strokeWidth="1.8" />
+          <circle cx="46" cy="18" r="1.5" fill="#1E293B" />
+        </>
+      );
+    case 'animal-emu':
+      return (
+        <>
+          <ellipse cx="27" cy="36" rx="14" ry="11" fill="#78350F" stroke="#451A03" strokeWidth="2" />
+          <path d="M16 37 Q24 44 36 39" stroke="#92400E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <path d="M36 30 C39 24 39 18 41 13" stroke="#64748B" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+          <circle cx="42" cy="12" r="5" fill="#78350F" stroke="#451A03" strokeWidth="1.8" />
+          <polygon points="46,11 53,13 46,15" fill="#334155" />
+          <circle cx="43.5" cy="11.5" r="1.4" fill="#FDE047" />
+          <path d="M25 46 L23 58 M20 58 L27 58 M31 46 L33 58 M30 58 L37 58" stroke="#451A03" strokeWidth="2.4" strokeLinecap="round" />
+          <ellipse cx="48" cy="52" rx="5.5" ry="7" fill="#065F46" stroke="#064E3B" strokeWidth="1.8" />
+          <circle cx="46" cy="50" r="1.2" fill="#6EE7B7" opacity="0.7" />
+        </>
+      );
+    case 'animal-leopard':
+      return (
+        <>
+          <path d="M12 40 Q6 32 13 26" stroke="#F59E0B" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+          <ellipse cx="30" cy="39" rx="16" ry="10" fill="#FBBF24" stroke="#B45309" strokeWidth="2" />
+          <rect x="19" y="46" width="4.5" height="10" rx="2" fill="#FBBF24" stroke="#B45309" strokeWidth="1.5" />
+          <rect x="37" y="46" width="4.5" height="10" rx="2" fill="#FBBF24" stroke="#B45309" strokeWidth="1.5" />
+          <circle cx="24" cy="37" r="2.6" fill="none" stroke="#451A03" strokeWidth="1.6" />
+          <circle cx="32" cy="35" r="2.6" fill="none" stroke="#451A03" strokeWidth="1.6" />
+          <circle cx="37" cy="41" r="2.4" fill="none" stroke="#451A03" strokeWidth="1.6" />
+          <circle cx="28" cy="43" r="2.2" fill="none" stroke="#451A03" strokeWidth="1.6" />
+          <circle cx="42" cy="21" r="3" fill="#FBBF24" stroke="#B45309" strokeWidth="1.6" />
+          <circle cx="51" cy="21" r="3" fill="#FBBF24" stroke="#B45309" strokeWidth="1.6" />
+          <circle cx="46.5" cy="28" r="8.5" fill="#FBBF24" stroke="#B45309" strokeWidth="2" />
+          <ellipse cx="46.5" cy="32" rx="4.5" ry="3" fill="#FEF3C7" />
+          <circle cx="43.5" cy="26.5" r="1.5" fill="#15803D" />
+          <circle cx="49.5" cy="26.5" r="1.5" fill="#15803D" />
+          <polygon points="45,30 48,30 46.5,32" fill="#78350F" />
+        </>
+      );
+    case 'animal-cheetah':
+      return (
+        <>
+          <path d="M10 38 Q16 42 20 38" stroke="#EAB308" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+          <ellipse cx="32" cy="36" rx="15" ry="7.5" fill="#FDE047" stroke="#A16207" strokeWidth="2" />
+          <path d="M21 41 L16 55 M26 42 L24 55 M38 41 L43 55 M42 40 L48 54" stroke="#CA8A04" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="24" cy="35" r="1.5" fill="#1E293B" />
+          <circle cx="29" cy="33" r="1.5" fill="#1E293B" />
+          <circle cx="34" cy="36" r="1.5" fill="#1E293B" />
+          <circle cx="38" cy="33" r="1.5" fill="#1E293B" />
+          <circle cx="28" cy="38" r="1.5" fill="#1E293B" />
+          <circle cx="48" cy="25" r="7.5" fill="#FDE047" stroke="#A16207" strokeWidth="2" />
+          <circle cx="43" cy="19" r="2.6" fill="#FDE047" stroke="#A16207" strokeWidth="1.5" />
+          <circle cx="52" cy="19" r="2.6" fill="#FDE047" stroke="#A16207" strokeWidth="1.5" />
+          <circle cx="45.5" cy="24" r="1.4" fill="#0F172A" />
+          <circle cx="50.5" cy="24" r="1.4" fill="#0F172A" />
+          <path d="M45.5 25.5 L46.5 30 M50.5 25.5 L49.5 30" stroke="#0F172A" strokeWidth="1.6" strokeLinecap="round" />
+          <polygon points="46.8,27.5 49.2,27.5 48,29.2" fill="#0F172A" />
+        </>
+      );
+    case 'animal-sloth-bear':
+      return (
+        <>
+          <circle cx="21" cy="17" r="5" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <circle cx="43" cy="17" r="5" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <ellipse cx="32" cy="44" rx="17" ry="14" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <path d="M24 38 L32 47 L40 38" stroke="#FEF3C7" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="25" r="12" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <ellipse cx="32" cy="29" rx="6.5" ry="5" fill="#E7E5E4" stroke="#57534E" strokeWidth="1.4" />
+          <circle cx="27" cy="22" r="1.7" fill="#FFFFFF" />
+          <circle cx="37" cy="22" r="1.7" fill="#FFFFFF" />
+          <ellipse cx="32" cy="27.5" rx="2.6" ry="1.8" fill="#0F172A" />
+        </>
+      );
+    case 'animal-red-panda':
+      return (
+        <>
+          <path d="M12 46 Q6 36 16 32 Q22 30 24 37" stroke="#EA580C" strokeWidth="8" fill="none" strokeLinecap="round" />
+          <line x1="11" y1="39" x2="17" y2="41" stroke="#FEF3C7" strokeWidth="2.4" />
+          <line x1="14" y1="34" x2="19" y2="37" stroke="#FEF3C7" strokeWidth="2.4" />
+          <ellipse cx="34" cy="42" rx="14" ry="10.5" fill="#EA580C" stroke="#9A3412" strokeWidth="2" />
+          <ellipse cx="26" cy="52" rx="4" ry="2.6" fill="#451A03" />
+          <ellipse cx="42" cy="52" rx="4" ry="2.6" fill="#451A03" />
+          <polygon points="29,15 35,21 26,23" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.8" />
+          <polygon points="49,15 43,21 52,23" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.8" />
+          <circle cx="39" cy="27" r="10.5" fill="#EA580C" stroke="#9A3412" strokeWidth="2" />
+          <ellipse cx="33.5" cy="30" rx="3.5" ry="2.4" fill="#FFFFFF" />
+          <ellipse cx="44.5" cy="30" rx="3.5" ry="2.4" fill="#FFFFFF" />
+          <ellipse cx="39" cy="32" rx="4.2" ry="3" fill="#FFFBEB" />
+          <circle cx="35.5" cy="26" r="1.6" fill="#0F172A" />
+          <circle cx="42.5" cy="26" r="1.6" fill="#0F172A" />
+          <circle cx="39" cy="30.5" r="1.8" fill="#0F172A" />
+        </>
+      );
+    case 'animal-giant-panda':
+      return (
+        <>
+          <line x1="53" y1="14" x2="53" y2="54" stroke="#16A34A" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="56" cy="22" rx="4" ry="2" transform="rotate(-25 56 22)" fill="#4ADE80" />
+          <circle cx="20" cy="17" r="5" fill="#0F172A" />
+          <circle cx="40" cy="17" r="5" fill="#0F172A" />
+          <ellipse cx="30" cy="44" rx="15" ry="13" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2" />
+          <path d="M16 40 Q30 35 44 40 L44 47 Q30 43 16 47 Z" fill="#0F172A" />
+          <circle cx="30" cy="26" r="11.5" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2" />
+          <ellipse cx="25" cy="26" rx="3.8" ry="4.6" transform="rotate(-18 25 26)" fill="#0F172A" />
+          <ellipse cx="35" cy="26" rx="3.8" ry="4.6" transform="rotate(18 35 26)" fill="#0F172A" />
+          <circle cx="25.4" cy="25.3" r="1.2" fill="#FFFFFF" />
+          <circle cx="34.6" cy="25.3" r="1.2" fill="#FFFFFF" />
+          <ellipse cx="30" cy="30" rx="2.4" ry="1.6" fill="#0F172A" />
+          <ellipse cx="21" cy="54" rx="4.5" ry="3" fill="#0F172A" />
+          <ellipse cx="39" cy="54" rx="4.5" ry="3" fill="#0F172A" />
+        </>
+      );
+    case 'animal-kangaroo':
+      return (
+        <>
+          <path d="M22 47 Q10 49 7 42" stroke="#C2410C" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <ellipse cx="33" cy="40" rx="11" ry="14" fill="#EA580C" stroke="#9A3412" strokeWidth="2" />
+          <path d="M27 38 Q35 36 42 42 Q37 51 28 49 Z" fill="#FEF3C7" stroke="#9A3412" strokeWidth="1.5" />
+          <circle cx="36" cy="38" r="4" fill="#FDBA74" stroke="#9A3412" strokeWidth="1.3" />
+          <circle cx="37.2" cy="37.5" r="1" fill="#0F172A" />
+          <ellipse cx="35" cy="14" rx="2.5" ry="7" transform="rotate(-14 35 14)" fill="#EA580C" stroke="#9A3412" strokeWidth="1.6" />
+          <ellipse cx="42" cy="14" rx="2.5" ry="7" transform="rotate(14 42 14)" fill="#EA580C" stroke="#9A3412" strokeWidth="1.6" />
+          <ellipse cx="40" cy="23" rx="7.5" ry="5.5" fill="#EA580C" stroke="#9A3412" strokeWidth="1.8" />
+          <circle cx="42" cy="22" r="1.5" fill="#0F172A" />
+          <path d="M29 53 L26 57 L36 57 M38 53 L39 57 L47 57" stroke="#9A3412" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      );
+    case 'animal-koala':
+      return (
+        <>
+          <line x1="10" y1="54" x2="54" y2="34" stroke="#78350F" strokeWidth="5.5" strokeLinecap="round" />
+          <ellipse cx="52" cy="28" rx="5.5" ry="2.8" transform="rotate(-35 52 28)" fill="#22C55E" stroke="#15803D" strokeWidth="1.4" />
+          <circle cx="19" cy="24" r="7.5" fill="#94A3B8" stroke="#475569" strokeWidth="2" />
+          <circle cx="19" cy="24" r="4" fill="#F8FAFC" />
+          <circle cx="45" cy="24" r="7.5" fill="#94A3B8" stroke="#475569" strokeWidth="2" />
+          <circle cx="45" cy="24" r="4" fill="#F8FAFC" />
+          <ellipse cx="32" cy="43" rx="11" ry="10" fill="#94A3B8" stroke="#475569" strokeWidth="2" />
+          <ellipse cx="32" cy="44" rx="6" ry="6" fill="#F8FAFC" />
+          <circle cx="32" cy="26" r="11" fill="#CBD5E1" stroke="#475569" strokeWidth="2" />
+          <ellipse cx="32" cy="29" rx="3.4" ry="4.8" fill="#1E293B" />
+          <circle cx="26" cy="25" r="1.6" fill="#0F172A" />
+          <circle cx="38" cy="25" r="1.6" fill="#0F172A" />
+        </>
+      );
+    case 'animal-fox':
+      return (
+        <>
+          <path d="M14 48 C6 42 8 30 18 32 C22 33 23 41 20 47 Z" fill="#F97316" stroke="#9A3412" strokeWidth="2" />
+          <path d="M9 36 Q13 31 18 34 Q13 39 9 36 Z" fill="#FFFFFF" />
+          <ellipse cx="33" cy="43" rx="13" ry="10.5" fill="#F97316" stroke="#9A3412" strokeWidth="2" />
+          <ellipse cx="35" cy="46" rx="6" ry="6.5" fill="#FFFBEB" />
+          <polygon points="27,12 34,21 24,24" fill="#F97316" stroke="#9A3412" strokeWidth="1.8" />
+          <polygon points="49,12 42,21 52,24" fill="#F97316" stroke="#9A3412" strokeWidth="1.8" />
+          <polygon points="27,12 31,17 26,18" fill="#1E293B" />
+          <polygon points="49,12 45,17 50,18" fill="#1E293B" />
+          <path d="M25 25 Q38 17 51 25 L38 38 Z" fill="#F97316" stroke="#9A3412" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M26 27 L38 37 L50 27 Q44 31 38 31 Q32 31 26 27 Z" fill="#FFFFFF" />
+          <circle cx="33.5" cy="26" r="1.7" fill="#0F172A" />
+          <circle cx="42.5" cy="26" r="1.7" fill="#0F172A" />
+          <circle cx="38" cy="35.5" r="2" fill="#0F172A" />
+        </>
+      );
+    case 'animal-hippo':
+      return (
+        <>
+          <path d="M10 53 Q21 49 32 53 Q43 57 54 53" stroke="#38BDF8" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          <ellipse cx="32" cy="39" rx="19" ry="13" fill="#A78BFA" stroke="#5B21B6" strokeWidth="2" />
+          <circle cx="22" cy="18" r="3.6" fill="#A78BFA" stroke="#5B21B6" strokeWidth="1.8" />
+          <circle cx="42" cy="18" r="3.6" fill="#A78BFA" stroke="#5B21B6" strokeWidth="1.8" />
+          <circle cx="32" cy="26" r="11" fill="#A78BFA" stroke="#5B21B6" strokeWidth="2" />
+          <ellipse cx="32" cy="35" rx="13" ry="8.5" fill="#C4B5FD" stroke="#5B21B6" strokeWidth="2" />
+          <circle cx="26.5" cy="24" r="1.8" fill="#0F172A" />
+          <circle cx="37.5" cy="24" r="1.8" fill="#0F172A" />
+          <ellipse cx="26.5" cy="33" rx="1.8" ry="2.2" fill="#4C1D95" />
+          <ellipse cx="37.5" cy="33" rx="1.8" ry="2.2" fill="#4C1D95" />
+          <rect x="25" y="41" width="3.5" height="3.8" rx="1" fill="#FFFFFF" stroke="#5B21B6" strokeWidth="1.1" />
+          <rect x="35.5" y="41" width="3.5" height="3.8" rx="1" fill="#FFFFFF" stroke="#5B21B6" strokeWidth="1.1" />
+        </>
+      );
+    case 'animal-gharial':
+      return (
+        <>
+          <path d="M8 50 Q20 46 32 50 Q44 54 56 50" stroke="#38BDF8" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M8 38 Q18 32 32 34 L42 35 L42 43 L28 44 Q16 44 8 38 Z" fill="#4ADE80" stroke="#15803D" strokeWidth="2" />
+          <rect x="40" y="36" width="17" height="4.5" rx="2.2" fill="#4ADE80" stroke="#15803D" strokeWidth="1.8" />
+          <circle cx="56" cy="37.8" r="2.6" fill="#22C55E" stroke="#15803D" strokeWidth="1.5" />
+          <path d="M18 34 L21 30 L24 33 L28 30 L31 33 L35 30 L38 34" stroke="#15803D" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+          <circle cx="39" cy="34.5" r="2.2" fill="#FEF08A" stroke="#15803D" strokeWidth="1.3" />
+          <circle cx="39.3" cy="34.5" r="1" fill="#0F172A" />
+          <path d="M23 44 L21 48 M35 44 L37 48" stroke="#15803D" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-rohu-fish':
+      return (
+        <>
+          <polygon points="10,23 20,34 10,45 15,34" fill="#FB7185" stroke="#BE123C" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M27 24 Q35 16 41 25" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.6" />
+          <path d="M29 44 Q35 50 39 43" fill="#FDA4AF" stroke="#BE123C" strokeWidth="1.6" />
+          <ellipse cx="36" cy="34" rx="19" ry="11.5" fill="#CBD5E1" stroke="#475569" strokeWidth="2" />
+          <path d="M20 31 Q36 22 53 31" fill="#94A3B8" opacity="0.7" />
+          <path d="M27 32 Q29 34 27 36 M33 31 Q35 34 33 37 M39 32 Q41 34 39 36" stroke="#64748B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M44 27 Q42 34 44 41" stroke="#475569" strokeWidth="1.8" fill="none" />
+          <circle cx="48.5" cy="32" r="2.1" fill="#0F172A" />
+          <circle cx="49" cy="31.3" r="0.7" fill="#FFFFFF" />
+          <circle cx="56" cy="22" r="2" fill="#BAE6FD" stroke="#0284C7" strokeWidth="1.2" />
+          <circle cx="58" cy="16" r="1.4" fill="#BAE6FD" stroke="#0284C7" strokeWidth="1.2" />
+        </>
+      );
+    case 'animal-clownfish':
+      return (
+        <>
+          <ellipse cx="14" cy="34" rx="6" ry="9" fill="#F97316" stroke="#1E293B" strokeWidth="2" />
+          <path d="M26 23 Q34 14 42 23" fill="#FB923C" stroke="#1E293B" strokeWidth="2" />
+          <ellipse cx="36" cy="34" rx="18" ry="12" fill="#F97316" stroke="#1E293B" strokeWidth="2" />
+          <path d="M24 25 Q27 34 24 43" stroke="#FFFFFF" strokeWidth="4.5" fill="none" />
+          <path d="M22 25 Q25 34 22 43 M26 25 Q29 34 26 43" stroke="#1E293B" strokeWidth="1.3" fill="none" />
+          <path d="M35 22 Q38 34 35 46" stroke="#FFFFFF" strokeWidth="5.2" fill="none" />
+          <path d="M32.5 22 Q35.5 34 32.5 46 M37.5 22 Q40.5 34 37.5 46" stroke="#1E293B" strokeWidth="1.4" fill="none" />
+          <path d="M45 25 Q47 34 45 43" stroke="#FFFFFF" strokeWidth="3.8" fill="none" />
+          <circle cx="49" cy="32" r="2.2" fill="#0F172A" />
+          <circle cx="49.6" cy="31.3" r="0.8" fill="#FFFFFF" />
+        </>
+      );
+    case 'animal-seahorse':
+      return (
+        <>
+          <path d="M25 27 L19 25 L20 33 L25 31 Z" fill="#FB923C" stroke="#C2410C" strokeWidth="1.5" />
+          <path d="M38 18 L48 21 L47 25 L38 25" fill="#FBBF24" stroke="#B45309" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M34 13 C26 14 25 24 29 29 C23 36 27 45 34 47 C41 49 41 56 34 56 C29 56 29 51 33 51" stroke="#F59E0B" strokeWidth="7.5" fill="none" strokeLinecap="round" />
+          <path d="M34 13 C26 14 25 24 29 29 C23 36 27 45 34 47 C41 49 41 56 34 56 C29 56 29 51 33 51" stroke="#B45309" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          <circle cx="34" cy="19" r="6.5" fill="#FBBF24" stroke="#B45309" strokeWidth="2" />
+          <circle cx="36" cy="18" r="1.7" fill="#0F172A" />
+          <circle cx="36.5" cy="17.4" r="0.6" fill="#FFFFFF" />
+          <line x1="27" y1="35" x2="34" y2="35" stroke="#B45309" strokeWidth="1.5" />
+          <line x1="28" y1="40" x2="35" y2="40" stroke="#B45309" strokeWidth="1.5" />
+        </>
+      );
+    case 'animal-starfish':
+      return (
+        <>
+          <path d="M32 9 L38.5 23 L54 25 L42.5 35.5 L45.5 51 L32 43.5 L18.5 51 L21.5 35.5 L10 25 L25.5 23 Z" fill="#FB7185" stroke="#BE123C" strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="32" cy="18" r="1.5" fill="#FFE4E6" />
+          <circle cx="44" cy="27" r="1.5" fill="#FFE4E6" />
+          <circle cx="20" cy="27" r="1.5" fill="#FFE4E6" />
+          <circle cx="39" cy="43" r="1.5" fill="#FFE4E6" />
+          <circle cx="25" cy="43" r="1.5" fill="#FFE4E6" />
+          <circle cx="28.5" cy="31" r="1.8" fill="#0F172A" />
+          <circle cx="35.5" cy="31" r="1.8" fill="#0F172A" />
+          <path d="M29 35.5 Q32 38.5 35 35.5" stroke="#881337" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-jellyfish':
+      return (
+        <>
+          <path d="M20 35 Q18 45 22 55 M28 36 Q26 47 29 56 M36 36 Q38 47 35 56 M44 35 Q46 45 42 55" stroke="#C084FC" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          <path d="M14 33 C14 16 22 11 32 11 C42 11 50 16 50 33 Q44 37 38 33 Q32 37 26 33 Q20 37 14 33 Z" fill="#E9D5FF" stroke="#9333EA" strokeWidth="2.2" />
+          <ellipse cx="26" cy="20" rx="4" ry="2.2" transform="rotate(-20 26 20)" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="27" cy="27" r="1.7" fill="#581C87" />
+          <circle cx="37" cy="27" r="1.7" fill="#581C87" />
+          <path d="M29.5 30 Q32 32 34.5 30" stroke="#581C87" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-crab':
+      return (
+        <>
+          <path d="M18 39 L9 36 M17 44 L8 45 M19 48 L11 53 M46 39 L55 36 M47 44 L56 45 M45 48 L53 53" stroke="#DC2626" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M21 33 L15 23 M43 33 L49 23" stroke="#DC2626" strokeWidth="3" strokeLinecap="round" />
+          <path d="M12 24 C8 19 11 12 17 15 L15 20 L20 18 C21 23 16 27 12 24 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.8" />
+          <path d="M52 24 C56 19 53 12 47 15 L49 20 L44 18 C43 23 48 27 52 24 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="1.8" />
+          <line x1="27" y1="30" x2="25" y2="23" stroke="#991B1B" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="37" y1="30" x2="39" y2="23" stroke="#991B1B" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="25" cy="22" r="2.8" fill="#FFFFFF" stroke="#991B1B" strokeWidth="1.5" />
+          <circle cx="39" cy="22" r="2.8" fill="#FFFFFF" stroke="#991B1B" strokeWidth="1.5" />
+          <circle cx="25" cy="22" r="1.2" fill="#0F172A" />
+          <circle cx="39" cy="22" r="1.2" fill="#0F172A" />
+          <ellipse cx="32" cy="40" rx="16" ry="11.5" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+          <path d="M27 42 Q32 45.5 37 42" stroke="#7F1D1D" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-seal':
+      return (
+        <>
+          <path d="M10 53 Q21 49 32 53 Q43 57 54 53" stroke="#38BDF8" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M11 45 L18 41 L17 50 Z" fill="#64748B" stroke="#334155" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M17 44 C20 34 30 30 39 24 C45 20 51 24 51 31 C51 42 41 49 27 49 C21 49 17 47 17 44 Z" fill="#94A3B8" stroke="#334155" strokeWidth="2" />
+          <ellipse cx="36" cy="46" rx="7" ry="3.5" transform="rotate(15 36 46)" fill="#64748B" stroke="#334155" strokeWidth="1.6" />
+          <circle cx="28" cy="39" r="1.6" fill="#64748B" />
+          <circle cx="33" cy="36" r="1.4" fill="#64748B" />
+          <circle cx="44" cy="27" r="2" fill="#0F172A" />
+          <circle cx="44.6" cy="26.3" r="0.7" fill="#FFFFFF" />
+          <circle cx="50" cy="30" r="1.9" fill="#0F172A" />
+          <path d="M47 32 L54 31 M47 34 L54 35" stroke="#334155" strokeWidth="1.3" strokeLinecap="round" />
+        </>
+      );
+    case 'animal-penguin':
+      return (
+        <>
+          <ellipse cx="26" cy="54" rx="5.5" ry="2.8" fill="#F97316" stroke="#C2410C" strokeWidth="1.5" />
+          <ellipse cx="38" cy="54" rx="5.5" ry="2.8" fill="#F97316" stroke="#C2410C" strokeWidth="1.5" />
+          <ellipse cx="16" cy="38" rx="4.5" ry="10" transform="rotate(24 16 38)" fill="#1E293B" stroke="#0F172A" strokeWidth="1.8" />
+          <ellipse cx="48" cy="38" rx="4.5" ry="10" transform="rotate(-24 48 38)" fill="#1E293B" stroke="#0F172A" strokeWidth="1.8" />
+          <ellipse cx="32" cy="37" rx="14" ry="17" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <ellipse cx="32" cy="40" rx="9.5" ry="12.5" fill="#FFFFFF" />
+          <circle cx="32" cy="21" r="10.5" fill="#1E293B" stroke="#0F172A" strokeWidth="2" />
+          <path d="M24 23 Q27 29 32 28 Q37 29 40 23" fill="#FDE047" opacity="0.85" />
+          <circle cx="28" cy="20" r="2.6" fill="#FFFFFF" />
+          <circle cx="36" cy="20" r="2.6" fill="#FFFFFF" />
+          <circle cx="28.3" cy="20" r="1.3" fill="#0F172A" />
+          <circle cx="35.7" cy="20" r="1.3" fill="#0F172A" />
+          <polygon points="28.5,23.5 35.5,23.5 32,28" fill="#F97316" stroke="#C2410C" strokeWidth="1.2" strokeLinejoin="round" />
+        </>
+      );
     default:
       return null;
   }

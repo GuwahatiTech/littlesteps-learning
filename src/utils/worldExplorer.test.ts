@@ -257,7 +257,7 @@ test('Local progress helpers update stars, explored items and completed activiti
 
 test('Phase 2A regression: lightweight WORLD_TOTAL_ITEMS_COUNT stays in sync with ALL_WORLD_ITEMS', () => {
   assert.equal(WORLD_TOTAL_ITEMS_COUNT, ALL_WORLD_ITEMS.length);
-  assert.equal(ALL_WORLD_ITEMS.length, 337);
+  assert.equal(ALL_WORLD_ITEMS.length, 367);
 });
 
 test('Phase 2A regression: zero generic placeholder emojis and zero duplicate visual keys inside any World Explorer category', () => {
@@ -490,8 +490,8 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   assert.equal(fruits.length, 55, `Expected 55 fruits after Batch 1, found ${fruits.length}`);
   assert.equal(veggies.length, 54, `Expected 54 vegetables after Batch 1, found ${veggies.length}`);
   assert.equal(produce.length, 109, `Expected 109 total Fruits & Vegetables, found ${produce.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 337);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 337);
+  assert.equal(ALL_WORLD_ITEMS.length, 367);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
 
   const BENGALI_RA = '\u09B0';
   const produceById = new Map(produce.map((i) => [i.id, i]));
@@ -525,7 +525,7 @@ test('Phase 2B Batch 1 regression: 25 new Fruits & Vegetables items have unique 
   const caseMatches = [...artworkSource.matchAll(/case\s+'([^']+)':/g)].map((m) => m[1]);
   const caseSet = new Set(caseMatches);
   assert.equal(caseSet.size, caseMatches.length, 'Duplicate SVG case branch detected in WorldItemArtwork.tsx');
-  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 120, 'Expected 120 custom artwork IDs after Batch 2');
+  assert.equal(CUSTOM_WORLD_ARTWORK_IDS.size, 150, 'Expected 150 custom artwork IDs after Batch 3');
   assert.equal(caseSet.size, CUSTOM_WORLD_ARTWORK_IDS.size, 'WorldItemArtwork.tsx cases must match CUSTOM_WORLD_ARTWORK_IDS count');
   for (const id of CUSTOM_WORLD_ARTWORK_IDS) {
     assert.ok(caseSet.has(id), `WorldItemArtwork.tsx is missing SVG case for "${id}"`);
@@ -575,8 +575,8 @@ test('Phase 2B Batch 2 regression: 25 new Insects & Small Creatures have unique 
 
   const creatures = WORLD_ITEMS_BY_CATEGORY.insects;
   assert.equal(creatures.length, 53, `Expected 53 Insects & Small Creatures after Batch 2, found ${creatures.length}`);
-  assert.equal(ALL_WORLD_ITEMS.length, 337);
-  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 337);
+  assert.equal(ALL_WORLD_ITEMS.length, 367);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
 
   const BENGALI_RA = '\u09B0';
   const byId = new Map(creatures.map((i) => [i.id, i]));
@@ -650,6 +650,150 @@ test('Phase 2B Batch 2 regression: 25 new Insects & Small Creatures have unique 
     const sorting = buildSortingRound('insects', '5-6', lang, 89);
     assert.equal(sorting.buckets.length, 2);
     assert.ok(sorting.cards.length >= 8);
+  }
+});
+
+test('Phase 2B Batch 3 regression: 30 new Animals span domestic, farm, wild & aquatic groups with unique visuals, 4-language accuracy, and full 10-activity integration', () => {
+  const BATCH_3_SPEC: Record<string, 'domestic' | 'farm' | 'wild' | 'water'> = {
+    // Domestic (+6)
+    'animal-yak': 'domestic',
+    'animal-mithun': 'domestic',
+    'animal-mule': 'domestic',
+    'animal-pigeon': 'domestic',
+    'animal-canary': 'domestic',
+    'animal-guinea-pig': 'domestic',
+    // Farm (+6)
+    'animal-goose': 'farm',
+    'animal-quail': 'farm',
+    'animal-guinea-fowl': 'farm',
+    'animal-alpaca': 'farm',
+    'animal-llama': 'farm',
+    'animal-emu': 'farm',
+    // Wild (+9)
+    'animal-leopard': 'wild',
+    'animal-cheetah': 'wild',
+    'animal-sloth-bear': 'wild',
+    'animal-red-panda': 'wild',
+    'animal-giant-panda': 'wild',
+    'animal-kangaroo': 'wild',
+    'animal-koala': 'wild',
+    'animal-fox': 'wild',
+    'animal-hippo': 'wild',
+    // Aquatic (+9)
+    'animal-gharial': 'water',
+    'animal-rohu-fish': 'water',
+    'animal-clownfish': 'water',
+    'animal-seahorse': 'water',
+    'animal-starfish': 'water',
+    'animal-jellyfish': 'water',
+    'animal-crab': 'water',
+    'animal-seal': 'water',
+    'animal-penguin': 'water',
+  };
+
+  const batchIds = Object.keys(BATCH_3_SPEC);
+  assert.equal(batchIds.length, 30, 'Expected exactly 30 new animals in Batch 3');
+
+  const animals = WORLD_ITEMS_BY_CATEGORY.animals;
+  assert.equal(animals.length, 66, `Expected 66 total animals after Batch 3, found ${animals.length}`);
+  assert.equal(ALL_WORLD_ITEMS.length, 367);
+  assert.equal(WORLD_TOTAL_ITEMS_COUNT, 367);
+
+  // Verify subgroup totals (preserving existing 6 pet & 5 birds)
+  assert.equal(animals.filter((a) => a.subgroup === 'domestic').length, 12);
+  assert.equal(animals.filter((a) => a.subgroup === 'farm').length, 12);
+  assert.equal(animals.filter((a) => a.subgroup === 'wild').length, 17);
+  assert.equal(animals.filter((a) => a.subgroup === 'water').length, 14);
+  assert.equal(animals.filter((a) => a.subgroup === 'pet').length, 6);
+  assert.equal(animals.filter((a) => a.subgroup === 'birds').length, 5);
+
+  const BENGALI_RA = '\u09B0';
+  const ASSAMESE_RA = '\u09F0';
+  const byId = new Map(animals.map((a) => [a.id, a]));
+  const batchVisualKeys = new Set<string>();
+
+  for (const [id, expectedGroup] of Object.entries(BATCH_3_SPEC)) {
+    const item = byId.get(id);
+    assert.ok(item, `Missing Batch 3 animal "${id}"`);
+    assert.equal(item.subgroup, expectedGroup, `Animal "${id}" must belong to subgroup "${expectedGroup}"`);
+    assert.ok(hasCustomWorldArtwork(id), `Batch 3 animal "${id}" must be registered in CUSTOM_WORLD_ARTWORK_IDS`);
+
+    assert.ok(item.colorName, `${id} must define colorName`);
+    assert.ok(item.shapeName, `${id} must define shapeName`);
+    assert.ok(item.bodyParts, `${id} must define bodyParts`);
+    assert.ok(item.sound, `${id} must define sound`);
+    assert.ok(item.home, `${id} must define home`);
+    assert.ok(item.baby, `${id} must define baby`);
+    assert.ok(item.food, `${id} must define food`);
+    assert.ok(item.habitat, `${id} must define habitat`);
+
+    for (const [fieldName, fieldVal] of [
+      ['name', item.name],
+      ['fact', item.fact],
+      ['colorName', item.colorName],
+      ['shapeName', item.shapeName],
+      ['bodyParts', item.bodyParts],
+      ['sound', item.sound],
+      ['home', item.home],
+      ['baby', item.baby],
+      ['food', item.food],
+      ['habitat', item.habitat],
+    ] as const) {
+      assertNativeFourLanguages(fieldVal, `${id}.${fieldName}`);
+      assert.ok(
+        !fieldVal.as.includes(BENGALI_RA),
+        `${id}.${fieldName}.as contains Bengali ra (র): "${fieldVal.as}"`
+      );
+      assert.ok(
+        !fieldVal.bn.includes(ASSAMESE_RA),
+        `${id}.${fieldName}.bn contains Assamese ra (ৰ): "${fieldVal.bn}"`
+      );
+    }
+
+    const vKey = getWorldItemVisualKey(item.id, item.emoji);
+    assert.equal(vKey, `art:${id}`);
+    batchVisualKeys.add(vKey);
+  }
+  assert.equal(batchVisualKeys.size, 30, 'All 30 Batch 3 animals must have distinct visual keys');
+
+  // Verify no duplicate names across all 66 animals in English, Hindi, Assamese and Bengali
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    const names = animals.map((a) => a.name[lang].trim().toLowerCase());
+    assert.equal(
+      new Set(names).size,
+      animals.length,
+      `Duplicate ${lang} animal name detected inside Animals category`
+    );
+  }
+
+  // Verify all 10 interactive activities run cleanly with the expanded 66-item pool across all 4 languages
+  for (const lang of ['en', 'hi', 'as', 'bn'] as Language[]) {
+    for (const ageLevel of ['4-5', '5-6', '7-8'] as WorldAgeLevel[]) {
+      const flashcards = buildFlashcards('animals', ageLevel, 11);
+      assert.ok(flashcards.length >= 12);
+      if (ageLevel === '7-8') assert.equal(flashcards.length, 66);
+
+      const listen = buildListenIdentifyRounds('animals', ageLevel, lang, 23);
+      assert.ok(listen.length >= 5);
+      const match = buildMatchWordRounds('animals', ageLevel, lang, 37);
+      assert.ok(match.length >= 5);
+      const find = buildFindPictureRounds('animals', ageLevel, lang, 53);
+      assert.ok(find.length >= 5);
+      const quiz = buildQuizRounds('animals', ageLevel, lang, 71);
+      assert.ok(quiz.length >= 5);
+      const sorting = buildSortingRound('animals', ageLevel, lang, 89);
+      assert.ok(sorting.buckets.length >= 2);
+      assert.ok(sorting.cards.length >= 6);
+      const memory = buildMemoryDeck('animals', ageLevel, lang, 101);
+      assert.equal(memory.length % 2, 0);
+      assert.ok(memory.length >= 8);
+      const odd = buildOddOneOutRounds('animals', ageLevel, lang, 131);
+      assert.ok(odd.length >= 4);
+      const puzzle = buildPicturePuzzle('animals', ageLevel, lang, 157);
+      assert.equal(puzzle.initialOrder.length, puzzle.gridSize * puzzle.gridSize);
+      const revision = buildRevisionTest('animals', ageLevel, lang, 191);
+      assert.ok(revision.length >= 6);
+    }
   }
 });
 

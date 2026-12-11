@@ -1,6 +1,6 @@
 import { WorldCategoryMeta } from '../../types/worldExplorer';
 
-export const WORLD_TOTAL_ITEMS_COUNT = 337;
+export const WORLD_TOTAL_ITEMS_COUNT = 367;
 
 export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
   {
@@ -181,10 +181,10 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       bn: 'প্রাণীজগৎ',
     },
     description: {
-      en: 'Meet 36 domestic, pet, farm, wild, bird and water animals with sounds, homes and babies.',
-      hi: '36 पालतू, खेत, जंगली, पक्षी और जलीय जीवों की आवाज, घर और बच्चों के नाम सीखें।',
-      as: '৩৬টা ঘৰচীয়া, পোহনীয়া, বনৰীয়া, চৰাই আৰু জলচৰ প্ৰাণীৰ মাত, বাহ আৰু পোৱালি শিকক।',
-      bn: '৩৬টি গৃহপালিত, পোষা, খামার, বন্য, পাখি ও জলজ প্রাণীর ডাক, বাসা ও ছানা জানো।',
+      en: 'Meet 66 domestic, farm, wild, aquatic, pet and bird animals with colours, body parts, habitats, sounds and babies.',
+      hi: '66 पालतू, खेत, जंगली, जलीय, प्यारे पालतू और पक्षियों के रंग, अंग, आवास, आवाज और बच्चों के नाम सीखें।',
+      as: '৬৬টা ঘৰচীয়া, পাম, বনৰীয়া, জলচৰ, পোহনীয়া আৰু চৰাইৰ ৰং, অংগ, বাসস্থান, মাত আৰু পোৱালি শিকক।',
+      bn: '৬৬টি গৃহপালিত, খামার, বন্য, জলজ, পোষা ও পাখির রঙ, অঙ্গ, বাসস্থান, ডাক ও ছানা জানো।',
     },
     badgeEmoji: '🦁',
     bgClass: 'bg-orange-50/90',
@@ -196,7 +196,7 @@ export const WORLD_CATEGORIES: WorldCategoryMeta[] = [
       { id: 'farm', emoji: '🐔', label: { en: 'Farm', hi: 'खेत के पशु', as: 'পামৰ প্ৰাণী', bn: 'খামারের প্রাণী' } },
       { id: 'wild', emoji: '🐯', label: { en: 'Wild', hi: 'जंगली', as: 'বনৰীয়া', bn: 'বন্য প্রাণী' } },
       { id: 'birds', emoji: '🦚', label: { en: 'Birds', hi: 'पक्षी', as: 'চৰাই', bn: 'পাখি' } },
-      { id: 'water', emoji: '🐬', label: { en: 'Water', hi: 'जलीय जीव', as: 'জলচৰ', bn: 'জলজ প্রাণী' } },
+      { id: 'water', emoji: '🐬', label: { en: 'Aquatic', hi: 'जलीय जीव', as: 'জলচৰ', bn: 'জলজ প্রাণী' } },
     ],
   },
   {

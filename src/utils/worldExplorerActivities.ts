@@ -311,6 +311,8 @@ export function buildQuizRounds(
   return targets.map((target, idx) => {
     const isFruitColorQuiz =
       categoryId === 'fruits-vegetables' && Boolean(target.colorName) && ageLevel !== '7-8';
+    const isAnimalQuiz =
+      categoryId === 'animals' && Boolean(target.sound && target.home && target.baby);
     const distractors = pickDistractors(
       items,
       target,
@@ -322,7 +324,15 @@ export function buildQuizRounds(
               cand.subgroup === target.subgroup &&
               cand.colorName?.en.toLowerCase() === target.colorName?.en.toLowerCase()
             )
-        : undefined
+        : isAnimalQuiz
+          ? (cand) =>
+              ageLevel === '7-8'
+                ? !(
+                    cand.home?.en.toLowerCase() === target.home?.en.toLowerCase() &&
+                    cand.baby?.en.toLowerCase() === target.baby?.en.toLowerCase()
+                  )
+                : cand.sound?.en.toLowerCase() !== target.sound?.en.toLowerCase()
+          : undefined
     );
     const nameStr = pickWorldText(target.name, language);
     let prompt = '';
@@ -528,7 +538,10 @@ export function buildSortingRound(
 
   // Otherwise choose 2 buckets for ages 4-5, or up to 3 buckets for ages 5-8
   const bucketCount = Math.min(ageLevel === '4-5' ? 2 : 3, meta.subgroups.length);
-  const chosenGroups = meta.subgroups.slice(0, bucketCount);
+  const chosenGroups =
+    meta.subgroups.length > bucketCount
+      ? seededShuffle(meta.subgroups, seed + 3).slice(0, bucketCount)
+      : meta.subgroups.slice(0, bucketCount);
   const buckets: SortingBucket[] = chosenGroups.map((sg) => ({
     id: sg.id,
     label: pickWorldText(sg.label, language),
